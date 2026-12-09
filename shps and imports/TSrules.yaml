@@ -1,0 +1,164 @@
+SMECH: #Wolverine
+	Inherits: ^Walker
+	Inherits@APAMMO: ^AffectedByAPAmmunition
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@DETECTION: ^BasicStealthDetection
+	Inherits@EXPERIENCE: ^GainsExperience
+	Valued:
+		Cost: 400
+	Tooltip:
+		Name: smech-name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Buildable:
+		Queue: Vehicle.Shared, Vehicle.GDI
+		BuildAtProductionType: Tank
+		Description: smech-desc
+		BuildPaletteOrder: 6
+		Prerequisites: ~gaweap, ~techlevel.2
+		BuildDuration: 250
+		BuildDurationModifier: 100
+	Mobile:
+		TurnSpeed: 60
+		Speed: 120
+		Locomotor: Vehicle
+	Health:
+		HP: 20000
+	Armor:
+		Type: Light
+	AttackFollowFrontal:
+		Voice: Attack
+		PauseOnCondition: empdisable
+		FacingTolerance: 64
+		MustFaceTarget: true
+		Armaments: primary, decoration
+	AutoTarget:
+		ScanRadius: 7 #PREF: save trait looks up and scan armaments
+	Voiced:
+		VoiceSet: Mech
+	Selectable:
+		Bounds: 1006,1409, 0, -500
+	Armament:
+		Weapon: WolverineVulcan
+		PauseOnCondition: empdisable
+		LocalOffset: 0,0,620
+		RequiresCondition: !apammo
+	Armament@AP:
+		Weapon: WolverineVulcanAP
+		PauseOnCondition: empdisable
+		LocalOffset: 0,0,620
+		RequiresCondition: apammo
+	Armament@2Bullet:
+		Name: decoration
+		Weapon: WolverineVulcanLine
+		PauseOnCondition: empdisable
+		MuzzleSequence: muzzle
+		LocalOffset: 0,280,600, 0,-280,600
+		CasingWeapon: CasingDebris
+		CasingSpawnLocalOffset:  0,280,600, 0,-280,600
+		CasingTargetOffset: 0, 600, 0, 0, -600, 0
+		RequiresCondition: !apammo
+	Armament@2BulletAP:
+		Name: decoration
+		Weapon: WolverineVulcanLineAP
+		PauseOnCondition: empdisable
+		MuzzleSequence: muzzle
+		LocalOffset: 0,280,600, 0,-280,600
+		CasingWeapon: CasingDebris
+		CasingSpawnLocalOffset:  0,280,600, 0,-280,600
+		CasingTargetOffset: 0, 600, 0, 0, -600, 0
+		RequiresCondition: apammo
+	WithMuzzleOverlay:
+	WithInfantryBody:
+		-DefaultAttackSequence:
+	BodyOrientation:
+		QuantizedFacings: 8
+		CameraPitch: 250
+	ExplodesAlsoTransported:
+		Weapon: UnitExplodeSmall
+	ActorStatValues:
+		Damage: 40
+
+MMCH: #Titan
+	Inherits: ^Walker
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@EXPERIENCE: ^GainsExperience
+	Inherits@RAILGUNS: ^AffectedByRailguns
+	Valued:
+		Cost: 900
+	Tooltip:
+		Name: mmch-name
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Buildable:
+		Queue: Vehicle.Shared, Vehicle.GDI
+		BuildAtProductionType: Tank
+		BuildPaletteOrder: 7
+		Description: mmch-desc
+		Prerequisites: ~gaweap, ~techlevel.2
+		BuildDuration: 625
+		BuildDurationModifier: 100
+	Voiced:
+		VoiceSet: Titan
+		Volume: 2
+	Mobile:
+		TurnSpeed: 32
+		Speed: 75
+		Locomotor: InfantryCrusherVehicle
+	Health:
+		HP: 45000
+	BodyOrientation:
+		QuantizedFacings: 32
+		CameraPitch: 250
+	WithInfantryBody:
+		-DefaultAttackSequence:
+		RequiresCondition: !inside-tunnel
+	Turreted:
+		TurnSpeed: 32
+	AttackTurreted:
+		PauseOnCondition: empdisable
+	AutoTarget:
+		ScanRadius: 7 #PREF: save trait looks up and scan armaments
+	WithSpriteTurret:
+		Recoils: false
+		RequiresCondition: !inside-tunnel
+	Armament:
+		Weapon: Titan120mm
+		Damage: 70
+		Recoil: 127
+		RecoilRecovery: 26
+		MuzzleSequence: muzzle
+		MuzzlePalette: gensmkexploj
+		LocalOffset: 950, 300, 900
+		CasingWeapon: ShellCasingDebris
+		CasingSpawnLocalOffset: 250, 300, 900
+		CasingTargetOffset: 0, 1024, 0
+		PauseOnCondition: empdisable
+		RequiresCondition: !railguns
+	Armament@Railgun:
+		Name: secondary
+		Weapon: TitanRailgun
+		Damage: 105
+		Recoil: 127
+		RecoilRecovery: 26
+		MuzzleSequence: muzzle2
+		LocalOffset: 900, 300, 900
+		PauseOnCondition: empdisable
+		RequiresCondition: railguns
+		MuzzlePalette: gensmkexploFcyan
+	WithSpriteBarrel:
+		LocalOffset: 300, 250, 900
+		Armament: primary
+		RequiresCondition: !inside-tunnel && !railguns
+	WithSpriteBarrel@Railguns:
+		LocalOffset: 300, 250, 500
+		Armament: secondary
+		RequiresCondition: !inside-tunnel && railguns
+		Sequence: barrel2
+	WithMuzzleOverlay:
+	ExplodesAlsoTransported:
+		Offset: 0, 0, 512
+	Selectable:
+		Bounds: 903, 2533, 0, -1024
+	Carryable:
+		LocalOffset: 0,0,763

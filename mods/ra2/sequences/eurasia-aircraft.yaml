@@ -1,0 +1,23 @@
+eurasianbomber:
+	icon:
+		Filename: eurasiabomberpower.png
+
+carpetbomber:
+	icon:
+		Filename: carpetbomber.png
+
+mi24:
+	icon:
+		Filename: eurasian_chopper.png
+
+k2eurasia:
+	Inherits@MC: ^MindControllable
+	Inherits@Muzzle: ^WithCannonMuzzle
+	icon:
+		Filename: k2.png
+
+t90euruska:
+	Inherits@MC: ^MindControllable
+	Inherits@Muzzle: ^WithCannonMuzzle
+	icon:
+		Filename: k2.png

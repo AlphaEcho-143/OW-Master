@@ -1,0 +1,33 @@
+^EurasianCyborgInfantry:
+	Targetable@RadiationImmunity:
+		TargetTypes: ImmuneToRadiation
+	Explodes:
+		Weapon: CyborgBodyExplosion
+		Chance: 100
+
+^DeadDroppable:
+	WithSpriteBody@Parachute:
+		Name: parachute
+		Sequence: paradrop
+		RequiresCondition: parachute
+	Parachutable:
+		FallRate: 600
+		KilledOnImpassableTerrain: true
+		GroundCorpseSequence:
+		GroundCorpsePalette:
+		WaterCorpseSequence:
+		WaterCorpsePalette:
+		ParachutingCondition: parachute
+	WithInfantryBody:
+		RequiresCondition: !parachute
+	Targetable:
+		RequiresCondition: !parachute
+	Targetable@airborne:
+		TargetTypes: Air
+		RequiresCondition: parachute
+	WithDeathAnimation@normal:
+		RequiresCondition: !parachute
+	WithDeathAnimation@effect:
+		RequiresCondition: !parachute
+	ExternalCondition@PARACHUTE:
+		Condition: parachute

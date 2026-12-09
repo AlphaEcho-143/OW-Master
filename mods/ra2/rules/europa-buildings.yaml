@@ -1,0 +1,71 @@
+gaweappad:
+	Inherits: ^BaseBuilding
+	Inherits@shape: ^5x3Shape
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 40
+		Prerequisites: garefn, gapile, ~structures.allies
+		Description: Produces vehicles.
+	IsometricSelectable:
+		Height: 60
+	Valued:
+		Cost: 2000
+	Tooltip:
+		Name: War Factory
+	ProvidesPrerequisite@germany:
+		Prerequisite: vehicles.germany
+		Factions: germany
+	ProvidesPrerequisite@default:
+	Building:
+		Footprint: xxxx= xxxx= xxxx=
+		Dimensions: 5,3
+	Health:
+		HP: 1000
+	Armor:
+		Type: Wood
+	RevealsShroud:
+		Range: 4c0
+	RallyPoint:
+		Path: 5,1
+		Palette: mouse
+		IsPlayerPalette: false
+		Notification: NewRallyPointEstablished
+	CommandBarBlacklist:
+		DisableStop: false
+	Exit@1:
+		SpawnOffset: -384,-384,0
+		ExitCell: 4,1
+	ProductionAirdrop:
+		Produces: Vehicle
+		ActorType: shad
+		ReadyAudio: NewRallyPointEstablished
+	PrimaryBuilding:
+		PrimaryCondition: primary
+		SelectionNotification: PrimaryBuildingSelected
+	WithTextDecoration@primary:
+		RequiresSelection: true
+		Text: PRIMARY
+		Position: Top
+		RequiresCondition: primary
+	WithIdleOverlay@side:
+		Sequence: idle-side
+		RequiresCondition: !build-incomplete
+	WithIdleOverlay@bib:
+		Sequence: bib
+		RequiresCondition: !build-incomplete
+	ProductionBar:
+		ProductionType: Vehicle
+	RenderSprites:
+		Image: gadept
+	Power:
+		Amount: -25
+	InfiltrateForSupportPower:
+		Types: SpyInfiltrate
+		Proxy: warfactory.infiltrated
+		InfiltrationNotification: BuildingInfiltratedTechnologyStolen
+		InfiltratedNotification: ArmorTechnologyStolen
+	Targetable:
+		TargetTypes: Ground, C4, DetonateAttack, Structure, SpyInfiltrate
+	SpawnSurvivors:
+		DeathTypes: ExplosionDeath, BulletDeath
+		Actors: e1, e1, e1, e1

@@ -1,0 +1,187 @@
+^PilotRecoveryPoint:
+	AcceptsDeliveredCash:
+		ValidTypes: PILOTREFUND
+
+pilot:
+	Inherits: e2
+	Valued:
+		Cost: 100
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	DeliversCash:
+		Payload: 50
+		PlayerExperience: 5
+		Voice: Move
+	Tooltip:
+		Name: Europan Pilot
+	Selectable:
+		Bounds: 482, 1448, 0, -530
+	Health:
+		HP: 125
+	Passenger:
+		CustomPipType: green
+	RevealsShroud:
+		Range: 5c0
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	Armament@primary:
+		Weapon: M1Carbine
+		RequiresCondition: !rank-elite
+	Armament@elite:
+		Weapon: M1CarbineE
+		RequiresCondition: rank-elite
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	-Voiced:
+	ProducibleWithLevel:
+		InitialLevels: 1
+		-Prerequisites:
+	QuantizeFacingsFromSequence:
+		Sequence: stand
+	RenderSprites:
+		Image: europapilot
+	DeliversExperience:
+		Voice: Move
+		PlayerExperience: 500
+		Type: pilot
+	DeliversCash:
+		Voice: Move
+		Payload: 350
+		Type: PILOTREFUND
+	Passenger:
+		CargoType: Pilots
+
+pilotE:
+	Inherits: pilot
+	DeliversCash:
+		Payload: 700
+	ProducibleWithLevel:
+		InitialLevels: 2
+
+europae1:
+	Inherits@1: ^Infantry
+	Inherits@2: ^Parachutable
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Buildable:
+		Queue: Infantry
+		Prerequisites: ~nahand
+		BuildPaletteOrder: 20
+		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 100
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	DeliversCash:
+		Payload: 50
+		PlayerExperience: 5
+		Voice: Move
+	Tooltip:
+		Name: Europan Soldier
+	Selectable:
+		Bounds: 482, 1448, 0, -530
+	Health:
+		HP: 200
+	Passenger:
+		CustomPipType: green
+	RevealsShroud:
+		Range: 8c0
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	Armament@primary:
+		Weapon: 12.7mm
+		RequiresCondition: !rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@elite:
+		Weapon: 12.7mm
+		RequiresCondition: rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@meleeWPN:
+		Weapon: RifleButt
+		PauseOnCondition: !melee
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	Voiced:
+		VoiceSet: ConscriptVoice
+	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	QuantizeFacingsFromSequence:
+		Sequence: stand
+	ExternalCondition@melee:
+		Condition: melee
+
+europae2:
+	Inherits@1: ^Infantry
+	Inherits@2: ^Parachutable
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Buildable:
+		Queue: Infantry
+		Prerequisites: ~nahand
+		BuildPaletteOrder: 20
+		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 100
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	DeliversCash:
+		Payload: 50
+		PlayerExperience: 5
+		Voice: Move
+	Tooltip:
+		Name: Europan Conscript
+	Selectable:
+		Bounds: 482, 1448, 0, -530
+	Health:
+		HP: 200
+	Passenger:
+		CustomPipType: green
+	RevealsShroud:
+		Range: 8c0
+	Armament@primary:
+		Name: Primary
+		Weapon: 5.56mmC
+		RequiresCondition: !rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@elite:
+		Name: PrimaryE
+		Weapon: 5.56mm
+		RequiresCondition: rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@meleeWPN:
+		Name: Melee
+		Weapon: RifleButt
+		PauseOnCondition: !melee
+	AttackFrontal:
+		Voice: Attack
+		Armaments: PrimaryE, Primary, Melee
+		FacingTolerance: 0
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+		AttackSequences:
+			Melee: bash
+	Voiced:
+		VoiceSet: ConscriptVoice
+	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	QuantizeFacingsFromSequence:
+		Sequence: stand
+	ExternalCondition@melee:
+		Condition: melee
+	ExternalCondition@armory:
+		Condition: armory-radius
+	ExternalCondition@barracks-selfheal:
+		Condition: barracks-heal
+	Transforms:
+		IntoActor: europae1
+		RequiresCondition: rank-elite && armory-radius
+		Voice: Move
+		DeployCursor: deploy
+	ChangesHealth@barracks-heal:
+		RequiresCondition: barracks-heal
+		Step: 2
+		StartIfBelow: 100
+	WithShadow:
+		Offset: 0,0,-5

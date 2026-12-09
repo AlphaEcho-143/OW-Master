@@ -1,0 +1,218 @@
+merkavaeur:
+	Inherits: ^Vehicle
+	Inherits@EuropanDefaults: ^EuropanVehicle
+	Inherits@SCRAPSEED: ^ScrapSeedingVehicleMedium
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Valued:
+		Cost: 700
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 20
+		Prerequisites: ~gaweap
+		Description: Europan tank.\n  Strong vs ground targets and can carry troops. \n Weak vs Air \n Can be upgraded into corpse tank on elite.
+	Mobile:
+		Speed: 105
+		TurnSpeed: 20
+		Locomotor: heavytracked
+	Health:
+		HP: 300
+	Armor:
+		Type: Heavy
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		TurnSpeed: 20
+	Armament@primary:
+		Weapon: 120mm
+		LocalOffset: 1000,0,512
+		MuzzleSequence: muzzle
+		RequiresCondition: !rank-elite
+	Armament@elite:
+		Weapon: 120mmE
+		LocalOffset: 1000,0,512
+		MuzzleSequence: muzzle-2
+		RequiresCondition: rank-elite
+	Armament@secondary:
+		Weapon: 7.62mm
+		LocalOffset: 832,-100,512
+		MuzzleSequence: muzzle
+		RequiresCondition: !rank-elite
+	Armament@secondaryE:
+		Weapon: 7.62mme
+		LocalOffset: 832,-100,512
+		MuzzleSequence: muzzle
+		RequiresCondition: rank-elite
+	Armament@roofmg:
+		Weapon: 12.7mm
+		LocalOffset: 500,100,1212
+		MuzzleSequence: muzzle
+		RequiresCondition: rank-elite
+	AttackTurreted:
+		Voice: Attack
+	WithMuzzleOverlay:
+	AutoTarget:
+	RenderSprites:
+	Selectable:
+		Bounds: 1544, 2509, 0, -289
+	RenderVoxels:
+	WithVoxelBody:
+		Offset: 0,1000,0
+		RequiresCondition: !tree
+	WithVoxelTurret:
+		RequiresCondition: !tree
+	Voiced:
+		VoiceSet: AlliedVehicleVoice
+	HitShape:
+	Cargo:
+		Types: Infantry
+		MaxWeight: 6
+		UnloadVoice: Move
+		LoadingCondition: notmobile
+	SpawnActorOnDeath@vet:
+		Actor: pilot
+		RequiresCondition: rank-veteran && !rank-elite
+	SpawnActorOnDeath@elite
+		Actor: pilotE
+		RequiresCondition: rank-elite
+	GrantConditionOnPrerequisite@CorpseTank
+		Condition: cTank-cloak
+		Prerequisites: body.tankson
+	Tooltip:
+		Name: Merkava IV
+		RequiresCondition: !tree
+	MirageTooltip@Tree:
+		Name: Merkava IV
+		GenericName: Tree
+		GenericVisibility: Enemy, Neutral
+		RequiresCondition: tree
+	Mirage:
+		RequiresCondition: !chronodisable && rank-elite && cTank-cloak
+		RevealOn: Attack, Move
+		MirageCondition: tree
+		DefaultTargetTypes: tree01, tree02, tree03, tree04
+	WithMirageSpriteBody:
+		RequiresCondition: tree
+	FireProjectilesOnDeath:
+		Weapons: VehDebris
+		Pieces: 3, 10
+
+# for upgrades, proxy powers, stolen tech, spawners etc
+^InvisibleDummy:
+	AlwaysVisible:
+	Interactable:
+	ScriptTriggers:
+
+^Upgrade:
+	Inherits@DUMMY: ^InvisibleDummy
+	Buildable:
+		Queue: Support
+		BuildLimit: 1
+		BuildDurationModifier: 100
+	ProvidesPrerequisite@upgradename:
+
+body.tanks:
+	Inherits: ^Upgrade
+	Tooltip:
+		Name: Upgrade: Body Tanks
+	Buildable:
+		BuildPaletteOrder: 22
+		Prerequisites: ~!body.tankson
+		Description: Allows elite merkava crews to camoflauge their tanks with corpses.
+	Valued:
+		Cost: 750
+	RenderSprites:
+		Image: merkavaeur
+	ProvidesPrerequisite@upgradename:
+		Prerequisite: body.tankson
+
+tdjep:
+	Inherits: ^Vehicle
+	Inherits@SCRAPSEED: ^ScrapSeedingVehicleSmall
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Inherits@MC: ^MindControllable
+	Valued:
+		Cost: 700
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Tooltip:
+		Name: HMMWV
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 30
+		Prerequisites: ~gaweap
+		Description: Light recon and transport vehicle.\n Passengers can shoot out of it :\n  Strong vs Infantry, Aircraft\n  Weak vs Vehicles, Ships
+	Mobile:
+		Speed: 150
+		TurnSpeed: 20
+		PauseOnCondition: notmobile || chronodisable
+	Health:
+		HP: 200
+	Armor:
+		Type: Light
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		TurnSpeed: 50
+		Offset: -0, 0, 700
+	Armament@primary:
+		Weapon: 12.7mm
+		LocalOffset: 188,32,600
+		RequiresCondition: !rank-elite
+	Armament@elite:
+		Weapon: 12.7mme
+		LocalOffset: 188,32,600
+		RequiresCondition: rank-elite
+	AttackTurreted:
+		Voice: Attack
+	AutoTargetPriority@DEFAULT:
+		RequiresCondition: !stance-attackanything && !assault-move
+	AutoTargetPriority@ATTACKANYTHING:
+		RequiresCondition: stance-attackanything || assault-move
+	AutoTargetPriority@DEFAULT_GROUND:
+		RequiresCondition: !stance-attackanything && !assault-move
+		ValidTargets: Infantry, Vehicle, Water, Underwater, Defense
+		InvalidTargets: NoAutoTarget, WaterStructure
+	AutoTargetPriority@ATTACKANYTHING_GROUND:
+		RequiresCondition: stance-attackanything || assault-move
+		ValidTargets: Infantry, Vehicle, Water, Underwater, Structure, Defense
+		InvalidTargets: NoAutoTarget
+	Selectable:
+		Bounds: 1544, 2509, 0, -289
+	RenderSprites:
+	RenderVoxels:
+		Scale: 18
+	WithVoxelBody:
+	WithVoxelTurret@default:
+	Voiced:
+		VoiceSet: AlliedVehicleVoice
+	ProducibleWithLevel:
+		Prerequisites: warfactory.infiltrated
+	HitShape:
+	Cargo:
+		Types: Infantry
+		MaxWeight: 3
+		UnloadVoice: Move
+		LoadingCondition: notmobile
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		CustomPipSequences:
+			blue: pip-blue
+			yellow: pip-yellow
+			green: pip-green
+			red: pip-red
+	AcceptsDeliveredExperience:
+		ValidTypes: pilot
+		ValidRelationships: Ally
+	SpawnActorOnDeath@vet:
+		Actor: pilot
+		RequiresCondition: rank-veteran && !rank-elite
+	SpawnActorOnDeath@elite
+		Actor: pilotE
+		RequiresCondition: rank-elite
+	Carryable:
+

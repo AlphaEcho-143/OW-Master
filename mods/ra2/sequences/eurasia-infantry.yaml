@@ -1,0 +1,118 @@
+eurasiathrall:
+	Inherits: ^ModInfantry
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: CyborgFodder.shp
+  	stand:
+		Scale: 0.4
+		Facings: 8
+	run:
+		Scale: 0.4
+		Start: 9
+		Length: 10
+		Facings: 8
+		Tick: 100
+	idle1:
+		Scale: 0.4
+		Start: 89
+		Length: 10
+		Facings: 8
+		Tick: 120
+	die1:
+		Scale: 0.4
+		Start: 241
+		Length: 9
+		Facings: 4
+	die2:
+		Scale: 0.4
+		Start: 241
+		Length: 9
+		Facings: 4
+	-prone-stand:
+	-prone-run:
+	shoot:
+		Scale: 0.4
+		Start: 165
+		Length: 8
+		Facings: 8
+		Tick: 80
+	-prone-shoot:
+	-liedown:
+	-standup:
+	paradrop:
+		Scale: 0.4
+		Start: 233
+		Length: 1
+		Facings: 8
+	run:
+		Tick: 100
+	icon:
+		Filename: cameo_cyborg_thrall.png
+
+eurasiae1:
+	Inherits: europae2
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: eurasiasoldier.shp
+	icon:
+		Filename: soldier.png
+
+courage:
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: courage.shp
+		Tick: 60
+		Offset: 0, 0, 10
+		ZOffset: 2c0
+	icon:
+		Filename: courage.png
+	idle:
+		Facings: 8
+		Length: 1
+		Scale: 1
+	run:
+		Facings: 8
+		Start: 8
+		Length: 9
+		Start: 300
+		Scale: 1
+	idle1:
+		Facings: 8
+		Start: 120
+		Length: 9
+		Scale: 1
+	idle2:
+		Facings: 8
+		Start: 192
+		Length: 9
+		Scale: 1
+	crouched:
+		Facings: 8
+		Start: 264
+		Length: 1
+		Scale: 1
+	cwalk:
+		Length: 9
+		Start: 272
+		Facings: 8
+		Scale: 1
+	stomp:
+		Length: 5
+		Start: 80
+		Facings: 8
+		Scale: 1
+	leap:
+		Length: 5
+		Start: 344
+		Facings: 8
+		Scale: 1
+	harvest:
+		Length: 5
+		Start: 384
+		Facings: 8
+		Scale: 1
+	die:
+		Length: 5
+		Start: 424
+		Facings: 8
+		Scale: 1

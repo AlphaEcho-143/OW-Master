@@ -1,0 +1,94 @@
+eurasiadz:
+	Inherits: ^BaseBuilding
+	Inherits@shape: ^4x4Shape
+	-WithMakeAnimation:
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 1000
+		Prerequisites: ~disabled
+		Description: Core of a eurasian base.
+	Building:
+		Footprint: xx== xx== xx== xx==
+		Dimensions: 4,4
+	IsometricSelectable:
+		Height: 90
+	ProvidesPrerequisite@soviets:
+		Prerequisite: structures.soviets
+	Health:
+		HP: 1000
+	Armor:
+		Type: Concrete
+	RevealsShroud:
+		Range: 8c0
+	Valued:
+		Cost: 3000
+	Tooltip:
+		Name: Drop Zone
+	BaseBuilding:
+	BaseProvider:
+		Range: 0
+	GrantConditionOnPrerequisite@GLOBALFACTUNDEPLOY:
+		Condition: factundeploy
+		Prerequisites: global-factundeploy
+	ProductionBar@Building:
+		ProductionType: Building
+	ProductionBar@Support:
+		ProductionType: Support
+	WithBuildingPlacedAnimation:
+	SpawnActorsOnSell@allies:
+		ActorTypes: e1, e1, e1, engineer
+		Factions: america, germany, england, france, korea
+	SpawnActorsOnSell@soviets:
+		ActorTypes: e2, e2, e2, e2, engineer
+		Factions: cuba, libya, iraq, russia
+	SpawnSurvivors:
+		DeathTypes: ExplosionDeath, BulletDeath
+		Actors: engineer, e2, e2, e2, e2, e2, e2
+	ProductionParadrop@drop:
+		Produces: Vehicle,Building,Support
+		ActorType: ecbomber
+		ReadyAudio: NewRallyPointEstablished
+	RallyPoint:
+		Path: 5,1
+		Palette: mouse
+		IsPlayerPalette: false
+		Notification: NewRallyPointEstablished
+	PrimaryBuilding:
+		PrimaryCondition: primary
+		SelectionNotification: PrimaryBuildingSelected
+	ProductionBar@Vehicle:
+		ProductionType: Vehicle
+	SupportPowerChargeBar:
+	AirstrikePower@Bomber:
+		UnitType: ecbomber-bomb
+		ChargeInterval: 6000
+		SquadSize: 3
+		SquadOffset: -3536,3536,1500
+		Description: Carpet bomb the selected location
+		Name: Carpet Bombing
+		Icon: carpetbomber
+	ParatroopersPower@paratroopers:
+		OrderName: Dead Drop
+		Icon: eurasianbomber
+		ChargeInterval: 6000
+		Name: Dead Drop
+		SquadSize: 3
+		SquadOffset: -3536,3536,1500
+		Description: Corpse Boombers drop cyborgs\nanywhere on the map.
+		DropItems: eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall
+		QuantizedFacings: 8
+		UnitType: ecbomber
+		CameraActor: camera
+		ArrowSequence: arrow
+	Exit@0_n1:
+		SpawnOffset: 170,-810,0
+		ExitCell: 0, -1
+	Exit@0_2:
+		SpawnOffset: -900,220,0
+		ExitCell: 0, 2
+	Exit@2_n1:
+		SpawnOffset: 900,-220,0
+		ExitCell: 2, -1
+	Exit@2_2:
+		SpawnOffset: -170,810,0
+		ExitCell: 2, 2

@@ -1,0 +1,235 @@
+ecbomber:
+	Inherits: ^NeutralAircraft
+	Valued:
+		Cost: 2000
+	-Selectable:
+	Interactable:
+		Bounds: 2413, 3861
+	RejectsOrders:
+	Tooltip:
+		Name: Corpse Bomber
+	Aircraft:
+		Repulsable: false
+		CruiseAltitude: 8000
+		TurnSpeed: 20
+		Speed: 250
+		AltitudeVelocity: 8c0
+	Health:
+		HP: 800
+	Armor:
+		Type: Light
+	RenderSprites:
+	WithVoxelBody:
+		Offset: 0,1000,0
+	RenderVoxels:
+		Image: eurasianbomber
+		Scale: 10
+	Cargo:
+		MaxWeight: 10
+	ParaDrop:
+		DropRange: 4c0
+		ChuteSound: sparadra.wav
+	SpawnActorOnDeath:
+		Actor: ecbomberhusk
+	HitShape:
+
+ecbomberhusk:
+	Inherits: ^PlaneHusk
+	Tooltip:
+		Name: Corpse Bomber
+	Aircraft:
+		TurnSpeed: 20
+		Speed: 100
+	RenderVoxels:
+		Image: eurasianbomber
+		Scale: 10
+
+ecbomber-bomb:
+	Inherits: ecbomber
+	-ParaDrop:
+	-Cargo:
+	-MapEditorData:
+	AttackBomber:
+		FacingTolerance: 8
+	AmmoPool:
+		Ammo: 10
+	Armament@elite:
+		Weapon: BlimpBombE
+
+mi24:
+	Inherits: ^Aircraft
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: Eurasian Ultra hind
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	Health:
+		HP: 500
+	Armor:
+		Type: Light
+	Armament@PRIMARY:
+		Weapon: 30mm
+		name: primary
+		LocalOffset: 928,0,128
+	Armament@SECONDARY:
+		Name: secondary
+		Weapon: S8rkt
+		PauseOnCondition: !ammo2
+		LocalOffset: 128,-428,1024, 128,428,1024
+	WithMuzzleOverlay:
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~eurasiadz
+		Description: Long range missile gunship and transport \n Boasts 4 unguided S-8 pods and a 12.7mm MG for engaging soft targets.\n  Strong vs Infantry and Buildings \n  Weak vs SAMs, Aircraft
+	Valued:
+		Cost: 1200
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 18c0
+		Type: CenterPosition
+	AttackAircraft:
+		Voice: Attack
+		FacingTolerance: 0
+		AttackType: Hover
+		Armaments: primary, secondary
+		RangeMargin: 6
+		PersistentTargeting: False
+		OpportunityFire: False
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 15
+		TurnDeadzone: 20
+		Pitch: -25
+		Roll: 40
+		CanSlide: True
+		PitchSpeed: 10
+		RollSpeed: 10
+		RepulsionSpeed: 40
+		Speed: 350
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+	Voiced:
+		VoiceSet: HarrierVoice
+	AmmoPool@secondary:
+		Armaments: secondary
+		Ammo: 128
+		AmmoCondition: ammo2
+	Rearmable:
+		RearmActors: gaairc, amradr
+	RenderVoxels:
+		Image: mi24
+		Scale: 12
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	SpawnActorOnDeath:
+		Actor: mi24husk
+	HitShape:
+	Cargo:
+		Types: Infantry
+		MaxWeight: 8
+		UnloadVoice: Move
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		FullSequence: pip-ammo
+		EmptySequence: pip-ammoempty
+		Palette: pips
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		CustomPipSequences:
+			blue: pip-blue
+			yellow: pip-yellow
+			green: pip-green
+			red: pip-red
+
+mi24husk:
+	Inherits: ^HelicopterHusk
+	Inherits: ^ScrapSeedingVehicleMedium
+	Tooltip:
+		Name: Harrier
+	Aircraft:
+		TurnSpeed: 20
+		Speed: 210
+	RenderVoxels:
+		Image: mi24
+		Scale: 12
+
+EurasianDrone2:
+	Inherits: ^Aircraft
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: Eurasian Drone
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	Health:
+		HP: 175
+	Armor:
+		Type: Light
+	Armament:
+		Weapon: 7.62mm
+		LocalOffset: 0, 0, 60
+	WithMuzzleOverlay:
+	Voiced:
+		VoiceSet: NighthawkVoice
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~gaweap
+		Description: Infantry Transport Helicopter\nUndetectable by radar.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 1000
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	AttackAircraft:
+		Voice: Attack
+		AttackType: Hover
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 40
+		Speed: 240
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+		Crushes: crate
+	RenderVoxels:
+		Scale: 6
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	SpawnActorOnDeath:
+		Actor: erasiandronehusk
+	HitShape:
+
+erasiandronehusk:
+	Inherits: ^HelicopterHusk
+	Inherits@ResourceSeedOnDeath: ^ScrapSeedingVehicleSmall
+	Tooltip:
+		Name: Europan Drone
+	Aircraft:
+		TurnSpeed: 40
+		Speed: 140
+	FallsToEarth:
+		Explosion: UnitExplode
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	RenderVoxels:
+		Image: eurasiandrone2
+		Scale: 6
+	BodyOrientation:
+		UseClassicPerspectiveFudge: false

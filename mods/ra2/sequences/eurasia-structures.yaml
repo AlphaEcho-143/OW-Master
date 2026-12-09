@@ -1,0 +1,23 @@
+eurasiadz:
+	Defaults:
+		Filename: DZ.shp
+		Offset: 3, -60, 60
+	idle:
+		Filename: DZ.shp
+		Start: 1
+		Offset: 3, -60, 60
+		ZRamp: 1
+	icon:
+		Filename: cameo_cyborg_thrall.png
+	make:
+		Filename: DZ.shp
+		Length: 1
+		Offset: 3, -60, 60
+		ZRamp: 1
+	build:
+		Filename: DZ.shp
+		Start: 1
+		Length: 1
+		Tick: 150
+		Offset: 3, -60, 60
+		ZRamp: 1

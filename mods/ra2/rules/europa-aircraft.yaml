@@ -1,0 +1,365 @@
+blackhawk:
+	Inherits: ^Aircraft
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: UH-60 Blackhawk
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	Health:
+		HP: 175
+	Armor:
+		Type: Light
+	Armament:
+		Weapon: BlackHawkCannon
+		LocalOffset: 128,-428,1024, 128,428,1024
+	WithMuzzleOverlay:
+	Voiced:
+		VoiceSet: NighthawkVoice
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~gaweap
+		Description: Infantry Transport Helicopter\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 1000
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	AttackAircraft:
+		Voice: Attack
+		AttackType: Hover
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 40
+		Speed: 240
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+		Crushes: crate
+	RenderVoxels:
+		Scale: 13
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	Cargo:
+		Types: Infantry
+		MaxWeight: 12
+		UnloadVoice: Move
+	SpawnActorOnDeath:
+		Actor: blackhawkhusk
+	HitShape:
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		CustomPipSequences:
+			blue: pip-blue
+			yellow: pip-yellow
+			green: pip-green
+			red: pip-red
+
+blackhawkhusk:
+	Inherits: ^HelicopterHusk
+	Tooltip:
+		Name: Night Hawk
+	Aircraft:
+		TurnSpeed: 40
+		Speed: 140
+	FallsToEarth:
+		Explosion: UnitExplode
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	RenderVoxels:
+		Image: blackhawk
+	BodyOrientation:
+		UseClassicPerspectiveFudge: false
+
+ch47:
+	Inherits: ^Aircraft
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: CH-47 Chinook
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	Health:
+		HP: 175
+	Armor:
+		Type: Light
+	Armament:
+		Weapon: BlackHawkCannon
+		LocalOffset: 128,-428,1024, 128,428,1024
+	WithMuzzleOverlay:
+	Voiced:
+		VoiceSet: NighthawkVoice
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~gaweap
+		Description: Heavy transport helicopter can carry vehicles or infantry. \n Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 1000
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	AttackAircraft:
+		Voice: Attack
+		AttackType: Hover
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 40
+		Speed: 240
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+		Crushes: crate
+	RenderVoxels:
+		Scale: 13
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	Cargo:
+		Types: Infantry
+		MaxWeight: 33
+		UnloadVoice: Move
+		RequiresCondition: !carryathing
+		LoadedCondition: hasCargoLoaded
+	WithCargoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		Palette: pips
+		CustomPipSequences:
+			blue: pip-blue
+			yellow: pip-yellow
+			green: pip-green
+			red: pip-red
+	Carryall:
+		BeforeLoadDelay: 5
+		BeforeUnloadDelay: 5
+		LocalOffset: 0,0,-600
+		PickUpCursor: undeploy
+		CarryCondition: carryingathing
+		RequiresCondition: !hasCargoLoaded
+		Voice: Move
+	SpawnActorOnDeath:
+		Actor: ch47husk
+	HitShape:
+
+
+ch47husk:
+	Inherits: ^HelicopterHusk
+	Tooltip:
+		Name: CH-47
+	Aircraft:
+		TurnSpeed: 40
+		Speed: 140
+	FallsToEarth:
+		Explosion: UnitExplode
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	RenderVoxels:
+		Image: ch47
+	BodyOrientation:
+		UseClassicPerspectiveFudge: false
+
+EuropanDrone:
+	Inherits: ^Aircraft
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: Europan Drone
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	Health:
+		HP: 175
+	Armor:
+		Type: Light
+	Armament:
+		Weapon: 7.62mm
+		LocalOffset: 0, 0, 60
+	WithMuzzleOverlay:
+	Voiced:
+		VoiceSet: NighthawkVoice
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~gaweap
+		Description: Infantry Transport Helicopter\nUndetectable by radar.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 1000
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	AttackAircraft:
+		Voice: Attack
+		AttackType: Hover
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 40
+		Speed: 240
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+		Crushes: crate
+	RenderVoxels:
+		Scale: 8
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	SpawnActorOnDeath:
+		Actor: edronehusk
+	HitShape:
+
+edronehusk:
+	Inherits: ^HelicopterHusk
+	Inherits@ResourceSeedOnDeath: ^ScrapSeedingVehicleSmall
+	Tooltip:
+		Name: Europan Drone
+	Aircraft:
+		TurnSpeed: 40
+		Speed: 140
+	FallsToEarth:
+		Explosion: UnitExplode
+	RevealsShroud:
+		Range: 7c0
+		Type: CenterPosition
+	RenderVoxels:
+		Image: europandrone
+		Scale: 8
+	BodyOrientation:
+		UseClassicPerspectiveFudge: false
+
+apachec:
+	Inherits: ^Aircraft
+	Inherits@EuropanDefaults: ^EuropanVehicle
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Tooltip:
+		Name: AH-64D Hydras
+	Selectable:
+		Bounds: 1689, 2896, 0, -965
+	GrantConditionOnDeploy:
+		UndeployedCondition: hydrason
+		DeployedCondition: hellfireson
+		Voice: Move
+	Health:
+		HP: 500
+	Armor:
+		Type: Light
+	Armament@PRIMARY:
+		Name: apachegun
+		Weapon: 30mm
+		LocalOffset: 928,0,128
+	Armament@hyds:
+		Name: hyds
+		Weapon: Hydra
+		RequiresCondition: hydrason
+		PauseOnCondition: !ammo1
+		LocalOffset: 128,-428,1024, 128,428,1024
+	Armament@hellfs:
+		Name: hellfs
+		Weapon: Hellfire
+		RequiresCondition: hellfireson
+		PauseOnCondition: !ammo2
+		LocalOffset: 128,-428,1024, 128,428,1024
+	WithMuzzleOverlay:
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 90
+		Prerequisites: ~gaweap
+		Description: Long range missile gunship \n Boasts 4 unguided hydra pods and a 30mm autocannon for engaging soft targets.\n  Strong vs Infantry and Buildings \n  Weak vs SAMs, Aircraft
+	Valued:
+		Cost: 1200
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	RevealsShroud:
+		Range: 18c0
+		Type: CenterPosition
+	AttackOmni:
+		Voice: Attack
+		Armaments: apachegun
+		AttackType: Hover
+	AttackFrontal@hellfires:
+		Voice: Attack
+		Armaments: hellfs
+		FacingTolerance: 0
+		RequiresCondition: hellfireson
+		PauseOnCondition: !ammo2
+	AttackFrontal@hydras:
+		Armaments: hyds
+		Voice: Attack
+		FacingTolerance: 0
+		RequiresCondition: hydrason
+		PauseOnCondition: !ammo1
+	Aircraft:
+		CruiseAltitude: 3072
+		LandableTerrainTypes: Clear, Rough, Road, DirtRoad, Ore, Gems
+		TurnSpeed: 15
+		TurnDeadzone: 10
+		Pitch: -25
+		Roll: 40
+		CanSlide: False
+		PitchSpeed: 10
+		RollSpeed: 10
+		RepulsionSpeed: 40
+		Speed: 350
+		AltitudeVelocity: 120
+		CruisingCondition: cruising
+	Voiced:
+		VoiceSet: HarrierVoice
+	AmmoPool@primary:
+		Armaments: hyds
+		Ammo: 30
+		AmmoCondition: ammo1
+	AmmoPool@secondary:
+		Armaments: hellfs
+		Ammo: 8
+		AmmoCondition: ammo2
+	Rearmable:
+		RearmActors: gaairc, amradr
+	RenderVoxels:
+		Image: apachec
+		LightAmbientColor: 1, 1, 1
+		Scale: 1
+	RenderSprites:
+	WithVoxelHelicopterBody:
+		TickRate: 1
+	Hovers@CRUISING:
+		RequiresCondition: cruising
+		BobDistance: -45
+	SpawnActorOnDeath:
+		Actor: apachechusk
+	HitShape:
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		FullSequence: pip-ammo
+		EmptySequence: pip-ammoempty
+		Palette: pips
+
+apachechusk:
+	Inherits: ^HelicopterHusk
+	Inherits: ^ScrapSeedingVehicleMedium
+	Tooltip:
+		Name: AH-64
+	Aircraft:
+		TurnSpeed: 20
+		Speed: 210
+	RenderVoxels:
+		Image: apachec
+		LightAmbientColor: 0.8, 0.8, 0.8
+		Scale: 1

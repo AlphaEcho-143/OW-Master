@@ -1,0 +1,242 @@
+^ModInfantry:
+	Inherits: ^Animal
+	stand:
+		Scale: 0.4
+		Facings: 8
+	run:
+		Scale: 0.4
+		Start: 9
+		Length: 6
+		Facings: 8
+		Tick: 100
+	idle1:
+		Scale: 0.4
+		Start: 73
+		Length: 10
+		Facings: 8
+		Tick: 120
+	idle2:
+		Scale: 0.4
+		Start: 153
+		Length: 10
+		Facings: 8
+		Tick: 120
+	die1:
+		Scale: 0.4
+		Start: 234
+		Length: 8
+		Facings: 8
+	die2:
+		Scale: 0.4
+		Start: 234
+		Length: 8
+		Facings: 8
+	die4:
+		Scale: 0.4
+		Filename: nukedie.shp
+		Length: *
+		Tick: 50
+	die5:
+		Scale: 0.4
+		Filename: yuridie.shp
+		Length: *
+		Tick: 80
+	die6:
+		Scale: 0.4
+		Filename: electro.shp
+		Length: *
+		Tick: 80
+	prone-stand:
+		Scale: 0.4
+		Start: 297
+		Facings: 8
+	prone-run:
+		Scale: 0.4
+		Start: 305
+		Length: 6
+		Facings: 8
+		Tick: 100
+	shoot:
+		Scale: 0.4
+		Start: 57
+		Length: 2
+		Facings: 8
+		Tick: 80
+	prone-shoot:
+		Scale: 0.4
+		Start: 352
+		Length: 2
+		Facings: 8
+		Tick: 80
+	liedown:
+		Scale: 0.4
+		Start: 305
+		Length: 2
+		Facings: 8
+		Tick: 100
+	standup:
+		Scale: 0.4
+		Start: 305
+		Length: 2
+		Facings: 8
+		Tick: 100
+
+europae1:
+	Inherits: ^ModInfantry
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: europae1.shp
+	run:
+		Tick: 100
+	icon:
+		Filename: europan_soldier.png
+
+europae2:
+	Inherits: ^Animal
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: europae2.shp
+	stand:
+		Start: 0
+		Length: 1
+		Scale: 0.4
+		Facings: 8
+	run:
+		Scale: 0.4
+		Start: 8
+		Length: 9
+		Facings: 8
+		Tick: 100
+	shoot:
+		Scale: 0.4
+		Start: 80
+		Length: 2
+		Facings: 8
+		Tick: 80
+	idle1:
+		Scale: 0.4
+		Start: 96
+		Length: 9
+		Facings: 8
+		Tick: 120
+	idle2:
+		Scale: 0.4
+		Start: 168
+		Length: 9
+		Facings: 8
+		Tick: 120
+	prone-stand:
+		Scale: 0.4
+		Start: 280
+		Stride: 8
+		Facings: 8
+	prone-run:
+		Scale: 0.4
+		Start: 280
+		Length: 9
+		Facings: 8
+		Tick: 100
+	prone-shoot:
+		Scale: 0.4
+		Start: 351
+		Length: 2
+		Facings: 8
+		Tick: 80
+	liedown:
+		Scale: 0.4
+		Start: 239
+		Length: 5
+		Facings: 8
+		Tick: 100
+	standup:
+		Scale: 0.4
+		Start: 239
+		Length: 5
+		Facings: 8
+		Tick: 100
+	die1:
+		Scale: 0.4
+		Start: 367
+		Length: 5
+		Facings: 8
+	die2:
+		Scale: 0.4
+		Start: 367
+		Length: 5
+		Facings: 8
+	die4:
+		Scale: 0.4
+		Filename: nukedie.shp
+		Length: *
+		Tick: 50
+	die5:
+		Scale: 0.4
+		Filename: yuridie.shp
+		Length: *
+		Tick: 80
+	die6:
+		Scale: 0.4
+		Filename: electro.shp
+		Length: *
+		Tick: 80
+	bash:
+		Scale:0.4
+		Start: 408
+		Length: 5
+		Tick: 50
+	icon:
+		Filename: conscript.png
+
+europapilot:
+	Inherits: ^ModInfantry
+	Inherits@MC: ^MindControllable
+	Defaults:
+		Filename: europa_pilot.shp
+	icon:
+		Filename: europa_pilot.png
+	idle1:
+		Scale: 0.4
+		Start: 9
+		Length: 10
+		Facings: 1
+		Tick: 120
+	idle2:
+		Scale: 0.4
+		Start: 9
+		Length: 10
+		Facings: 1
+		Tick: 120
+	run:
+		Start: 18
+		Length: 9
+		Facings: 8
+	shoot:
+		Start: 90
+		Length: 2
+	prone-run:
+		Start: 105
+		Length: 9
+	prone-stand:
+		Start: 105
+		Stride: 9
+	prone-shoot:
+		Start: 176
+		Length: 2
+	die1:
+		Start: 193
+		Length: 7
+	die2:
+		Start: 193
+		Length: 7
+	liedown:
+		Scale: 0.4
+		Start: 106
+		Length: 2
+		Facings: 8
+		Tick: 100
+	standup:
+		Scale: 0.4
+		Start: 106
+		Length: 2
+		Facings: 8
+		Tick: 100

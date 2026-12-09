@@ -1,0 +1,4 @@
+^EuropanVehicle:
+  	AcceptsDeliveredExperience:
+		ValidTypes: pilot
+		ValidRelationships: Ally

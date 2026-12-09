@@ -1,0 +1,56 @@
+mmch:
+	Inherits: ^EmpOverlay
+	Inherits@2: ^CannonMuzzle
+	stand:
+		Filename: titan.shp
+		Facings: -8
+		Length: 1
+		Stride: 16
+		ShadowStart: 161
+		Scale: 0.9
+	dead:
+		Filename: titan.shp
+		Facings: -8
+		Length: 1
+		Stride: 16
+		ShadowStart: 161
+		Tick: 60
+		Scale: 0.9
+	move:
+		Filename: titan.shp
+		Length: 16
+		Facings: -8
+		ShadowStart: 161
+		Scale: 0.9
+	turret:
+		Filename: titan.shp
+		Length: 1
+		Start: 128
+		Facings: -32
+		ShadowStart: 289
+		Offset: 0, 1, 12
+		Scale: 0.9
+	barrel:
+		Filename: titan-barrel.shp
+		Start: 0
+		Facings: -32
+	barrel2:
+		Filename: buggyturret2.shp
+		Start: 0
+		Facings: -32
+		Offset: 0,-9, 9
+	muzzle2:
+		Filename: sparks.shp
+		Length: *
+		Tick: 25
+		Offset: 0,0, 24
+	emp-overlay:
+		Offset: 0, -13, 50
+	cloud:
+		Offset: 0,-22, 22
+	bullparticle:
+		Offset: 0, -28, 28
+	shield:
+		Offset: 0,-15,15
+	icon:
+		Filename: mmchicon.shp

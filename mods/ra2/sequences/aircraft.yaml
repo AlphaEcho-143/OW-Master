@@ -1,0 +1,79 @@
+asw:
+	icon:
+		Filename: xxicon.shp
+
+beag:
+	icon:
+		Filename: beagicon.shp
+
+cargoplane:
+	icon:
+		Filename: xxicon.shp
+
+falc:
+	icon:
+		Filename: falcicon.shp
+
+hind:
+	icon:
+		Filename: hindicon.shp
+
+mi24:
+	icon:
+		Filename: hindicon.shp
+
+mi24euruska:
+	icon:
+		Filename: hindicon.shp
+
+apachec:
+	icon:
+		Filename: ah64cameo.shp
+
+apacheatgm:
+	icon:
+		Filename: ah64cameo.shp
+
+blackhawk:
+	icon:
+		Filename: uh60cameo.shp
+
+europandrone:
+	icon:
+		Filename: europandronecameo.shp
+
+eurasiandrone2:
+	icon:
+		Filename: eurasiandronecameo.shp
+
+hornet:
+	icon:
+		Filename: xxicon.shp
+
+norca:
+	icon:
+		Filename: xxicon.shp
+
+pdplane:
+	icon:
+		Filename: xxicon.shp
+
+a10:
+	icon:
+		Filename: xxicon.shp
+
+shad:
+	Inherits@MC: ^MindControllable
+	Inherits@Muzzle: ^WithMachineGunMuzzle
+	icon:
+		Filename: shadicon.shp
+	muzzle:
+		Filename: shad.shp
+
+zep:
+	icon:
+		Filename: zepicon.shp
+
+ch47:
+	icon:
+		Filename: ch47cameo.shp

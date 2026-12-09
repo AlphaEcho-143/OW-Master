@@ -1,0 +1,300 @@
+eurasiathrall:
+	Inherits@1: ^Infantry
+	Inherits@Eurasianinf: ^EurasianCyborgInfantry
+	Inherits@2: ^DeadDroppable
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable	
+	Buildable:
+		Queue: Infantry
+		Prerequisites: ~nahand
+		BuildPaletteOrder: 20
+		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 100
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	DeliversCash:
+		Payload: 50
+		PlayerExperience: 5
+		Voice: Move
+	Tooltip:
+		Name: Cyborg Runner
+	Selectable:
+		Bounds: 482, 1448, 0, -530
+	Health:
+		HP: 200
+	Passenger:
+		CustomPipType: green
+	RevealsShroud:
+		Range: 8c0
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	Armament@primary:
+		Weapon: CyborgPunch
+	AutoTarget:
+		ScanRadius: 8
+		InitialStance: AttackAnything
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	Voiced:
+		VoiceSet: ConscriptVoice
+	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	QuantizeFacingsFromSequence:
+		Sequence: stand
+
+courage:
+	Inherits: ^Vehicle
+	-Voiced:
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 110
+		Prerequisites: ~naweap
+		Description: Eurasian biomech harvester unit
+	Valued:
+		Cost: 1100
+	Tooltip:
+		Name: Mother Courage
+	Targetable@RadiationImmunity:
+		TargetTypes: ImmuneToRadiation
+	Selectable:
+		Priority: 7
+		Bounds: 1544, 2509, 0, -289
+	Mobile:
+		Speed: 60
+		TurnSpeed: 32
+		Locomotor: tracked
+	Harvester:
+		Capacity: 20
+		Resources: Ore, Gems, Cycorpses
+		BaleUnloadDelay: 1
+		SearchFromProcRadius: 24
+		SearchFromHarvesterRadius: 12
+		HarvestFacings: 8
+		EmptyCondition: no-ore
+	Health:
+		HP: 60000
+	Armor:
+		Type: Heavy
+	RevealsShroud:
+		Range: 8c0
+	WithHarvestAnimation:
+	WithMoveAnimation:
+		MoveSequence: run
+	WithIdleAnimation:
+		Sequences: idle1, idle2
+		Interval 60, 750
+		RequiresCondition: !attack || !move
+	WithHarvestOverlay:
+		LocalOffset: 121,0,0
+		Palette: effect
+	RenderSprites:
+	WithFacingSpriteBody:
+	HitShape:
+	WithHarvesterPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		PipCount: 7
+		Palette: pips
+		ResourceSequences:
+			Ore: pip-yellow
+			Gems: pip-red
+	Armament@primary:
+		Name: primary
+		Weapon: mcstomp
+	AttackFrontal:
+		FacingTolerance: 0
+	WithAttackAnimation@stomp:
+		Armament: primary
+		Sequence: stomp
+	AutoTarget:
+		ScanRadius: 6
+		InitialStance: AttackAnything
+	GrantConditionOnAttack:
+		Condition: fighting
+		RevokeDelay: 80
+
+eurasiae1:
+	Inherits@1: ^Infantry
+	Inherits@2: ^Parachutable
+	Inherits@Eurasianinf: ^EurasianCyborgInfantry
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Buildable:
+		Queue: Infantry
+		Prerequisites: ~nahand
+		BuildPaletteOrder: 20
+		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+	Valued:
+		Cost: 100
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	DeliversCash:
+		Payload: 50
+		PlayerExperience: 5
+		Voice: Move
+	Tooltip:
+		Name: Eurasian Soldier
+	Selectable:
+		Bounds: 482, 1448, 0, -530
+	Health:
+		HP: 200
+	Passenger:
+		CustomPipType: green
+	RevealsShroud:
+		Range: 8c0
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	Armament@primary:
+		Weapon: 12.7mm
+		RequiresCondition: !rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@elite:
+		Weapon: 12.7mm
+		RequiresCondition: rank-elite && !melee
+		LocalOffset: 200,0,1500
+	Armament@meleeWPN:
+		Weapon: RifleButt
+		PauseOnCondition: !melee
+	WithInfantryBody:
+		DefaultAttackSequence: shoot
+	-Voiced:
+	ProducibleWithLevel:
+		Prerequisites: barracks.infiltrated
+	QuantizeFacingsFromSequence:
+		Sequence: stand
+	ExternalCondition@melee:
+		Condition: melee
+
+k2eurasia:
+	Inherits: ^Vehicle
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Valued:
+		Cost: 900
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Tooltip:
+		Name: K2
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 20
+		Prerequisites: ~naweap
+		Description: Soviet Main Battle Tank.\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft
+	Mobile:
+		Speed: 130
+		TurnSpeed: 30
+		Locomotor: heavytracked
+		CanMoveBackward: True
+	Health:
+		HP: 400
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		TurnSpeed: 30
+	Armament@primary:
+		Weapon: 120mm
+		LocalOffset: 768,0,512
+		MuzzleSequence: muzzle
+		RequiresCondition: !rank-elite
+	Armament@elite:
+		Weapon: 120mmE
+		LocalOffset: 768,0,512
+		MuzzleSequence: muzzle-2
+		RequiresCondition: rank-elite
+	AttackTurreted:
+		Voice: Attack
+	WithMuzzleOverlay:
+	AutoTarget:
+	RenderSprites:
+	Selectable:
+		Bounds: 1544, 2509, 0, -289
+	RenderVoxels:
+	WithVoxelBody:
+	WithVoxelTurret:
+	Voiced:
+		VoiceSet: SovietVehicleVoice
+	ProducibleWithLevel:
+		Prerequisites: warfactory.infiltrated
+	HitShape@front:
+		TargetableOffsets: 420,0,0
+		ArmorTypes: Heavy
+		Type: Rectangle
+			LocalYaw: 0
+			TopLeft: -512, -1000
+			BottomRight: 512, 100
+	HitShape@rear:
+		TargetableOffsets: -420,0,0
+		ArmorTypes: Light
+		Type: Rectangle
+			LocalYaw: 0
+			TopLeft: -512, -100
+			BottomRight: 512, 1000
+
+t90euruska:
+	Inherits: ^Vehicle
+	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
+	Inherits@MC: ^MindControllable
+	Valued:
+		Cost: 900
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
+	Tooltip:
+		Name: T90
+	Buildable:
+		Queue: Vehicle
+		BuildPaletteOrder: 20
+		Prerequisites: ~naweap
+		Description: Soviet Main Battle Tank.\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft
+	Mobile:
+		Speed: 130
+		TurnSpeed: 30
+		Locomotor: heavytracked
+		CanMoveBackward: True
+	Health:
+		HP: 400
+	RevealsShroud:
+		Range: 8c0
+	Turreted:
+		TurnSpeed: 30
+	Armament@primary:
+		Weapon: 120mm
+		LocalOffset: 768,0,512
+		MuzzleSequence: muzzle
+		RequiresCondition: !rank-elite
+	Armament@elite:
+		Weapon: 120mmE
+		LocalOffset: 768,0,512
+		MuzzleSequence: muzzle-2
+		RequiresCondition: rank-elite
+	AttackTurreted:
+		Voice: Attack
+	WithMuzzleOverlay:
+	AutoTarget:
+	RenderSprites:
+	Selectable:
+		Bounds: 1544, 2509, 0, -289
+	RenderVoxels:
+		Scale: 1.4
+	WithVoxelBody:
+	WithVoxelTurret:
+	Voiced:
+		VoiceSet: SovietVehicleVoice
+	ProducibleWithLevel:
+		Prerequisites: warfactory.infiltrated
+	HitShape@front:
+		TargetableOffsets: 420,0,0
+		ArmorTypes: Heavy
+		Type: Rectangle
+			LocalYaw: 0
+			TopLeft: -512, -1000
+			BottomRight: 512, 100
+	HitShape@rear:
+		TargetableOffsets: -420,0,0
+		ArmorTypes: Light
+		Type: Rectangle
+			LocalYaw: 0
+			TopLeft: -512, -100
+			BottomRight: 512, 1000
