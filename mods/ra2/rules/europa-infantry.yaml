@@ -154,10 +154,10 @@ europae2:
 		Name: Melee
 		Weapon: RifleButt
 		PauseOnCondition: !melee
-	AttackFrontal:
+	AttackFrontalTracking:
 		Voice: Attack
-		Armaments: PrimaryE, Primary, Melee
-		FacingTolerance: 0
+		Armaments: Primary, Melee
+	FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 		AttackSequences:
@@ -185,3 +185,7 @@ europae2:
 		StartIfBelow: 100
 	WithShadow:
 		Offset: 0,0,-5
+	GrantConditionOnTargetRange@melee:
+		Condition: melee
+		Range: 1c512
+		ExitBuffer: 0c256
