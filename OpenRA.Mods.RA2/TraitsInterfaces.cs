@@ -9,6 +9,7 @@
  */
 #endregion
 
+using OpenRA.Mods.RA2.Activities;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.RA2.Traits
@@ -17,9 +18,9 @@ namespace OpenRA.Mods.RA2.Traits
 	public interface INotifyAttackTarget
 	{
 		/// <summary>
-		/// Called every tick while an AttackTracking activity runs, with the actor's current attack target,
+		/// Called each time an AttackTracking activity ticks (NOT while it is running a chase move), with the current attack target,
 		/// and once with Target.Invalid when that activity ends or is cancelled.
 		/// </summary>
-		void AttackTargetUpdated(Actor self, in Target target);
+		void AttackTargetUpdated(Actor self, in Target target, AttackTracking attack);
 	}
 }

@@ -37,9 +37,18 @@ namespace OpenRA.Mods.RA2.Activities
 			// Hidden or invalid targets are reported as Invalid rather than guessing where they are.
 			var current = !done && target.IsValidFor(self) ? target : Target.Invalid;
 			foreach (var listener in listeners)
-				listener.AttackTargetUpdated(self, current);
+				listener.AttackTargetUpdated(self, current, this);
 
 			return done;
+		}
+
+		/// <summary>
+		/// Cancels an in-progress chase move so the attack ranges are recalculated on the next tick,
+		/// e.g. after a condition changed which armaments are active.
+		/// </summary>
+		public void CancelMove(Actor self)
+		{
+			ChildActivity?.Cancel(self);
 		}
 
 		protected override void OnLastRun(Actor self)
@@ -47,7 +56,7 @@ namespace OpenRA.Mods.RA2.Activities
 			base.OnLastRun(self);
 
 			foreach (var listener in listeners)
-				listener.AttackTargetUpdated(self, Target.Invalid);
+				listener.AttackTargetUpdated(self, Target.Invalid, this);
 		}
 	}
 }
