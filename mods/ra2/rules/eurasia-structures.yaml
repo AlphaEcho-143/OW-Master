@@ -92,3 +92,26 @@ eurasiadz:
 	Exit@2_2:
 		SpawnOffset: -170,810,0
 		ExitCell: 2, 2
+
+adsmcv:
+	Inherits: smcv
+	Buildable:
+		Queue: Support
+		BuildPaletteOrder: 80
+		Prerequisites: structures.soviets
+		Description: Deploys into a Construction Yard.
+	Valued:
+		Cost: 400
+	RenderSprites:
+		Image: smcv
+	RenderVoxels:
+		Image: smcv
+	WithVoxelBody:
+	-Transforms:
+	TransformsWithPlacement:
+		Voice: Move
+		IntoActor: nalasr
+		Offset: -1,-1
+		Facing: 384
+		TransformSounds: uplace.wav
+		NoTransformNotification: BuildingCannotPlaceAudio

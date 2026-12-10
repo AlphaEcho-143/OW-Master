@@ -168,6 +168,8 @@ europae2:
 		Prerequisites: barracks.infiltrated
 	QuantizeFacingsFromSequence:
 		Sequence: stand
+	ExternalCondition@melee:
+		Condition: melee
 	ExternalCondition@armory:
 		Condition: armory-radius
 	ExternalCondition@barracks-selfheal:

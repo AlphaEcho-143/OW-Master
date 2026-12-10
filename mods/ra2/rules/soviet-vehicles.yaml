@@ -42,29 +42,6 @@ smcv:
 		VoiceSet: SovietVehicleVoice
 	HitShape:
 
-adsmcv:
-	Inherits: smcv
-	Buildable:
-		Queue: Support
-		BuildPaletteOrder: 80
-		Prerequisites: structures.soviets
-		Description: Deploys into a Construction Yard.
-	Valued:
-		Cost: 400
-	RenderSprites:
-		Image: smcv
-	RenderVoxels:
-		Image: smcv
-	WithVoxelBody:
-	-Transforms:
-	TransformsWithPlacement:
-		Voice: Move
-		IntoActor: nalasr
-		Offset: -1,-1
-		Facing: 384
-		TransformSounds: uplace.wav
-		NoTransformNotification: BuildingCannotPlaceAudio
-
 harv:
 	Inherits: ^Vehicle
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
