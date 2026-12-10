@@ -40,8 +40,8 @@ namespace OpenRA.Mods.Common.Traits
 			public readonly WPos Pos;
 			public readonly CPos Cell;
 			public readonly WDist Range;
-			public readonly float Intensity;
-			public readonly float3 Tint;
+			public float Intensity;
+			public float3 Tint;
 
 			public LightSource(WPos pos, CPos cell, WDist range, float intensity, in float3 tint)
 			{
@@ -104,6 +104,20 @@ namespace OpenRA.Mods.Common.Traits
 
 			lightSources.Remove(token);
 			partitionedLightSources.Remove(source);
+			if (CellChanged != null)
+				foreach (var c in map.FindTilesInCircle(source.Cell, (source.Range.Length + 1023) / 1024))
+					CellChanged(c.ToMPos(map));
+		}
+
+		/// <summary>Changes the intensity and tint of an existing light, e.g. to fade it out, without moving or resizing it.</summary>
+		public void UpdateLightSource(int token, float intensity, in float3 tint)
+		{
+			if (!lightSources.TryGetValue(token, out var source))
+				return;
+
+			source.Intensity = intensity;
+			source.Tint = tint;
+
 			if (CellChanged != null)
 				foreach (var c in map.FindTilesInCircle(source.Cell, (source.Range.Length + 1023) / 1024))
 					CellChanged(c.ToMPos(map));

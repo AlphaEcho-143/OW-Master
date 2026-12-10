@@ -23,6 +23,8 @@
 				Palette: player
 				Name: Cyborg Corpses
 	TerrainLighting:
+	TemporaryLights:
+		MaxLights: 40
 	DebugVisualizations:
 	Locomotor@FOOT:
 		Name: foot

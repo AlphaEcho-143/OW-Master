@@ -209,8 +209,11 @@ MirageGunE:
 			Concrete: 60
 			Drone: 60
 			Rocket: 100
-	LightFlashWarhead@BULLETGLOW:
-		Actor: FlashTest
+	Warhead@GLOW: LightFlash
+		Color: 6EC8FF
+	  Range: 6c0
+	  Strength: 1.0
+	  Duration: 16
 
 
 120mmE:
