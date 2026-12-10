@@ -157,7 +157,7 @@ europae2:
 	AttackFrontalTracking:
 		Voice: Attack
 		Armaments: Primary, Melee
-	FacingTolerance: 0
+		FacingTolerance: 0
 	WithInfantryBody:
 		DefaultAttackSequence: shoot
 		AttackSequences:
