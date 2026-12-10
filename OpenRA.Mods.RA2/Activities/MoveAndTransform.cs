@@ -27,6 +27,7 @@ namespace OpenRA.Mods.RA2.Activities
 		readonly CPos cell;
 		readonly IMove move;
 
+		int waited;
 		bool transformQueued;
 
 		public MoveAndTransform(Actor self, TransformsWithPlacement transforms, CPos cell)
@@ -51,8 +52,18 @@ namespace OpenRA.Mods.RA2.Activities
 			if (!transformQueued)
 			{
 				// The spot may have been taken or unreachable by the time we arrive.
-				if (self.Location != cell || !transforms.CanDeploy())
+				if (self.Location != cell)
 				{
+					transforms.NotifyCannotDeploy();
+					return true;
+				}
+
+				if (!transforms.CanDeploy())
+				{
+					// Friendly units we told to move aside may still be on their way out.
+					if (waited++ < transforms.ClearanceWaitTicks && transforms.CanDeployAt(transforms.TopLeftFor(cell), true))
+						return false;
+
 					transforms.NotifyCannotDeploy();
 					return true;
 				}

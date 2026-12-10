@@ -56,6 +56,7 @@ adsmcv:
 	RenderVoxels:
 		Image: smcv
 	WithVoxelBody:
+	-Transforms:
 	TransformsWithPlacement:
 		Voice: Move
 		IntoActor: nalasr

@@ -95,7 +95,7 @@ namespace OpenRA.Mods.RA2.Orders
 
 			// If several actors were selected, the one closest to the chosen spot does the deploying.
 			var deployer = deployers
-				.Where(d => d.CanDeployAt(topLeft))
+				.Where(d => d.CanDeployAt(topLeft, true))
 				.OrderBy(d => (d.Self.Location - d.UnitCellFor(topLeft)).LengthSquared)
 				.ThenBy(d => d.Self.ActorID)
 				.FirstOrDefault();
@@ -108,7 +108,42 @@ namespace OpenRA.Mods.RA2.Orders
 
 			world.CancelInputMode();
 
+			// Idle friendly units standing in the footprint are told to step aside first.
+			foreach (var o in ClearBlockersOrders(deployer, topLeft))
+				yield return o;
+
 			yield return new Order(TransformsWithPlacement.PlaceOrder, deployer.Self, Target.FromCell(world, topLeft), queued || mi.Modifiers.HasModifier(Modifiers.Shift));
+		}
+
+		IEnumerable<Order> ClearBlockersOrders(TransformsWithPlacement deployer, CPos topLeft)
+		{
+			var footprint = buildingInfo.Tiles(topLeft).ToArray();
+			var adjacentTiles = OpenRA.Mods.Common.Util.ExpandFootprint(footprint, true).Except(footprint)
+				.Where(world.Map.Contains).ToList();
+
+			foreach (var blocker in deployer.ClearableBlockers(topLeft))
+			{
+				var move = blocker.TraitOrDefault<IMove>();
+
+				CPos moveCell;
+				if (move is Mobile mobile)
+				{
+					var availableCells = adjacentTiles.Where(t => mobile.CanEnterCell(t)).ToList();
+					if (availableCells.Count == 0)
+						continue;
+
+					moveCell = blocker.ClosestCell(availableCells);
+				}
+				else if (move is Aircraft)
+					moveCell = blocker.Location;
+				else
+					continue;
+
+				yield return new Order("Move", blocker, Target.FromCell(world, moveCell), false)
+				{
+					SuppressVisualFeedback = true
+				};
+			}
 		}
 
 		void IOrderGenerator.Tick(World world)
@@ -139,7 +174,7 @@ namespace OpenRA.Mods.RA2.Orders
 			var tiles = buildingInfo.Tiles(topLeft).ToArray();
 			var footprint = new Dictionary<CPos, PlaceBuildingCellType>();
 
-			if (deployers.Any(d => d.CanDeployAt(topLeft)))
+			if (deployers.Any(d => d.CanDeployAt(topLeft, true)))
 			{
 				foreach (var t in tiles)
 					footprint[t] = PlaceBuildingCellType.Valid;
@@ -147,7 +182,7 @@ namespace OpenRA.Mods.RA2.Orders
 			else
 			{
 				// Show which tiles are the problem. If they are all fine the actor just can't get there.
-				var buildable = tiles.ToDictionary(t => t, t => deployers.Any(d => world.IsCellBuildable(t, actorInfo, buildingInfo, d.Self)));
+				var buildable = tiles.ToDictionary(t => t, t => deployers.Any(d => d.IsTileFree(t, true)));
 				var allBuildable = buildable.Values.All(b => b);
 				foreach (var t in tiles)
 					footprint[t] = !allBuildable && buildable[t] ? PlaceBuildingCellType.Valid : PlaceBuildingCellType.Invalid;

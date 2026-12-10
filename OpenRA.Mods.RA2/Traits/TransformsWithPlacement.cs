@@ -10,6 +10,7 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Linq;
 using OpenRA.Mods.Common;
 using OpenRA.Mods.Common.Orders;
 using OpenRA.Mods.Common.Traits;
@@ -24,6 +25,9 @@ namespace OpenRA.Mods.RA2.Traits
 		"If IntoActor is not a building this behaves exactly like Transforms.")]
 	public class TransformsWithPlacementInfo : TransformsInfo
 	{
+		[Desc("Ticks to wait after arriving for friendly units that were told to move out of the footprint, before giving up.")]
+		public readonly int ClearanceWaitTicks = 50;
+
 		public override object Create(ActorInitializer init) { return new TransformsWithPlacement(init, this); }
 	}
 
@@ -36,6 +40,7 @@ namespace OpenRA.Mods.RA2.Traits
 		public readonly ActorInfo IntoActorInfo;
 		public readonly BuildingInfo IntoBuildingInfo;
 		public readonly string Faction;
+		public readonly int ClearanceWaitTicks;
 
 		IPositionable positionable;
 
@@ -46,6 +51,7 @@ namespace OpenRA.Mods.RA2.Traits
 			IntoActorInfo = Self.World.Map.Rules.Actors[info.IntoActor];
 			IntoBuildingInfo = IntoActorInfo.TraitInfoOrDefault<BuildingInfo>();
 			Faction = init.GetValue<FactionInit, string>(Self.Owner.Faction.InternalName);
+			ClearanceWaitTicks = info.ClearanceWaitTicks;
 		}
 
 		/// <summary>The cell the actor has to stand on for the transformed actor's footprint to start at buildingTopLeft.</summary>
@@ -65,14 +71,69 @@ namespace OpenRA.Mods.RA2.Traits
 			return positionable == null || positionable.CanEnterCell(cell, Self, BlockedByActor.Immovable);
 		}
 
-		/// <summary>Whether the actor could move to and deploy at a spot where the new building's footprint starts at buildingTopLeft.</summary>
-		public bool CanDeployAt(CPos buildingTopLeft)
+		/// <summary>Where the new building's footprint starts when deploying from unitCell.</summary>
+		public CPos TopLeftFor(CPos unitCell)
+		{
+			return unitCell + Info.Offset;
+		}
+
+		/// <summary>
+		/// Whether the actor could move to and deploy at a spot where the new building's footprint starts at buildingTopLeft.
+		/// With allowClearing, idle friendly units standing in the footprint don't count as blocking, because they can be told to move aside.
+		/// </summary>
+		public bool CanDeployAt(CPos buildingTopLeft, bool allowClearing = false)
 		{
 			if (IsTraitPaused || IsTraitDisabled || IntoBuildingInfo == null)
 				return false;
 
-			return CanReachCell(buildingTopLeft)
-				&& Self.World.CanPlaceBuilding(buildingTopLeft, IntoActorInfo, IntoBuildingInfo, Self);
+			if (!CanReachCell(buildingTopLeft))
+				return false;
+
+			if (!allowClearing)
+				return Self.World.CanPlaceBuilding(buildingTopLeft, IntoActorInfo, IntoBuildingInfo, Self);
+
+			return IntoBuildingInfo.AllowInvalidPlacement || IntoBuildingInfo.Tiles(buildingTopLeft).All(t => IsTileFree(t, true));
+		}
+
+		/// <summary>Whether one tile of the footprint is free, optionally counting units that can be moved away as free.</summary>
+		public bool IsTileFree(CPos tile, bool allowClearing)
+		{
+			var world = Self.World;
+			if (!world.Map.Contains(tile))
+				return false;
+
+			var resourceLayer = world.WorldActor.TraitOrDefault<IResourceLayer>();
+			if (!IntoBuildingInfo.AllowPlacementOnResources && resourceLayer != null && resourceLayer.GetResource(tile).Type != null)
+				return false;
+
+			if (world.IsCellBuildable(tile, IntoActorInfo, IntoBuildingInfo, Self))
+				return true;
+
+			if (!allowClearing)
+				return false;
+
+			// Something is in the way. That is fine if it is only units we can move aside, as long as the tile is otherwise buildable.
+			if (world.WorldActor.Trait<BuildingInfluence>().AnyBuildingAt(tile))
+				return false;
+
+			if (world.Map.Ramp[tile] != 0 || !IntoBuildingInfo.TerrainTypes.Contains(world.Map.GetTerrainInfo(tile).Type))
+				return false;
+
+			return world.ActorMap.GetActorsAt(tile).All(a => a == Self || IsClearable(a));
+		}
+
+		/// <summary>Idle friendly units standing in the footprint, which can be ordered to move out of the way.</summary>
+		public IEnumerable<Actor> ClearableBlockers(CPos buildingTopLeft)
+		{
+			return IntoBuildingInfo.Tiles(buildingTopLeft)
+				.SelectMany(t => Self.World.ActorMap.GetActorsAt(t))
+				.Where(a => a != Self && IsClearable(a))
+				.Distinct();
+		}
+
+		bool IsClearable(Actor a)
+		{
+			return a.Owner == Self.Owner && !a.IsDead && a.IsIdle && a.TraitOrDefault<IMove>() != null;
 		}
 
 		public void NotifyCannotDeploy()
@@ -145,7 +206,7 @@ namespace OpenRA.Mods.RA2.Traits
 			if (order.OrderString == PlaceOrder)
 			{
 				var topLeft = self.World.Map.CellContaining(order.Target.CenterPosition);
-				if (!CanDeployAt(topLeft))
+				if (!CanDeployAt(topLeft, true))
 				{
 					if (!order.Queued)
 						NotifyCannotDeploy();
