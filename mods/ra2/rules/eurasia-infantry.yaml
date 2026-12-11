@@ -79,7 +79,7 @@ courage:
 	Armor:
 		Type: Heavy
 	RevealsShroud:
-		Range: 8c0
+		Range: 12c0
 	WithHarvestAnimation:
 	WithMoveAnimation:
 		MoveSequence: run
