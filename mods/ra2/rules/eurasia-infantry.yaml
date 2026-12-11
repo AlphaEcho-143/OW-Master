@@ -85,10 +85,12 @@ courage:
 		MoveSequence: run
 	GrantConditionOnMovement:
 		Condition: moving
+	GrantConditionOnHarvesting:
+		Condition: harvesting
 	WithIdleAnimation:
 		Sequences: idle1, idle2
 		Interval: 60, 750
-		RequiresCondition: !moving && !fighting && !attacking
+		RequiresCondition: !moving && !fighting && !attacking && !harvesting
 	WithHarvestOverlay:
 		LocalOffset: 121,0,0
 		Palette: effect
