@@ -92,7 +92,7 @@ zep:
 	Tooltip:
 		Name: Kirov Airship
 	Buildable:
-		Queue: Vehicle
+		Queue: Vehicle.Soviet
 		BuildPaletteOrder: 90
 		Prerequisites: ~naweap, natech
 	Selectable:
@@ -234,7 +234,7 @@ mi24euruska:
 		LocalOffset: 128,-428,1024, 128,428,1024
 	WithMuzzleOverlay:
 	Buildable:
-		Queue: Vehicle
+		Queue: Vehicle.Soviet
 		BuildPaletteOrder: 90
 		Prerequisites: ~naweap
 		Description: Long range missile gunship and transport \n Boasts 4 unguided S-8 pods and a 12.7mm MG for engaging soft targets.\n  Strong vs Infantry and Buildings \n  Weak vs SAMs, Aircraft

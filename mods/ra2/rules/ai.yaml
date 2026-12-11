@@ -110,6 +110,7 @@ Player:
 		ProtectionTypes: gacnst, gapowr, gapile, garefn, gaairc, amradr, gaweap, gayard, gadept, gatech, gapill, nasam, gtgcan, gaorep, gaspysat, gagap, gaweat, gacsph, atesla, nacnst, napowr, nahand, narefn, naradr, naweap, nayard, nadept, nanrct, natech, naclon, napsis, nairon, namisl, naflak, tesla, nalasr, amcv, cmin, smcv, harv
 	UnitBuilderBotModule@test:
 		RequiresCondition: enable-test-ai
+		UnitQueues: Vehicle, Infantry, Plane, Ship, Aircraft, Infantry.Soviet, Vehicle.Soviet
 		UnitsToBuild:
 			e1: 90
 			e2: 90

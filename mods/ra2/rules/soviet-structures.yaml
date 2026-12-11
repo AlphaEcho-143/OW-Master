@@ -189,7 +189,17 @@ nahand:
 		SpawnOffset: 0,0,0
 		ExitCell: 2, 2
 	Production:
-		Produces: Infantry
+		Produces: Infantry.Soviet
+	ProductionQueue:
+		Type: Infantry.Soviet
+		Group: Infantry
+		DisplayOrder: 2
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	PrimaryBuilding:
 		PrimaryCondition: primary
 		SelectionNotification: PrimaryBuildingSelected
@@ -206,7 +216,7 @@ nahand:
 		Position: Top
 		RequiresCondition: primary
 	ProductionBar:
-		ProductionType: Infantry
+		ProductionType: Infantry.Soviet
 	Power:
 		Amount: -10
 	InfiltrateForSupportPower:
@@ -370,7 +380,17 @@ naweap:
 	Exit@1:
 		ExitCell: 5,1
 	Production:
-		Produces: Vehicle
+		Produces: Vehicle.Soviet
+	ProductionQueue:
+		Type: Vehicle.Soviet
+		Group: Vehicle
+		DisplayOrder: 3
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	PrimaryBuilding:
 		PrimaryCondition: primary
 		SelectionNotification: PrimaryBuildingSelected
@@ -380,7 +400,7 @@ naweap:
 		Position: Top
 		RequiresCondition: primary
 	ProductionBar:
-		ProductionType: Vehicle
+		ProductionType: Vehicle.Soviet
 	GrantConditionOnProduction@helicopters:
 		Actors: shad
 		Condition: roof-open

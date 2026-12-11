@@ -446,7 +446,7 @@ Container@PLAYER_WIDGETS:
 							ImageCollection: power-icons
 							ImageName: power-normal
 		Container@SIDEBAR_PRODUCTION:
-			Logic: ClassicProductionLogic
+			Logic: HybridProductionLogic
 			X: WINDOW_RIGHT - 234
 			Y: 275
 			Width: 234

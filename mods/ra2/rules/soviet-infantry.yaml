@@ -4,7 +4,7 @@ e2:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
+		Queue: Infantry.Soviet
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 20
 		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
@@ -50,7 +50,7 @@ flakt:
 	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
+		Queue: Infantry.Soviet
 		Prerequisites: naradr, ~nahand
 		BuildPaletteOrder: 70
 		Description: Anti-Air/Anti-Infantry unit.\n  Strong vs Aircraft, Infantry\n  Weak vs Vehicles
@@ -111,8 +111,7 @@ shk:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
+		Queue: Infantry.Soviet
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 50
 		Description: Special armored unit using electricity.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft\nSpecial ability: Charge tesla coils
@@ -174,8 +173,7 @@ terror:
 	Inherits: ^Infantry
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
+		Queue: Infantry.Soviet
 		BuildPaletteOrder: 90
 		Prerequisites: naradr, ~infantry.cuba
 		Description: Carries C4 charges taped to his body and kamikazes enemies\nblowing them up quickly and efficiently.\n  Strong vs Ground units\n  Weak vs Aircraft
@@ -230,8 +228,7 @@ deso:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
+		Queue: Infantry.Soviet
 		BuildPaletteOrder: 120
 		Prerequisites: naradr, ~infantry.iraq
 		Description: Carries a radiation-emitting weapon.\nCan deploy for area-of-effect damage.\n  Strong vs Infantry, Light armor\n  Weak vs Tanks, Aircraft
@@ -301,8 +298,7 @@ ivan:
 	Inherits: ^Infantry
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
+		Queue: Infantry.Soviet
 		BuildPaletteOrder: 110
 		Prerequisites: naradr, ~nahand
 		Description: Specialist for explosives. Can plant a Bomb on anything, even Cows.
@@ -380,8 +376,7 @@ yuri:
 	Inherits: ^Infantry
 	Inherits@2: ^Parachutable
 	Buildable:
-		Queue: Infantry
-		BuildAtProductionType: Infantry
+		Queue: Infantry.Soviet
 		BuildPaletteOrder: 160
 		Prerequisites: natech, ~nahand
 		Description: Psychic infantry. Can mind control enemy units.\nCan be deployed to unleash a powerful psychic wave.\n  Strong vs Infantry, Vehicles\n  Weak vs Terror Drones, Aircraft, Buildings
