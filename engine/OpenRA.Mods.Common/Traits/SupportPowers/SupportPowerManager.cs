@@ -47,6 +47,9 @@ namespace OpenRA.Mods.Common.Traits
 
 		static string MakeKey(SupportPower sp)
 		{
+			if (sp.Info.Stackable)
+				return sp.Info.OrderName;
+
 			return sp.Info.AllowMultiple ? sp.Info.OrderName + "_" + sp.Self.ActorID : sp.Info.OrderName;
 		}
 
@@ -82,9 +85,14 @@ namespace OpenRA.Mods.Common.Traits
 			foreach (var t in a.TraitsImplementing<SupportPower>())
 			{
 				var key = MakeKey(t);
-				Powers[key].Instances.Remove(t);
 
-				if (Powers[key].Instances.Count == 0 && !Powers[key].Disabled)
+				// Stackable powers remove themselves when the last copy is used
+				if (!Powers.TryGetValue(key, out var instance))
+					continue;
+
+				instance.Instances.Remove(t);
+
+				if (instance.Instances.Count == 0 && !instance.Disabled)
 				{
 					Powers.Remove(key);
 					TechTree.Remove(key);
@@ -114,8 +122,8 @@ namespace OpenRA.Mods.Common.Traits
 				return NoInstances;
 
 			return a.TraitsImplementing<SupportPower>()
-				.Select(t => Powers[MakeKey(t)])
-				.Where(p => p.Instances.Any(i => !i.IsTraitDisabled && i.Self == a));
+				.Select(t => Powers.TryGetValue(MakeKey(t), out var p) ? p : null)
+				.Where(p => p != null && p.Instances.Any(i => !i.IsTraitDisabled && i.Self == a));
 		}
 
 		public void PrerequisitesAvailable(string key)
@@ -253,12 +261,27 @@ namespace OpenRA.Mods.Common.Traits
 			if (power == null)
 				return;
 
+			var info = power.Info;
+
 			// Note: order.Subject is the *player* actor
 			power.Activate(power.Self, order, Manager);
 			remainingSubTicks = TotalTicks * 100;
 			notifiedCharging = notifiedReady = false;
 
-			if (Info.OneShot)
+			if (info.OneShot && info.Stackable)
+			{
+				// Use up one copy. The shared icon stays while copies remain
+				// and is dropped completely after the last one, so that
+				// buying a new copy later starts a fresh power.
+				Instances.Remove(power);
+				if (Instances.Count == 0)
+				{
+					Manager.Powers.Remove(Key);
+					Manager.TechTree.Remove(Key);
+					Manager.TechTree.Update();
+				}
+			}
+			else if (info.OneShot)
 			{
 				PrerequisitesAvailable(false);
 				oneShotFired = true;
@@ -267,6 +290,10 @@ namespace OpenRA.Mods.Common.Traits
 
 		public virtual string IconOverlayTextOverride()
 		{
+			var info = Info;
+			if (info != null && info.Stackable && Ready && Instances.Count > 1)
+				return "x" + Instances.Count;
+
 			return null;
 		}
 

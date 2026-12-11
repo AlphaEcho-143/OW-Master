@@ -122,7 +122,7 @@ powerproxy.deaddrop:
 	ParatroopersPower@paratroopers:
 		OrderName: Dead Drop
 		OneShot: true
-		AllowMultiple: true
+		Stackable: true
 		StartFullyCharged: true
 		Icon: eurasianbomber
 		ChargeInterval: 0

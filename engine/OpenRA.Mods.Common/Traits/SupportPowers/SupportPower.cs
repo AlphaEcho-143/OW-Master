@@ -39,6 +39,10 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Allow this to be used only once.")]
 		public readonly bool OneShot = false;
 
+		[Desc("Share one icon between all copies of this power and show how many are available.",
+			"Each copy is used up one at a time. Only meaningful together with OneShot.")]
+		public readonly bool Stackable = false;
+
 		[CursorReference]
 		[Desc("Cursor to display for using this support power.")]
 		public readonly string Cursor = "ability";
