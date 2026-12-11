@@ -102,7 +102,19 @@ courage:
 		Scale: 1
 	leap:
 		Length: 5
-		Start: 344
+		Start: 464
+		Facings: 8
+		Scale: 1
+	leap-windup:
+		Length: 4
+		Stride: 5
+		Start: 464
+		Facings: 8
+		Scale: 1
+	leap-air:
+		Length: 1
+		Stride: 5
+		Start: 468
 		Facings: 8
 		Scale: 1
 	harvest:

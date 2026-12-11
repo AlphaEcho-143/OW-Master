@@ -35,6 +35,13 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("Boolean expression that must be true for the actor to leap, e.g. `no-ore`. Leave empty to always allow leaping.")]
 		public readonly BooleanExpression LeapRequiresCondition = null;
 
+		[Desc("Ticks the actor stands and winds up before leaping. Set it to the windup animation's length: frames x frame time (ms) / 40.")]
+		public readonly int WindupTicks = 6;
+
+		[GrantedConditionReference]
+		[Desc("Condition granted during the windup, so the windup sequence can be shown with a RequiresCondition body.")]
+		public readonly string WindupCondition = "leap-windup";
+
 		public override object Create(ActorInitializer init) { return new AttackLeapStomp(init.Self, this); }
 	}
 
@@ -42,6 +49,7 @@ namespace OpenRA.Mods.RA2.Traits
 	{
 		readonly AttackLeapStompInfo info;
 		bool leapConditionMet;
+		int windupToken = Actor.InvalidConditionToken;
 
 		public AttackLeapStomp(Actor self, AttackLeapStompInfo info)
 			: base(self, info)
@@ -51,6 +59,18 @@ namespace OpenRA.Mods.RA2.Traits
 		}
 
 		public bool LeapAllowed => !IsTraitDisabled && leapConditionMet;
+
+		public void GrantWindupCondition(Actor self)
+		{
+			if (windupToken == Actor.InvalidConditionToken && !string.IsNullOrEmpty(info.WindupCondition))
+				windupToken = self.GrantCondition(info.WindupCondition);
+		}
+
+		public void RevokeWindupCondition(Actor self)
+		{
+			if (windupToken != Actor.InvalidConditionToken)
+				windupToken = self.RevokeCondition(windupToken);
+		}
 
 		public override IEnumerable<VariableObserver> GetVariableObservers()
 		{

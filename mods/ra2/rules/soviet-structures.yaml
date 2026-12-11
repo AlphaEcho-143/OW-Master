@@ -310,6 +310,8 @@ naradr:
 		ValidPowerStates: Low, Critical
 	ProvidesRadar:
 		RequiresCondition: !lowpower
+	Production@consumable:
+		Produces: Consumable
 	RevealsShroud:
 		Range: 10c0
 	WithIdleOverlay@dish:

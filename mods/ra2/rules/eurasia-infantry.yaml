@@ -90,12 +90,21 @@ courage:
 	WithIdleAnimation:
 		Sequences: idle1, idle2
 		Interval: 60, 750
-		RequiresCondition: !moving && !fighting && !attacking && !harvesting
+		RequiresCondition: !moving && !fighting && !attacking && !harvesting && !leap-windup
 	WithHarvestOverlay:
 		LocalOffset: 121,0,0
 		Palette: effect
 	RenderSprites:
 	WithFacingSpriteBody:
+		RequiresCondition: !attacking && !leap-windup
+	WithFacingSpriteBody@LEAPWIND:
+		Name: leapwind
+		Sequence: leap-windup
+		RequiresCondition: leap-windup
+	WithFacingSpriteBody@LEAPAIR:
+		Name: leapair
+		Sequence: leap-air
+		RequiresCondition: attacking
 	HitShape:
 	WithHarvesterPipsDecoration:
 		Position: BottomLeft
@@ -113,6 +122,7 @@ courage:
 		LeapMinRange: 7c0
 		LeapMaxRange: 12c0
 		LeapRequiresCondition: no-ore
+		WindupTicks: 6
 	WithAttackAnimation@stomp:
 		Armament: primary
 		Sequence: stomp

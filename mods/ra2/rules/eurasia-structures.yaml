@@ -67,19 +67,6 @@ eurasiadz:
 		Description: Carpet bomb the selected location
 		Name: Carpet Bombing
 		Icon: carpetbomber
-	ParatroopersPower@paratroopers:
-		OrderName: Dead Drop
-		Icon: eurasianbomber
-		ChargeInterval: 6000
-		Name: Dead Drop
-		SquadSize: 3
-		SquadOffset: -3536,3536,1500
-		Description: Corpse Boombers drop cyborgs\nanywhere on the map.
-		DropItems: eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall
-		QuantizedFacings: 8
-		UnitType: ecbomber
-		CameraActor: camera
-		ArrowSequence: arrow
 	Exit@0_n1:
 		SpawnOffset: 170,-810,0
 		ExitCell: 0, -1
@@ -115,3 +102,37 @@ adsmcv:
 		Facing: 384
 		TransformSounds: uplace.wav
 		NoTransformNotification: BuildingCannotPlaceAudio
+
+powerproxy.deaddrop:
+	AlwaysVisible:
+	Interactable:
+		Bounds: 0, 0
+	RenderSprites:
+		Image: eurasianbomber
+	Tooltip:
+		Name: Dead Drop (Single Use)
+	Valued:
+		Cost: 1500
+	Buildable:
+		Queue: Support
+		BuildAtProductionType: Consumable
+		BuildPaletteOrder: 90
+		Prerequisites: radar, ~structures.soviets
+		Description: One-time use. Corpse Bombers drop cyborgs\nanywhere on the map.
+	ParatroopersPower@paratroopers:
+		OrderName: Dead Drop
+		OneShot: true
+		AllowMultiple: true
+		StartFullyCharged: true
+		Icon: eurasianbomber
+		ChargeInterval: 0
+		Name: Dead Drop
+		SquadSize: 3
+		SquadOffset: -3536,3536,1500
+		Description: Corpse Boombers drop cyborgs\nanywhere on the map.
+		DropItems: eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall,eurasiathrall
+		QuantizedFacings: 8
+		UnitType: ecbomber
+		CameraActor: camera
+		ArrowSequence: arrow
+	DisposeOnSupportPowerActivated:

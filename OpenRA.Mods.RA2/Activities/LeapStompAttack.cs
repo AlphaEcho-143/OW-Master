@@ -43,6 +43,7 @@ namespace OpenRA.Mods.RA2.Activities
 		Player lastVisibleOwner;
 		BitSet<TargetableType> lastVisibleTargetTypes;
 		bool stompQueued;
+		int windupRemaining = -1;
 
 		public LeapStompAttack(Actor self, in Target target, bool allowMovement, bool forceAttack,
 			AttackLeapStomp attack, AttackLeapStompInfo info, Color? targetLineColor = null)
@@ -103,6 +104,7 @@ namespace OpenRA.Mods.RA2.Activities
 			// Too close to bother leaping (also covers a target that survived the landing), or leaping is not allowed.
 			if (!attack.LeapAllowed || checkTarget.IsInRange(pos, info.LeapMinRange))
 			{
+				StopWindup(self);
 				stompQueued = true;
 				QueueChild(attack.CreateStompActivity(self, target, allowMovement, forceAttack, targetLineColor));
 				return false;
@@ -110,6 +112,8 @@ namespace OpenRA.Mods.RA2.Activities
 
 			if (!checkTarget.IsInRange(pos, info.LeapMaxRange))
 			{
+				StopWindup(self);
+
 				if (!allowMovement)
 					return true;
 
@@ -130,7 +134,10 @@ namespace OpenRA.Mods.RA2.Activities
 
 			// Can't leap yet.
 			if (attack.Armaments.All(a => a.IsReloading))
+			{
+				StopWindup(self);
 				return false;
+			}
 
 			var targetMobile = target.Actor.TraitOrDefault<Mobile>();
 			var targetSubcell = targetMobile != null ? targetMobile.ToSubCell : SubCell.Any;
@@ -140,17 +147,45 @@ namespace OpenRA.Mods.RA2.Activities
 			var desiredFacing = (destination - origin).Yaw;
 			if (mobile.Facing != desiredFacing)
 			{
+				StopWindup(self);
 				QueueChild(new Turn(self, desiredFacing));
 				return false;
 			}
 
+			// Stand still and play the windup before taking off.
+			if (windupRemaining < 0 && info.WindupTicks > 0)
+			{
+				windupRemaining = info.WindupTicks;
+				attack.GrantWindupCondition(self);
+			}
+
+			if (windupRemaining > 0)
+			{
+				windupRemaining--;
+				return false;
+			}
+
+			StopWindup(self);
 			QueueChild(new Leap(target, mobile, targetMobile, info.Speed.Length, attack, edible));
 			return false;
 		}
 
+		void StopWindup(Actor self)
+		{
+			windupRemaining = -1;
+			attack.RevokeWindupCondition(self);
+		}
+
 		protected override void OnLastRun(Actor self)
 		{
+			StopWindup(self);
 			attack.IsAiming = false;
+		}
+
+		protected override void OnActorDispose(Actor self)
+		{
+			attack.RevokeWindupCondition(self);
+			base.OnActorDispose(self);
 		}
 
 		void IActivityNotifyStanceChanged.StanceChanged(Actor self, AutoTarget autoTarget, UnitStance oldStance, UnitStance newStance)
