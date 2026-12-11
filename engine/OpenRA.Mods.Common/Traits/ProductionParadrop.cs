@@ -53,6 +53,13 @@ namespace OpenRA.Mods.Common.Traits
 			if (IsTraitDisabled || IsTraitPaused)
 				return false;
 
+			// Non-physical actors (such as single-use support power proxies) are granted directly, not paradropped.
+			if (!producee.HasTraitInfo<IOccupySpaceInfo>())
+			{
+				DoProduction(self, producee, null, productionType, inits);
+				return true;
+			}
+
 			var owner = self.Owner;
 
 			var exit = SelectExit(self, producee, productionType);
@@ -112,6 +119,16 @@ namespace OpenRA.Mods.Common.Traits
 
 		public override void DoProduction(Actor self, ActorInfo producee, ExitInfo exitinfo, string productionType, TypeDictionary inits)
 		{
+			if (!producee.HasTraitInfo<IOccupySpaceInfo>())
+			{
+				var proxyInits = new TypeDictionary();
+				foreach (var init in inits)
+					proxyInits.Add(init);
+
+				self.World.AddFrameEndTask(w => w.CreateActor(producee.Name, proxyInits));
+				return;
+			}
+
 			var exit = CPos.Zero;
 			var exitLocations = new List<CPos>();
 
