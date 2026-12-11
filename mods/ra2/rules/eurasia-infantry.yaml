@@ -83,10 +83,12 @@ courage:
 	WithHarvestAnimation:
 	WithMoveAnimation:
 		MoveSequence: run
+	GrantConditionOnMovement:
+		Condition: moving
 	WithIdleAnimation:
 		Sequences: idle1, idle2
-		Interval 60, 750
-		RequiresCondition: !attack || !move
+		Interval: 60, 750
+		RequiresCondition: !moving && !fighting && !attacking
 	WithHarvestOverlay:
 		LocalOffset: 121,0,0
 		Palette: effect
@@ -104,13 +106,16 @@ courage:
 	Armament@primary:
 		Name: primary
 		Weapon: mcstomp
-	AttackFrontal:
+	AttackLeapStomp:
 		FacingTolerance: 0
+		LeapMinRange: 7c0
+		LeapMaxRange: 12c0
+		LeapRequiresCondition: no-ore
 	WithAttackAnimation@stomp:
 		Armament: primary
 		Sequence: stomp
 	AutoTarget:
-		ScanRadius: 6
+		ScanRadius: 12
 		InitialStance: AttackAnything
 	GrantConditionOnAttack:
 		Condition: fighting

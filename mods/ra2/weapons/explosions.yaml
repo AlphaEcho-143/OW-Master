@@ -409,6 +409,7 @@ CyborgBodyExplosion:
 			Light: 60
 			Heavy: 20
 		DamageTypes: Prone50Percent, TriggerProne, SmallExplosionDeath
-	Warhead@3Res: CreateResource
+	Warhead@3Res: CreateResourceAmount
 		AddsResourceType: Cycorpses
 		Size: 0,0
+		Amount: 1
