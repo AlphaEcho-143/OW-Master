@@ -652,6 +652,23 @@
 		ExplodeInstead: true
 	MapEditorData:
 		Categories: Infantry
+	ExternalCondition@MORALE-RALLIED:
+		Condition: morale-rallied
+	ExternalCondition@MORALE-IMMUNE:
+		Condition: morale-immune
+	Morale:
+		RequiresCondition: !morale-immune
+	MoraleImpact:
+	InaccuracyMultiplier@MORALE:
+		RequiresCondition: morale-shaken
+		Modifier: 250
+	SpeedMultiplier@MORALE-PANIC:
+		RequiresCondition: morale-panicked
+		Modifier: 125
+
+^CyborgInfantry:
+	GrantCondition@MORALE-IMMUNE:
+		Condition: morale-immune
 
 ^Parachutable:
 	WithSpriteBody@Parachute:

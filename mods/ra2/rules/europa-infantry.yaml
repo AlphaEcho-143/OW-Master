@@ -140,6 +140,11 @@ europae2:
 		CustomPipType: green
 	RevealsShroud:
 		Range: 8c0
+	ProximityExternalCondition@MORALE:
+		Condition: morale-rallied
+		Range: 5c0
+		ValidRelationships: Ally
+		AffectsParent: true
 	Armament@primary:
 		Name: Primary
 		Weapon: 5.56mmC

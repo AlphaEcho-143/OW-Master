@@ -1,6 +1,7 @@
 eurasiathrall:
 	Inherits@1: ^Infantry
 	Inherits@Eurasianinf: ^EurasianCyborgInfantry
+	Inherits@CYBORG: ^CyborgInfantry
 	Inherits@2: ^DeadDroppable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable	
@@ -119,6 +120,7 @@ eurasiae1:
 	Inherits@1: ^Infantry
 	Inherits@2: ^Parachutable
 	Inherits@Eurasianinf: ^EurasianCyborgInfantry
+	Inherits@CYBORG: ^CyborgInfantry
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
