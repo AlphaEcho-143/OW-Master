@@ -35,6 +35,10 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Text notification to display when dropping the unit.")]
 		public readonly string ReadyTextNotification = null;
 
+		[Desc("The cargo aircraft arrives from the map edge closest to the owner's spawn point.",
+			"Maps without spawn points keep the fixed approach direction.")]
+		public readonly bool ApproachFromOwnerEdge = true;
+
 		public override object Create(ActorInitializer init) { return new ProductionParadrop(init, this); }
 	}
 
@@ -70,10 +74,22 @@ namespace OpenRA.Mods.Common.Traits
 			var startPos = dropPos + new CVec(owner.World.Map.Bounds.Width, 0);
 			var endPos = new CPos(owner.World.Map.Bounds.Left - 5, dropPos.Y);
 
+			var map = owner.World.Map;
+			var startWorld = map.CenterOfCell(startPos);
+			var endWorld = map.CenterOfCell(endPos);
+			var startFacing = new WAngle(256);
+
+			var info = (ProductionParadropInfo)Info;
+			if (info.ApproachFromOwnerEdge && OwnerEdgeApproach.TryGetApproach(owner, map.CenterOfCell(dropPos), out var approachStart, out var approachEnd, out var approachFacing))
+			{
+				startWorld = approachStart;
+				endWorld = approachEnd;
+				startFacing = approachFacing;
+			}
+
 			foreach (var notify in self.TraitsImplementing<INotifyDelivery>())
 				notify.IncomingDelivery(self);
 
-			var info = (ProductionParadropInfo)Info;
 			var actorType = info.ActorType;
 
 			owner.World.AddFrameEndTask(w =>
@@ -87,9 +103,9 @@ namespace OpenRA.Mods.Common.Traits
 				var altitude = self.World.Map.Rules.Actors[actorType].TraitInfo<AircraftInfo>().CruiseAltitude;
 				var actor = w.CreateActor(actorType, new TypeDictionary
 				{
-					new CenterPositionInit(w.Map.CenterOfCell(startPos) + new WVec(WDist.Zero, WDist.Zero, altitude)),
+					new CenterPositionInit(startWorld + new WVec(WDist.Zero, WDist.Zero, altitude)),
 					new OwnerInit(owner),
-					new FacingInit(new WAngle(256)),
+					new FacingInit(startFacing),
 				});
 
 				actor.QueueActivity(new Fly(actor, Target.FromCell(w, dropPos)));
@@ -110,7 +126,7 @@ namespace OpenRA.Mods.Common.Traits
 					TextNotificationsManager.AddTransientLine(info.ReadyTextNotification, self.Owner);
 				}));
 
-				actor.QueueActivity(new Fly(actor, Target.FromCell(w, endPos)));
+				actor.QueueActivity(new Fly(actor, Target.FromPos(endWorld)));
 				actor.QueueActivity(new RemoveSelf());
 			});
 

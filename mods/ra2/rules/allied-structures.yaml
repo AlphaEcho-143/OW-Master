@@ -32,7 +32,7 @@ gacnst:
 	Valued:
 		Cost: 3000
 	Production:
-		Produces: Building,Support,Infantry
+		Produces: Building,Support
 	Tooltip:
 		Name: Construction Yard
 	BaseBuilding:
@@ -205,6 +205,16 @@ gapile:
 		Text: PRIMARY
 		Position: Top
 		RequiresCondition: primary
+	ProductionQueue:
+		Type: Infantry
+		Group: Infantry
+		DisplayOrder: 2
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	ProductionBar:
 		ProductionType: Infantry
 	WithIdleOverlay@flag:
@@ -366,6 +376,16 @@ gaairc:
 		Facing: 896
 	Production:
 		Produces: Aircraft
+	ProductionQueue:
+		Type: Aircraft
+		Group: Aircraft
+		DisplayOrder: 4
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	ProductionBar:
 		ProductionType: Aircraft
 	PrimaryBuilding:
@@ -465,6 +485,16 @@ gaweap:
 		Text: PRIMARY
 		Position: Top
 		RequiresCondition: primary
+	ProductionQueue:
+		Type: Vehicle
+		Group: Vehicle
+		DisplayOrder: 3
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	ProductionBar:
 		ProductionType: Vehicle
 	WithIdleOverlay@flag:
@@ -566,6 +596,16 @@ gaweappad:
 	WithIdleOverlay@bib:
 		Sequence: bib
 		RequiresCondition: !build-incomplete
+	ProductionQueue:
+		Type: Vehicle
+		Group: Vehicle
+		DisplayOrder: 3
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	ProductionBar:
 		ProductionType: Vehicle
 	RenderSprites:
@@ -699,6 +739,16 @@ gayard:
 	RepairsUnits:
 		StartRepairingNotification: Repairing
 		FinishRepairingNotification: UnitRepaired
+	ProductionQueue:
+		Type: Ship
+		Group: Ship
+		DisplayOrder: 5
+		LowPowerModifier: 300
+		ReadyAudio: UnitReady
+		BlockedAudio: NoBuild
+		QueuedAudio: Training
+		OnHoldAudio: OnHold
+		CancelledAudio: Cancelled
 	ProductionBar:
 		ProductionType: Ship
 	Power:

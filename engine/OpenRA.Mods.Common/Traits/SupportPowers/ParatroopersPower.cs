@@ -36,6 +36,10 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Number of facings that the delivery aircraft may approach from.")]
 		public readonly int QuantizedFacings = 32;
 
+		[Desc("Approach from the map edge closest to the owner's spawn point instead of a random direction.",
+			"Maps without spawn points, and powers that were given an explicit direction, are not affected.")]
+		public readonly bool ApproachFromOwnerEdge = true;
+
 		[Desc("Spawn and remove the plane this far outside the map.")]
 		public readonly WDist Cordon = new(5120);
 
@@ -100,6 +104,9 @@ namespace OpenRA.Mods.Common.Traits
 			var units = new List<Actor>();
 
 			var info = Info as ParatroopersPowerInfo;
+
+			if (!facing.HasValue && info.ApproachFromOwnerEdge)
+				facing = OwnerEdgeApproach.GetFacing(self.Owner, target, info.QuantizedFacings);
 
 			if (!facing.HasValue)
 				facing = new WAngle(1024 * self.World.SharedRandom.Next(info.QuantizedFacings) / info.QuantizedFacings);

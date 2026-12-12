@@ -34,38 +34,9 @@ Player:
 		CancelledAudio: Cancelled
 		SpeedUp: true
 	ClassicProductionQueue@Vehicle:
-		Type: Vehicle
+		Type: Vehicle.Drop
+		Group: Vehicle
 		DisplayOrder: 3
-		LowPowerModifier: 300
-		ReadyAudio: UnitReady
-		BlockedAudio: NoBuild
-		QueuedAudio: Training
-		OnHoldAudio: OnHold
-		CancelledAudio: Cancelled
-		SpeedUp: true
-	ClassicProductionQueue@Infantry:
-		Type: Infantry
-		DisplayOrder: 2
-		LowPowerModifier: 300
-		ReadyAudio: UnitReady
-		BlockedAudio: NoBuild
-		QueuedAudio: Training
-		OnHoldAudio: OnHold
-		CancelledAudio: Cancelled
-		SpeedUp: true
-	ClassicProductionQueue@Aircraft:
-		Type: Aircraft
-		DisplayOrder: 4
-		LowPowerModifier: 300
-		ReadyAudio: UnitReady
-		BlockedAudio: NoBuild
-		QueuedAudio: Training
-		OnHoldAudio: OnHold
-		CancelledAudio: Cancelled
-		SpeedUp: true
-	ClassicProductionQueue@Ship:
-		Type: Ship
-		DisplayOrder: 5
 		LowPowerModifier: 300
 		ReadyAudio: UnitReady
 		BlockedAudio: NoBuild

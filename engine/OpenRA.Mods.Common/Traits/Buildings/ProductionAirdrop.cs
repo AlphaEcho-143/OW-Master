@@ -38,6 +38,10 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Direction the aircraft should face to land.")]
 		public readonly WAngle Facing = new(256);
 
+		[Desc("The cargo aircraft arrives from the map edge closest to the owner's spawn point and leaves the same way.",
+			"Takes priority over " + nameof(BaselineSpawn) + ". Maps without spawn points keep the other behaviour.")]
+		public readonly bool ApproachFromOwnerEdge = true;
+
 		public override object Create(ActorInitializer init) { return new ProductionAirdrop(init, this); }
 	}
 
@@ -80,6 +84,16 @@ namespace OpenRA.Mods.Common.Traits
 				spawnFacing = info.Facing;
 			}
 
+			var startWorld = map.CenterOfCell(startPos);
+			var endWorld = map.CenterOfCell(endPos);
+			if (info.ApproachFromOwnerEdge && OwnerEdgeApproach.TryGetApproach(owner, self.CenterPosition, out var approachStart, out _, out var approachFacing))
+			{
+				// Arrive from the owner's edge and leave the way the aircraft came
+				startWorld = approachStart;
+				endWorld = approachStart;
+				spawnFacing = approachFacing;
+			}
+
 			// Assume a single exit point for simplicity
 			var exit = self.Info.TraitInfos<ExitInfo>().First();
 
@@ -96,7 +110,7 @@ namespace OpenRA.Mods.Common.Traits
 
 				var actor = w.CreateActor(info.ActorType, new TypeDictionary
 				{
-					new CenterPositionInit(w.Map.CenterOfCell(startPos) + new WVec(WDist.Zero, WDist.Zero, aircraftInfo.CruiseAltitude)),
+					new CenterPositionInit(startWorld + new WVec(WDist.Zero, WDist.Zero, aircraftInfo.CruiseAltitude)),
 					new OwnerInit(owner),
 					new FacingInit(spawnFacing)
 				});
@@ -119,7 +133,7 @@ namespace OpenRA.Mods.Common.Traits
 					TextNotificationsManager.AddTransientLine(info.ReadyTextNotification, self.Owner);
 				}));
 
-				actor.QueueActivity(new FlyOffMap(actor, Target.FromCell(w, endPos)));
+				actor.QueueActivity(new FlyOffMap(actor, Target.FromPos(endWorld)));
 				actor.QueueActivity(new RemoveSelf());
 			});
 

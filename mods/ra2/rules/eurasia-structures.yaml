@@ -45,7 +45,7 @@ eurasiadz:
 		DeathTypes: ExplosionDeath, BulletDeath
 		Actors: engineer, e2, e2, e2, e2, e2, e2
 	ProductionParadrop@drop:
-		Produces: Vehicle,Building,Support
+		Produces: Vehicle.Drop,Building,Support
 		ActorType: ecbomber
 		ReadyAudio: NewRallyPointEstablished
 	RallyPoint:
@@ -57,7 +57,7 @@ eurasiadz:
 		PrimaryCondition: primary
 		SelectionNotification: PrimaryBuildingSelected
 	ProductionBar@Vehicle:
-		ProductionType: Vehicle
+		ProductionType: Vehicle.Drop
 	SupportPowerChargeBar:
 	AirstrikePower@Bomber:
 		UnitType: ecbomber-bomb

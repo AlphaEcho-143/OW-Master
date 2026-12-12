@@ -2,7 +2,7 @@ smcv:
 	Inherits: ^Vehicle
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 80
 		Prerequisites: ~naweap, repairpad
 		Description: Deploys into a Construction Yard.
@@ -46,7 +46,7 @@ harv:
 	Inherits: ^Vehicle
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 10
 		Prerequisites: ~naweap, refinery
 		Description: Gathers Ore.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
@@ -125,7 +125,7 @@ dron:
 	Tooltip:
 		Name: Terror Drone
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 40
 		Prerequisites: ~naweap
 		Description: \n  Strong vs Infantry, Vehicles\n  Weak vs Aircraft
@@ -176,7 +176,7 @@ htk:
 	Selectable:
 		Bounds: 1206, 1930, 0, -289
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 30
 		Prerequisites: ~naweap
 		Description: Infantry Transport and Anti-Air/Anti-Infantry vehicle.\n  Strong vs Aircraft, Infantry\n  Weak vs Vehicles
@@ -243,7 +243,7 @@ htnk:
 	Tooltip:
 		Name: Rhino Heavy Tank
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 20
 		Prerequisites: ~naweap
 		Description: Soviet Main Battle Tank.\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft
@@ -298,7 +298,7 @@ apoc:
 	Tooltip:
 		Name: Apocalypse Tank
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 70
 		Prerequisites: ~naweap, natech
 		Description: Soviet Advanced Battle Tank with Double Barrel\nand Anti-Aircraft Missile Launcher.\n  Strong vs Vehicles, Aircraft\n  Weak vs Infantry
@@ -358,7 +358,7 @@ ttnk:
 	Tooltip:
 		Name: Tesla Tank
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 50
 		Prerequisites: ~naweap, naradr, ~vehicles.russia
 		Description: Russian special tank armed with dual small Tesla Coils.\n  Strong vs Vehicles, Infantry\n  Weak vs Aircraft
@@ -400,7 +400,7 @@ dtruck:
 	Inherits: ^Vehicle
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 60
 		Prerequisites: naradr, ~vehicles.libya
 		Description: Demolition Truck, actively armed with nuclear explosives.

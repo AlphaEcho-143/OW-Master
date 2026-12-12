@@ -6,7 +6,7 @@ eurasiathrall:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable	
 	Buildable:
-		Queue: Infantry.Soviet
+		Queue: Infantry
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 20
 		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
@@ -49,7 +49,7 @@ courage:
 	Inherits: ^Vehicle
 	-Voiced:
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 110
 		Prerequisites: ~naweap
 		Description: Eurasian biomech harvester unit
@@ -141,7 +141,7 @@ eurasiae1:
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
 	Buildable:
-		Queue: Infantry.Soviet
+		Queue: Infantry
 		Prerequisites: ~nahand
 		BuildPaletteOrder: 20
 		Description: Cheap rifle infantry.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
@@ -198,7 +198,7 @@ k2eurasia:
 	Tooltip:
 		Name: K2
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 20
 		Prerequisites: ~naweap
 		Description: Soviet Main Battle Tank.\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft
@@ -263,7 +263,7 @@ t90euruska:
 	Tooltip:
 		Name: T90
 	Buildable:
-		Queue: Vehicle.Soviet
+		Queue: Vehicle
 		BuildPaletteOrder: 20
 		Prerequisites: ~naweap
 		Description: Soviet Main Battle Tank.\n  Strong vs Vehicles\n  Weak vs Infantry, Aircraft

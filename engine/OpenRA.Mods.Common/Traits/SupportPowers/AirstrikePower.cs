@@ -27,6 +27,10 @@ namespace OpenRA.Mods.Common.Traits
 		public readonly WVec SquadOffset = new(-1536, 1536, 0);
 
 		public readonly int QuantizedFacings = 32;
+
+		[Desc("Approach from the map edge closest to the owner's spawn point instead of a random direction.",
+			"Maps without spawn points, and powers that were given an explicit direction, are not affected.")]
+		public readonly bool ApproachFromOwnerEdge = true;
 		public readonly WDist Cordon = new(5120);
 
 		[ActorReference]
@@ -80,6 +84,9 @@ namespace OpenRA.Mods.Common.Traits
 		public Actor[] SendAirstrike(Actor self, WPos target, WAngle? facing = null)
 		{
 			var aircraft = new List<Actor>();
+			if (!facing.HasValue && info.ApproachFromOwnerEdge)
+				facing = OwnerEdgeApproach.GetFacing(self.Owner, target, info.QuantizedFacings);
+
 			if (!facing.HasValue)
 				facing = new WAngle(1024 * self.World.SharedRandom.Next(info.QuantizedFacings) / info.QuantizedFacings);
 
