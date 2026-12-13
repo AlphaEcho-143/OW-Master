@@ -585,6 +585,7 @@
 		Speed: 60
 		Voice: Move
 		Locomotor: foot
+	WaypointPatrol:
 	WithTextControlGroupDecoration:
 	SelectionDecorations:
 	Selectable:
@@ -858,6 +859,7 @@
 	FaceTargetWhenStationary:
 		HoldTicks: 150
 	MoveWithFacing:
+	WaypointPatrol:
 	SelectionDecorations:
 	Selectable:
 		Bounds: 772, 1544
@@ -1074,9 +1076,11 @@
 	Inherits@2: ^GainsExperience
 	Inherits@handicaps: ^PlayerHandicaps
 	WithTextControlGroupDecoration:
+	WaypointPatrol:
 
 ^Plane:
 	Inherits: ^Aircraft
+	-WaypointPatrol:
 	Aircraft:
 		CruiseAltitude: 5600
 		CruisingCondition: cruising
