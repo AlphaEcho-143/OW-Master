@@ -112,12 +112,15 @@ namespace OpenRA.Mods.RA2.Widgets
 				var queued = mi.Modifiers.HasModifier(Modifiers.Shift);
 				var facing = FacingFromDrag(mi.Location);
 
+				// Work out the slots before resetting, because the reset clears the list of selected units.
+				var slots = wasDragging ? Layout(facing) : null;
+
 				ResetDrag(mi);
 
 				// A plain click falls through to the normal move order below.
 				if (wasDragging)
 				{
-					IssueFormation(facing, queued);
+					IssueFormation(slots, facing, queued);
 					return true;
 				}
 			}
@@ -141,10 +144,10 @@ namespace OpenRA.Mods.RA2.Widgets
 			return FormationLayout.Assign(World, LiveCandidates(), World.Map.CenterOfCell(anchorCell), facing, Spacing, MaxRankWidth);
 		}
 
-		void IssueFormation(WAngle facing, bool queued)
+		void IssueFormation(List<(Actor Actor, CPos Cell)> slots, WAngle facing, bool queued)
 		{
 			var orders = new List<Order>();
-			foreach (var (actor, cell) in Layout(facing))
+			foreach (var (actor, cell) in slots)
 			{
 				var withFacing = actor.TraitOrDefault<MoveWithFacing>();
 				if (withFacing != null && !withFacing.IsTraitDisabled)
