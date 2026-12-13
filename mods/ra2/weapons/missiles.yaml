@@ -194,6 +194,7 @@ HornetBomb:
 		RangeLimit: 11c512
 		ContrailStartColor: D8D8FF
 	Warhead@1Dam: SpreadDamage
+		TopAttack: true
 		Spread: 0c410
 		Falloff: 100, 0
 		Damage: 80
@@ -438,6 +439,7 @@ Hellfire:
 		HorizontalRateOfTurn: 160
 		VerticalRateOfTurn: 160
 	Warhead@1Dam: SpreadDamage
+		TopAttack: true
 		Spread: 128
 		Damage: 200
 		Versus:

@@ -21,6 +21,8 @@ merkavaeur:
 		HP: 300
 	Armor:
 		Type: Heavy
+	DirectionalArmor:
+		Modifiers: 70, 100, 140
 	RevealsShroud:
 		Range: 8c0
 	Turreted:

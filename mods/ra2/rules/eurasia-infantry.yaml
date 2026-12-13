@@ -24,6 +24,8 @@ eurasiathrall:
 		Bounds: 482, 1448, 0, -530
 	Health:
 		HP: 200
+	DirectionalArmor:
+		Modifiers: 85, 100, 115
 	Passenger:
 		CustomPipType: green
 	RevealsShroud:

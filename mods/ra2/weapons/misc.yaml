@@ -11,6 +11,7 @@ BlimpBomb:
 		Palette: player
 		IsPlayerPalette: true
 	Warhead@1Dam: SpreadDamage
+		TopAttack: true
 		Spread: 400
 		Damage: 250
 		ValidTargets: Building, Ground, Water

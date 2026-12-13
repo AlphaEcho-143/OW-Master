@@ -29,6 +29,12 @@ namespace OpenRA.Mods.Common.Warheads
 		[Desc("Damage percentage versus each armor type.")]
 		public readonly Dictionary<string, int> Versus = new();
 
+		[Desc("Simulates a top-attack munition: ignores the direction of the shot and uses the rear value of the target's " + nameof(DirectionalArmor) + ".")]
+		public readonly bool TopAttack = false;
+
+		[Desc("Ignore the target's " + nameof(DirectionalArmor) + " completely.")]
+		public readonly bool IgnoreDirection = false;
+
 		public override bool IsValidAgainst(Actor victim, Actor firedBy)
 		{
 			// Cannot be damaged without a Health trait
@@ -71,16 +77,30 @@ namespace OpenRA.Mods.Common.Warheads
 
 		protected virtual int DamageVersus(Actor victim, HitShape shape, WarheadArgs args)
 		{
-			// If no Versus values are defined, DamageVersus would return 100 anyway, so we might as well do that early.
-			if (Versus.Count == 0)
-				return 100;
+			var versus = 100;
 
-			var armor = victim.TraitsImplementing<Armor>()
-				.Where(a => !a.IsTraitDisabled && a.Info.Type != null && Versus.ContainsKey(a.Info.Type) &&
-					(shape.Info.ArmorTypes.IsEmpty || shape.Info.ArmorTypes.Contains(a.Info.Type)))
-				.Select(a => Versus[a.Info.Type]);
+			// If no Versus values are defined, the armor modifier is 100 anyway, so we might as well skip the lookup.
+			if (Versus.Count > 0)
+			{
+				var armor = victim.TraitsImplementing<Armor>()
+					.Where(a => !a.IsTraitDisabled && a.Info.Type != null && Versus.ContainsKey(a.Info.Type) &&
+						(shape.Info.ArmorTypes.IsEmpty || shape.Info.ArmorTypes.Contains(a.Info.Type)))
+					.Select(a => Versus[a.Info.Type]);
 
-			return Util.ApplyPercentageModifiers(100, armor);
+				versus = Util.ApplyPercentageModifiers(100, armor);
+			}
+
+			// PERF: Most actors have no directional armor, so check the actor info before looking up traits.
+			if (IgnoreDirection || !victim.Info.HasTraitInfo<DirectionalArmorInfo>())
+				return versus;
+
+			// Direction of the shot: where the projectile was launched from, or else the firing actor
+			var source = args.Source;
+			if (!source.HasValue && args.SourceActor != null && args.SourceActor.IsInWorld)
+				source = args.SourceActor.CenterPosition;
+
+			var directional = DirectionalArmor.GetModifier(victim, source, TopAttack);
+			return directional == 100 ? versus : Util.ApplyPercentageModifiers(versus, new[] { directional });
 		}
 
 		protected virtual void InflictDamage(Actor victim, Actor firedBy, HitShape shape, WarheadArgs args)
