@@ -66,15 +66,13 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("Units are placed on free cells within this many cells of the spawn point.")]
 		public readonly int SpawnRadius = 3;
 
-		[Desc("A spawn point is not used when any structure of an active player is within this distance, or when it is that close to a player's start location.")]
-		public readonly WDist MinBaseDistance = WDist.FromCells(30);
+		[Desc("A spawn point is not used when it is within this distance of an active player's start location.",
+			"Beyond this, structures and units only block a spawn point while they can see it.")]
+		public readonly WDist MinStartDistance = WDist.FromCells(30);
 
-		[Desc("A spawn point is not used while any part of the area units would be placed on is visible to an active player.")]
+		[Desc("A spawn point is not used while any part of the area units would be placed on is visible to an active player.",
+			"Visibility comes from any of the player's actors, structures and units alike.")]
 		public readonly bool AvoidPlayerVision = true;
-
-		[Desc("Only used when fog of war is disabled, where visibility can't be told apart from exploration.",
-			"A spawn point is then not used when an active player's actor is within this distance.")]
-		public readonly WDist NoFogSightRange = WDist.FromCells(10);
 
 		[Desc("Ticks to wait before trying again when no spawn point was usable. The normal interval restarts after a spawn.")]
 		public readonly int RetryDelay = 250;
@@ -212,13 +210,9 @@ namespace OpenRA.Mods.RA2.Traits
 		{
 			var center = world.Map.CenterOfCell(point.Location);
 
-			// Too close to a base: any structure of an active player, or where a player started.
-			foreach (var actor in world.FindActorsInCircle(center, Info.MinBaseDistance))
-				if (!actor.IsDead && players.Contains(actor.Owner) && actor.Info.HasTraitInfo<BuildingInfo>())
-					return false;
-
+			// Too close to where an active player started. Structures further out only matter through what they can see.
 			foreach (var player in players)
-				if (player.HomeLocation != CPos.Zero && (world.Map.CenterOfCell(player.HomeLocation) - center).Length < Info.MinBaseDistance.Length)
+				if (player.HomeLocation != CPos.Zero && (world.Map.CenterOfCell(player.HomeLocation) - center).Length < Info.MinStartDistance.Length)
 					return false;
 
 			if (!Info.AvoidPlayerVision)
@@ -233,11 +227,28 @@ namespace OpenRA.Mods.RA2.Traits
 					if (cells.Any(c => player.Shroud.IsVisible(c)))
 						return false;
 				}
-				else if (world.FindActorsInCircle(center, Info.NoFogSightRange).Any(a => !a.IsDead && a.Owner == player))
+				else if (SeenWithoutFog(world, center, player))
 					return false;
 			}
 
 			return true;
+		}
+
+		// With fog of war off nothing is ever "visible but not explored", so fall back to each actor's own reveal range.
+		// The margin covers the cells units get placed on around the point.
+		bool SeenWithoutFog(World world, WPos center, Player player)
+		{
+			var margin = WDist.FromCells(Info.SpawnRadius + 1).Length;
+			foreach (var revealer in world.ActorsWithTrait<RevealsShroud>())
+			{
+				if (revealer.Actor.Owner != player || revealer.Actor.IsDead || revealer.Trait.IsTraitDisabled)
+					continue;
+
+				if ((revealer.Actor.CenterPosition - center).HorizontalLength <= revealer.Trait.Range.Length + margin)
+					return true;
+			}
+
+			return false;
 		}
 
 		bool UsablePoint(ActorSpawner point)
