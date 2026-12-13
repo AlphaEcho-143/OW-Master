@@ -96,7 +96,10 @@ namespace OpenRA.Mods.RA2.Widgets
 					tracking = true;
 					anchorView = currentView = mi.Location;
 					anchorPosition = worldRenderer.ProjectedPosition(worldPixel);
-					anchorCell = World.Map.Clamp(World.Map.CellContaining(anchorPosition));
+					// The cell has to come from ViewToWorld, which accounts for terrain height. ProjectedPosition assumes
+					// ground level, so on raised terrain it lands several cells too far north. It is still fine for the
+					// drag direction, since both ends of the drag are off by the same amount.
+					anchorCell = World.Map.Clamp(cell);
 					candidates = orders.Select(o => o.Subject).Distinct().ToList();
 				}
 			}
