@@ -855,6 +855,9 @@
 		TurnSpeed: 20
 		Locomotor: wheeled
 		TerrainOrientationAdjustmentMargin: 256
+	FaceTargetWhenStationary:
+		HoldTicks: 150
+	MoveWithFacing:
 	SelectionDecorations:
 	Selectable:
 		Bounds: 772, 1544

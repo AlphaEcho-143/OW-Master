@@ -136,7 +136,7 @@ ChromeLayout:
 	common|chrome/ingame-infostats.yaml
 	common|chrome/musicplayer.yaml
 	common|chrome/tooltips.yaml
-	common|chrome/ingame.yaml
+	ra2|chrome/ingame.yaml
 	ra2|chrome/ingame-observer.yaml
 	common|chrome/ingame-chat.yaml
 	common|chrome/ingame-transients.yaml
