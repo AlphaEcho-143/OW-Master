@@ -10,6 +10,10 @@ checkbox-redeployable-mcvs =
     .description = Allow undeploying Construction Yard
 
 ## World
+checkbox-hostile-mobs =
+    .label = Hostile Mobs
+    .description = Neutral hostile forces spawn at mob spawn points on maps that have them
+
 options-starting-units =
     .mcv-only = MCV Only
     .light = Light

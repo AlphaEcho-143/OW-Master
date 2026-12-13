@@ -14,6 +14,23 @@ mpspawn:
 	RequiresSpecificOwners:
 		ValidOwnerNames: Neutral
 
+mobspawn:
+	Interactable:
+	EditorOnlyTooltip:
+		Name: (Hostile mob spawn point)
+	Immobile:
+		OccupiesSpace: false
+	BodyOrientation:
+		QuantizedFacings: 1
+	AlwaysVisible:
+	RenderSpritesEditorOnly:
+		Image: waypoint
+	WithSpriteBody:
+	ActorSpawner:
+		Types: Mobs
+	MapEditorData:
+		Categories: System
+
 waypoint:
 	Interactable:
 	EditorOnlyTooltip:

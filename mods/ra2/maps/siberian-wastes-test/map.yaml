@@ -1735,6 +1735,45 @@ Actors:
 	Actor548: gasand
 		Owner: Multi1
 		Location: 126,-69
+	Actor549: mobspawn
+		Owner: Neutral
+		Location: 158,-47
+	Actor550: mobspawn
+		Owner: Neutral
+		Location: 146,73
+	Actor551: mobspawn
+		Owner: Neutral
+		Location: 148,71
+	Actor552: mobspawn
+		Owner: Neutral
+		Location: 149,70
+	Actor553: mobspawn
+		Owner: Neutral
+		Location: 149,70
+	Actor554: mobspawn
+		Owner: Neutral
+		Location: 149,70
+	Actor555: mobspawn
+		Owner: Neutral
+		Location: 150,63
+	Actor556: mobspawn
+		Owner: Neutral
+		Location: 150,63
+	Actor557: mobspawn
+		Owner: Neutral
+		Location: 107,-13
+	Actor558: mobspawn
+		Owner: Neutral
+		Location: 134,7
+	Actor559: mobspawn
+		Owner: Neutral
+		Location: 185,37
+	Actor560: mobspawn
+		Owner: Neutral
+		Location: 183,38
+	Actor561: mobspawn
+		Owner: Neutral
+		Location: 180,42
 
 Rules:
 	^BaseWorld:

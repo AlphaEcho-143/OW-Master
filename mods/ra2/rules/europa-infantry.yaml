@@ -112,6 +112,17 @@ europae1:
 	ExternalCondition@melee:
 		Condition: melee
 
+waterthief:
+	Inherits: europae1
+	-Buildable:
+	-DeliversCash:
+	Tooltip:
+		Name: Water Thief
+	RenderSprites:
+		Image: europae1
+	AutoTarget:
+		InitialStance: AttackAnything
+
 europae2:
 	Inherits@1: ^Infantry
 	Inherits@2: ^Parachutable

@@ -361,6 +361,15 @@ World:
 		WaterChance: 25
 		InitialSpawnDelay: 1000
 		CheckboxDisplayOrder: 1
+	ForceSpawnManager:
+		Owner: Creeps
+		SpawnInterval: 1500, 7500
+		MaxMobUnits: 40
+		HuntPlayers: true
+		CheckboxDisplayOrder: 2
+		Forces:
+			waterthieves@patrol: waterthief, waterthief, waterthief
+			waterthief@lone: waterthief
 	MapStartingLocations:
 		SeparateTeamSpawnsCheckboxDisplayOrder: 6
 	SpawnStartingUnits:
