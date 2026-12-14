@@ -219,7 +219,12 @@ vec4 ColorShift(vec4 c, float p)
 	#endif
 
 	vec3 hsv = rgb2hsv(srgb2linear(c).rgb);
-	if (hsv.r > range.r && range.g >= hsv.r)
+
+	// A negative lower bound means the range wraps around hue 0 (so reds either side of it are matched)
+	bool inRange = range.r < 0.0
+		? (hsv.r >= 1.0 + range.r || hsv.r <= range.g)
+		: (hsv.r > range.r && range.g >= hsv.r);
+	if (inRange)
 		c = linear2srgb(vec4(hsv2rgb(vec3(hsv.r + shift.r, clamp(hsv.g + shift.g, 0.0, 1.0), hsv.b * clamp(shift.b, 0.0, 1.0))), c.a));
 
 	return c;

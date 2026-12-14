@@ -21,7 +21,7 @@
 		BasePalette: player
 		BaseName: playershift
 		ReferenceHue: 0
-		HueTolerance: 0.06
+		HueTolerance: 0.01
 	PaletteFromFile@playertem:
 		Name: player
 		Tileset: TEMPERATE

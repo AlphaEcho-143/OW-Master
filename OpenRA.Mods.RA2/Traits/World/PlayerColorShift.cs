@@ -34,9 +34,9 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("Hue (0 to 1, as the shader sees it) of the paint that marks the player colour area. 0 is red.")]
 		public readonly float ReferenceHue = 0f;
 
-		[Desc("Pixels within this hue distance of the reference hue are recoloured.",
-			"Hues wrap, but pixels on the other side of 0 from the range are not matched, so keep the paint's green at least as strong as its blue.")]
-		public readonly float HueTolerance = 0.06f;
+		[Desc("Pixels within this hue distance of the reference hue are recoloured. Hues wrap around, so red paint on either side of 0 is matched.",
+			"Keep it small enough to leave out neighbouring colours: skin tones start at about 0.03 in the shader's hue scale.")]
+		public readonly float HueTolerance = 0.01f;
 
 		[Desc("Allow palette modifiers to change the palette.")]
 		public readonly bool AllowModifiers = true;
