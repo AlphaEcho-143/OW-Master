@@ -81,6 +81,11 @@ namespace OpenRA.Mods.RA2.Traits
 			"If false the force stays put and only fights what comes near.")]
 		public readonly bool HuntPlayers = true;
 
+		[Desc("Every this many ticks, units of the spawner's player that have nothing to do are sent to attack-move again, " +
+			"so mobs whose first order was lost, or that finished or lost their previous target, keep looking for bases. 0 disables it.",
+			"Only used when HuntPlayers is true.")]
+		public readonly int HuntRecheckInterval = 250;
+
 		public override void RulesetLoaded(Ruleset rules, ActorInfo ai)
 		{
 			base.RulesetLoaded(rules, ai);
@@ -133,6 +138,7 @@ namespace OpenRA.Mods.RA2.Traits
 		bool initialized;
 		Player owner;
 		int countdown;
+		int huntCountdown;
 
 		public ForceSpawnManager(ForceSpawnManagerInfo info)
 			: base(info) { }
@@ -171,6 +177,19 @@ namespace OpenRA.Mods.RA2.Traits
 				}
 
 				countdown = Util.RandomInRange(world.SharedRandom, Info.SpawnInterval);
+			}
+
+			if (Info.HuntPlayers && Info.HuntRecheckInterval > 0 && --huntCountdown <= 0)
+			{
+				huntCountdown = Info.HuntRecheckInterval;
+
+				var idleMobs = world.Actors
+					.Where(a => a.Owner == owner && a.IsInWorld && !a.IsDead && a.IsIdle
+						&& (a.Info.HasTraitInfo<MobileInfo>() || a.Info.HasTraitInfo<AircraftInfo>()))
+					.ToArray();
+
+				if (idleMobs.Length > 0)
+					Hunt(world, idleMobs);
 			}
 
 			if (--countdown > 0)
@@ -314,18 +333,44 @@ namespace OpenRA.Mods.RA2.Traits
 				if (!Info.HuntPlayers || spawned.Count == 0)
 					return;
 
-				var targets = w.Players
-					.Where(p => p != owner && p.Playable && !p.NonCombatant && p.WinState == WinState.Undefined)
-					.ToArray();
-
-				if (targets.Length == 0)
-					return;
-
-				var destination = targets.Random(w.SharedRandom).HomeLocation;
-				foreach (var actor in spawned)
-					if (!actor.IsDead)
-						actor.ResolveOrder(new Order("AttackMove", actor, Target.FromCell(w, destination), false));
+				Hunt(w, spawned);
 			});
+		}
+
+		// Sends the actors to attack-move to a random active player's base. A structure the player owns right now is
+		// preferred over the start location, because the start location is empty once the player has moved on.
+		void Hunt(World world, IReadOnlyCollection<Actor> actors)
+		{
+			var targets = world.Players
+				.Where(p => p != owner && p.Playable && !p.NonCombatant && p.WinState == WinState.Undefined)
+				.ToArray();
+
+			if (targets.Length == 0)
+				return;
+
+			var target = targets.Random(world.SharedRandom);
+
+			CPos? destination = null;
+			var buildings = world.ActorsHavingTrait<Building>()
+				.Where(a => a.Owner == target && a.IsInWorld && !a.IsDead && !a.Info.HasTraitInfo<LineBuildNodeInfo>())
+				.ToArray();
+
+			if (buildings.Length > 0)
+				destination = buildings.Random(world.SharedRandom).Location;
+			else if (target.HomeLocation != CPos.Zero)
+				destination = target.HomeLocation;
+
+			if (destination == null)
+			{
+				Log.Write("debug", $"ForceSpawnManager: no destination found for player '{target.InternalName}', mobs stay where they are.");
+				return;
+			}
+
+			Log.Write("debug", $"ForceSpawnManager: sending {actors.Count} unit(s) to attack-move to {destination.Value} (player '{target.InternalName}').");
+
+			foreach (var actor in actors)
+				if (!actor.IsDead && actor.IsInWorld)
+					actor.ResolveOrder(new Order("AttackMove", actor, Target.FromCell(world, destination.Value), false));
 		}
 
 		bool TryFindSpot(World world, IPositionableInfo positionable, CPos center, out CPos cell, out SubCell subCell)

@@ -45,6 +45,7 @@ namespace OpenRA.Mods.Common.Activities
 		WDist minRange;
 		WDist maxRange;
 		AttackStatus attackStatus = AttackStatus.UnableToAttack;
+		int repositions;
 
 		public Attack(Actor self, in Target target, bool allowMovement, bool forceAttack, Color? targetLineColor = null)
 		{
@@ -221,6 +222,25 @@ namespace OpenRA.Mods.Common.Activities
 				var checkTarget = useLastVisibleTarget ? lastVisibleTarget : target;
 				QueueChild(move.MoveWithinRange(target, minRange, maxRange, checkTarget.CenterPosition, Color.Red));
 				return AttackStatus.NeedsToMove;
+			}
+
+			// Terrain (e.g. a cliff) blocks the shot: look for a better firing position, otherwise give up on this target
+			if (!attack.HasClearShot(target))
+			{
+				if (move != null && mobile != null && repositions < ShotPositions.MaxRepositions)
+				{
+					var cell = ShotPositions.FindFiringCell(self, mobile, attack, target);
+					if (cell != null)
+					{
+						repositions++;
+						attackStatus |= AttackStatus.NeedsToMove;
+						QueueChild(move.MoveTo(cell.Value, 0));
+						return AttackStatus.NeedsToMove;
+					}
+				}
+
+				self.TraitOrDefault<AutoTarget>()?.GiveUpOn(self, target, ShotPositions.GiveUpTicks);
+				return AttackStatus.UnableToAttack;
 			}
 
 			if (!attack.TargetInFiringArc(self, target, attack.Info.FacingTolerance))

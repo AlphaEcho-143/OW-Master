@@ -275,6 +275,32 @@ WPSubmunition:
 		ValidTargets: Infantry
 		DamageTypes: FlameDeath
 
+# Smoke only: no damage, no fire, no explosion. Meant for a future smoke shell.
+120mmSmoke:
+	Inherits: 120mm
+	-Warhead@1Dam:
+	-Warhead@GLOW:
+	-Warhead@2Eff:
+	Warhead@WPSmoke: SpawnTemporaryActor
+		Actors: WPSMOKE.large
+	Warhead@WPCluster: FireCluster
+		Weapon: WPSmokeSubmunition
+		RandomClusterCount: 5
+		Dimensions: 3,3
+		Footprint: xxx x-x xxx
+
+WPSmokeSubmunition:
+	ReloadDelay: 1
+	Range: 5c0
+	Projectile: Bullet
+		Speed: 120
+		LaunchAngle: 120
+		Blockable: false
+		Inaccuracy: 0
+	Warhead@Smoke: SpawnTemporaryActor
+		Actors: WPSMOKE.small
+		ValidTargets: Ground, Water
+
 WPBurn:
 	ReloadDelay: 20
 	Range: 1c0

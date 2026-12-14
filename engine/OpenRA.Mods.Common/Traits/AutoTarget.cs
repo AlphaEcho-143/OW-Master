@@ -343,8 +343,46 @@ namespace OpenRA.Mods.Common.Traits
 			});
 		}
 
+		// Targets that an attack activity recently gave up on because terrain blocks every shot at them.
+		readonly Dictionary<uint, int> givenUp = new();
+
+		public void GiveUpOn(Actor self, in Target target, int ticks)
+		{
+			var actor = target.Type == TargetType.Actor ? target.Actor
+				: target.Type == TargetType.FrozenActor ? target.FrozenActor.Actor : null;
+			if (actor == null)
+				return;
+
+			if (givenUp.Count > 64)
+				givenUp.Clear();
+
+			givenUp[actor.ActorID] = self.World.WorldTick + ticks;
+		}
+
+		bool IsGivenUpOn(Actor self, in Target target)
+		{
+			if (givenUp.Count == 0)
+				return false;
+
+			var actor = target.Type == TargetType.Actor ? target.Actor
+				: target.Type == TargetType.FrozenActor ? target.FrozenActor.Actor : null;
+			if (actor == null || !givenUp.TryGetValue(actor.ActorID, out var until))
+				return false;
+
+			if (until <= self.World.WorldTick)
+			{
+				givenUp.Remove(actor.ActorID);
+				return false;
+			}
+
+			return true;
+		}
+
 		Target ChooseTarget(Actor self, AttackBase ab, PlayerRelationship attackStances, WDist scanRange, bool allowMove, bool allowTurn)
 		{
+			// Only units that can walk somewhere better may pick targets that terrain currently shields
+			var canReposition = allowMove && self.Info.HasTraitInfo<MobileInfo>();
+
 			var chosenTarget = Target.Invalid;
 			var chosenTargetPriority = int.MinValue;
 			var chosenTargetRange = 0;
@@ -430,6 +468,12 @@ namespace OpenRA.Mods.Common.Traits
 					continue;
 
 				if (!allowTurn && !ab.TargetInFiringArc(self, target, ab.Info.FacingTolerance))
+					continue;
+
+				if (IsGivenUpOn(self, target))
+					continue;
+
+				if (!canReposition && !ab.HasClearShot(target))
 					continue;
 
 				// Evaluate whether we want to target this actor

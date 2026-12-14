@@ -356,6 +356,23 @@ namespace OpenRA.Mods.Common.Traits
 			return max != WDist.Zero ? max : maxFallback;
 		}
 
+		// True if at least one usable armament is not blocked by terrain on its way to the target.
+		public bool HasClearShot(in Target target)
+		{
+			var any = false;
+			foreach (var a in ChooseArmamentsForTarget(target, true))
+			{
+				if (a.IsTraitPaused)
+					continue;
+
+				any = true;
+				if (a.HasClearShot(self, target))
+					return true;
+			}
+
+			return !any;
+		}
+
 		// Enumerates all armaments, that this actor possesses, that can be used against Target t
 		public IEnumerable<Armament> ChooseArmamentsForTarget(Target t, bool forceAttack)
 		{

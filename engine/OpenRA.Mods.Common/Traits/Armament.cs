@@ -246,7 +246,27 @@ namespace OpenRA.Mods.Common.Traits
 			if (!Weapon.IsValidAgainst(target, self.World, self))
 				return false;
 
+			if (!HasClearShot(self, target))
+				return false;
+
 			return true;
+		}
+
+		// True if terrain does not block this weapon's projectile on its way to the target.
+		public bool HasClearShot(Actor self, in Target target)
+		{
+			return HasClearShotFrom(self, self.CenterPosition, target);
+		}
+
+		// As HasClearShot, but as if the actor stood at 'origin'.
+		public bool HasClearShotFrom(Actor self, WPos origin, in Target target)
+		{
+			var clearance = Weapon.Projectile as IShotClearanceInfo;
+			if (clearance == null || target.Type == TargetType.Invalid)
+				return true;
+
+			var height = Barrels.Length > 0 ? Barrels[0].Offset.Z : 0;
+			return clearance.HasClearShot(self.World, origin + new WVec(0, 0, height), target.CenterPosition);
 		}
 
 		// Note: facing is only used by the legacy positioning code

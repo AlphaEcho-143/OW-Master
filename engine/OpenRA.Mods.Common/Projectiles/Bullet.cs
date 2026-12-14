@@ -22,10 +22,18 @@ using OpenRA.Traits;
 namespace OpenRA.Mods.Common.Projectiles
 {
 	[Desc("Projectile that travels in a straight line or arc.")]
-	public class BulletInfo : IProjectileInfo
+	public class BulletInfo : IProjectileInfo, IShotClearanceInfo
 	{
 		[Desc("Projectile speed in WDist / tick, two values indicate variable velocity.")]
 		public readonly WDist[] Speed = { new WDist(17) };
+
+		[Desc("If true, units will not fire this weapon while terrain (e.g. a cliff) blocks the shot, and will try to move to a position with a clear shot first.")]
+		public readonly bool RequiresClearShot = true;
+
+		bool IShotClearanceInfo.HasClearShot(World world, WPos source, WPos target)
+		{
+			return ShotClearance.IsClear(world, source, target, this);
+		}
 
 		[Desc("The maximum/constant/incremental inaccuracy used in conjunction with the InaccuracyType property.")]
 		public readonly WDist Inaccuracy = WDist.Zero;

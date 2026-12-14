@@ -247,6 +247,7 @@ namespace OpenRA.Mods.Common.Traits
 			bool wasMovingWithinRange;
 			bool hasTicked;
 			bool returnToBase = false;
+			int repositions;
 
 			public AttackActivity(Actor self, AttackSource source, in Target target, bool allowMove, bool forceAttack, Color? targetLineColor = null)
 			{
@@ -397,6 +398,25 @@ namespace OpenRA.Mods.Common.Traits
 				{
 					if (useLastVisibleTarget)
 						return true;
+
+					// Terrain (e.g. a cliff) blocks the shot: look for a better firing position, otherwise give up on this target
+					if (!isAircraft && !attack.HasClearShot(target))
+					{
+						var mobile = self.TraitOrDefault<Mobile>();
+						if (move != null && mobile != null && repositions < ShotPositions.MaxRepositions)
+						{
+							var cell = ShotPositions.FindFiringCell(self, mobile, attack, target);
+							if (cell != null)
+							{
+								repositions++;
+								QueueChild(move.MoveTo(cell.Value, 0));
+								return false;
+							}
+						}
+
+						self.TraitOrDefault<AutoTarget>()?.GiveUpOn(self, target, ShotPositions.GiveUpTicks);
+						return true;
+					}
 
 					return false;
 				}
