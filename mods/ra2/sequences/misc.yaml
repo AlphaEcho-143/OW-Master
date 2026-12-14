@@ -392,6 +392,10 @@ resupply:
 	idle:
 		Filename: resupply.png
 
+healing:
+	idle:
+		Filename: healing.png
+
 largesmoke:
 	idle:
 		Filename: lgrysmk1.shp

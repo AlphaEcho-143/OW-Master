@@ -124,6 +124,7 @@ waterthief:
 		InitialStance: AttackAnything
 
 europae2:
+	Inherits@HEAL: ^Healable
 	Inherits@1: ^Infantry
 	Inherits@2: ^Parachutable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
@@ -188,17 +189,11 @@ europae2:
 		Condition: melee
 	ExternalCondition@armory:
 		Condition: armory-radius
-	ExternalCondition@barracks-selfheal:
-		Condition: barracks-heal
 	Transforms:
 		IntoActor: europae1
 		RequiresCondition: rank-elite && armory-radius
 		Voice: Move
 		DeployCursor: deploy
-	ChangesHealth@barracks-heal:
-		RequiresCondition: barracks-heal
-		Step: 2
-		StartIfBelow: 100
 	WithShadow:
 		Offset: 0,0,-5
 	GrantConditionOnTargetRange@melee:

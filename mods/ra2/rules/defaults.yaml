@@ -586,6 +586,11 @@
 		Voice: Move
 		Locomotor: foot
 	WaypointPatrol:
+	ExternalCondition@SMOKE:
+		Condition: in-smoke
+	RevealsShroudCap@SMOKE:
+		Range: 1c0
+		RequiresCondition: in-smoke
 	WithTextControlGroupDecoration:
 	SelectionDecorations:
 	Selectable:
@@ -839,6 +844,24 @@
 	-Crushable:
 	MapEditorData:
 		Categories: Animal
+
+^Healable:
+	ExternalCondition@HEAL:
+		Condition: barracks-heal
+	ChangesHealth@HEAL:
+		RequiresCondition: barracks-heal
+		Step: 2
+		StartIfBelow: 100
+	GrantConditionOnDamageState@HEAL:
+		Condition: full-health
+		ValidDamageStates: Undamaged
+	WithDecoration@HEAL:
+		Image: healing
+		Sequence: idle
+		Position: Top
+		BlinkInterval: 12
+		BlinkPattern: On, Off
+		RequiresCondition: barracks-heal && !full-health
 
 ^Resuppliable:
 	ExternalCondition@RESUPPLY:

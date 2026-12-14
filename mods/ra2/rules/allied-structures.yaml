@@ -238,6 +238,12 @@ gapile:
 	ProximityExternalCondition@selfheal-heal-radius:
 		Condition: barracks-heal
 		Range: 5c0
+	WithRangeCircle@HEAL:
+		Range: 5c0
+		Color: 66FF8880
+		BorderColor: 00000060
+		Visible: WhenSelected
+		ValidRelationships: Ally
 
 garefn:
 	Inherits: ^BaseBuilding

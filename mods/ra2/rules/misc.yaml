@@ -186,6 +186,10 @@ FLAMEGUY:
 	DriftVisual:
 		Speed: 8
 		Rise: 6
+	ProximityExternalCondition@SMOKE:
+		Condition: in-smoke
+		Range: 0c512
+		ValidRelationships: Ally, Enemy, Neutral
 
 WPSMOKE.small:
 	Inherits: ^WPSmoke
