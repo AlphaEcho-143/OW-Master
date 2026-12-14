@@ -209,7 +209,7 @@ Container@PLAYER_WIDGETS:
 			X: 36
 			Y: WINDOW_BOTTOM - HEIGHT - 44
 			Width: 389
-			Height: 144
+			Height: 280
 			CycleKey: CycleSelectionInfo
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic

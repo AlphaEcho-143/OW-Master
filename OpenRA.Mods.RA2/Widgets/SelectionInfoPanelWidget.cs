@@ -28,9 +28,13 @@ namespace OpenRA.Mods.RA2.Widgets
 	public class SelectionInfoPanelWidget : Widget
 	{
 		const int Slots = 6;
-		const int MaxTabs = 8;
-		const int CargoColumns = 4;
+		const int MaxTabs = 10;
+		const int TabStripHeight = 30;
+		const int CargoColumns = 5;
 		const int CargoRows = 2;
+		const int MainHeight = 144;
+		const int CargoHeight = 132;
+		const int BoxGap = 4;
 
 		[Desc("Panel chrome collection used for the background.")]
 		public readonly string PanelCollection = "dialog";
@@ -76,8 +80,12 @@ namespace OpenRA.Mods.RA2.Widgets
 		int focus;
 		string focusKey;
 		int hp, maxHp;
+		string armorType;
 		int morale, maxMorale, moraleUnits, shakenUnits, panickedUnits;
 		bool canCommand;
+		bool hasCargo;
+		bool cargoCanUnload;
+		int cargoWeight, cargoMaxWeight;
 
 		[ObjectCreator.UseCtor]
 		public SelectionInfoPanelWidget(World world, WorldRenderer worldRenderer)
@@ -91,17 +99,56 @@ namespace OpenRA.Mods.RA2.Widgets
 
 		static Rectangle AbilityRect(Rectangle rb, int slot) => new Rectangle(rb.X + 10 + slot * 62, rb.Y + 84, 58, 36);
 
-		// Passenger cameos fill a grid on the right, from the cameo's top edge to its bottom edge.
-		static Rectangle CargoRect(Rectangle rb, int index)
+		// The panel is two boxes stacked in the widget bounds: the main box on top, the cargo box under it.
+		// The cargo box is only drawn for units that can carry passengers. Without it, the main box drops to the
+		// bottom of the widget, which is where it sat before the cargo box existed.
+		Rectangle MainBounds
 		{
-			var column = index % CargoColumns;
-			var row = index / CargoColumns;
-			return new Rectangle(rb.Right - 10 - (CargoColumns - column) * 26 + 2, rb.Y + 26 + row * 25, 24, 23);
+			get
+			{
+				var r = RenderBounds;
+				var drop = CargoBoxVisible ? 0 : CargoHeight + BoxGap;
+				return new Rectangle(r.X, r.Y + drop, r.Width, MainHeight);
+			}
 		}
+
+		Rectangle CargoBounds
+		{
+			get
+			{
+				var r = RenderBounds;
+				return new Rectangle(r.X, r.Y + MainHeight + BoxGap, r.Width, CargoHeight);
+			}
+		}
+
+		bool CargoBoxVisible => groups.Count > 0 && hasCargo;
+
+		public override Rectangle EventBounds
+		{
+			get
+			{
+				if (groups.Count == 0)
+					return Rectangle.Empty;
+
+				// The unit type tabs sit in a strip above the main box.
+				var main = MainBounds;
+				var top = groups.Count > 1 ? TabStripHeight : 0;
+				var height = top + MainHeight + (CargoBoxVisible ? BoxGap + CargoHeight : 0);
+				return new Rectangle(main.X, main.Y - top, main.Width, height);
+			}
+		}
+
+		// Passenger tiles, left to right and top to bottom. Empty seats get a dim tile.
+		static Rectangle CargoRect(Rectangle cb, int index)
+		{
+			return new Rectangle(cb.X + 10 + (index % CargoColumns) * 54, cb.Y + 26 + (index / CargoColumns) * 44, 50, 40);
+		}
+
+		static Rectangle UnloadAllRect(Rectangle cb) => new Rectangle(cb.Right - 10 - 90, cb.Y + 26, 90, 30);
 
 		int CargoCapacity => CargoColumns * CargoRows;
 
-		// When there are more passengers than cells, the last cell becomes a "+N" marker.
+		// With more passengers than tiles, the last tile becomes a "+N" marker.
 		int CargoShown => cargoSlots.Count > CargoCapacity ? CargoCapacity - 1 : cargoSlots.Count;
 
 		int TabStart(int count) => Math.Max(0, Math.Min(focus - MaxTabs / 2, count - MaxTabs));
@@ -110,9 +157,8 @@ namespace OpenRA.Mods.RA2.Widgets
 
 		Rectangle TabRect(Rectangle rb, int index, int count)
 		{
-			var shown = TabCount(count);
 			var position = index - TabStart(count);
-			return new Rectangle(rb.Right - 10 - (shown - position) * 34 + 2, rb.Y + 4, 32, 20);
+			return new Rectangle(rb.X + position * 38, rb.Y - TabStripHeight, 36, 26);
 		}
 
 		int TabAt(int2 p)
@@ -120,7 +166,7 @@ namespace OpenRA.Mods.RA2.Widgets
 			if (groups.Count < 2)
 				return -1;
 
-			var rb = RenderBounds;
+			var rb = MainBounds;
 			var start = TabStart(groups.Count);
 			for (var i = start; i < start + TabCount(groups.Count); i++)
 				if (TabRect(rb, i, groups.Count).Contains(p.X, p.Y))
@@ -131,9 +177,12 @@ namespace OpenRA.Mods.RA2.Widgets
 
 		int CargoAt(int2 p)
 		{
-			var rb = RenderBounds;
+			if (!CargoBoxVisible)
+				return -1;
+
+			var cb = CargoBounds;
 			for (var i = 0; i < CargoShown; i++)
-				if (CargoRect(rb, i).Contains(p.X, p.Y))
+				if (CargoRect(cb, i).Contains(p.X, p.Y))
 					return i;
 
 			return -1;
@@ -141,7 +190,7 @@ namespace OpenRA.Mods.RA2.Widgets
 
 		int AbilityAt(int2 p)
 		{
-			var rb = RenderBounds;
+			var rb = MainBounds;
 			for (var slot = 0; slot < Slots; slot++)
 				if (abilities[slot] != null && AbilityRect(rb, slot).Contains(p.X, p.Y))
 					return slot;
@@ -206,8 +255,15 @@ namespace OpenRA.Mods.RA2.Widgets
 			Array.Clear(abilityEnabled, 0, Slots);
 			Array.Clear(abilityActive, 0, Slots);
 			cargoSlots.Clear();
+			hasCargo = false;
+			cargoCanUnload = false;
+			cargoWeight = cargoMaxWeight = 0;
 
 			canCommand = world.LocalPlayer != null && g.Owner == world.LocalPlayer;
+
+			// Units of one type share an armor class, so the first one speaks for the group.
+			var armor = g.Actors[0].TraitsImplementing<Armor>().FirstOrDefault(t => !t.IsTraitDisabled);
+			armorType = armor != null && !string.IsNullOrEmpty(armor.Info.Type) ? armor.Info.Type : "None";
 
 			foreach (var a in g.Actors)
 			{
@@ -249,8 +305,19 @@ namespace OpenRA.Mods.RA2.Widgets
 
 				var cargo = a.TraitOrDefault<Cargo>();
 				if (cargo != null)
+				{
+					hasCargo = true;
+					cargoMaxWeight += cargo.Info.MaxWeight;
 					foreach (var passenger in cargo.Passengers)
+					{
 						cargoSlots.Add((a, passenger));
+						var weight = passenger.Info.TraitInfoOrDefault<PassengerInfo>();
+						cargoWeight += weight != null ? weight.Weight : 1;
+					}
+
+					if (!cargo.IsEmpty() && cargo.CanUnload())
+						cargoCanUnload = true;
+				}
 
 				foreach (var ability in a.TraitsImplementing<PanelAbility>())
 				{
@@ -302,6 +369,24 @@ namespace OpenRA.Mods.RA2.Widgets
 			PlayClick();
 		}
 
+		void UnloadAll()
+		{
+			if (!canCommand || !cargoCanUnload)
+			{
+				PlayClick(true);
+				return;
+			}
+
+			foreach (var a in groups[focus].Actors)
+			{
+				var cargo = a.TraitOrDefault<Cargo>();
+				if (cargo != null && !a.IsDead && !cargo.IsEmpty() && cargo.CanUnload())
+					world.IssueOrder(new Order("Unload", a, false));
+			}
+
+			PlayClick();
+		}
+
 		void Activate(int slot)
 		{
 			if (groups.Count == 0 || !canCommand || abilities[slot] == null)
@@ -331,6 +416,10 @@ namespace OpenRA.Mods.RA2.Widgets
 			if (groups.Count == 0 || !EventBoundsContains(mi.Location))
 				return false;
 
+			// The strip above the main box is only ours where a tab is.
+			if (!MainBounds.Contains(mi.Location) && !(CargoBoxVisible && CargoBounds.Contains(mi.Location)) && TabAt(mi.Location) < 0)
+				return false;
+
 			if (mi.Event == MouseInputEvent.Down && mi.Button == MouseButton.Left)
 			{
 				var tab = TabAt(mi.Location);
@@ -338,6 +427,12 @@ namespace OpenRA.Mods.RA2.Widgets
 				{
 					SetFocus(tab);
 					PlayClick();
+					return true;
+				}
+
+				if (CargoBoxVisible && UnloadAllRect(CargoBounds).Contains(mi.Location))
+				{
+					UnloadAll();
 					return true;
 				}
 
@@ -448,7 +543,7 @@ namespace OpenRA.Mods.RA2.Widgets
 				return;
 
 			var g = groups[focus];
-			var rb = RenderBounds;
+			var rb = MainBounds;
 			var title = Game.Renderer.Fonts[TitleFont];
 			var text = Game.Renderer.Fonts[TextFont];
 			var mouse = Viewport.LastMousePos;
@@ -463,12 +558,15 @@ namespace OpenRA.Mods.RA2.Widgets
 			if (TryGetCameo(g.Actors[0], out var sprite, out var palette))
 				WidgetUtils.DrawSpriteCentered(sprite, palette, new float2(cameo.X + cameo.Width / 2f, cameo.Y + cameo.Height / 2f));
 
-			var capacity = CargoCapacity;
-			var cargoVisible = cargoSlots.Count > 0;
-			var cargoLeft = rb.Right - 10 - CargoColumns * 26 + 2;
-			var infoRight = cargoVisible ? cargoLeft - 8 : rb.Right - 10;
+			// Armor class, in the free space to the right of the bars.
+			var armorWidth = 96;
+			var armorX = rb.Right - 10 - armorWidth;
+			DrawText(text, "Armor", armorX, cameo.Y - 3, Color.FromArgb(255, 170, 170, 170));
+			DrawText(title, Fit(armorType ?? "None", armorWidth, title), armorX, cameo.Y + 12, Color.White);
 
-			// Unit type tabs, only when more than one type is selected.
+			var infoRight = armorX - 8;
+
+			// Unit type tabs, only when more than one type is selected. They sit above the box so they never cover it.
 			var nameRight = rb.Right - 10;
 			if (groups.Count > 1)
 			{
@@ -476,20 +574,17 @@ namespace OpenRA.Mods.RA2.Widgets
 				for (var i = start; i < start + TabCount(groups.Count); i++)
 				{
 					var r = TabRect(rb, i, groups.Count);
-					if (i == start)
-						nameRight = r.X - 8;
-
 					ButtonWidget.DrawBackground(ButtonCollection, r, false, false, hovering && r.Contains(mouse.X, mouse.Y), i == focus);
 
 					var tab = groups[i];
 					if (TryGetCameo(tab.Actors[0], out var tabSprite, out var tabPalette))
 					{
-						var scale = Math.Min(26f / tabSprite.Size.X, 14f / tabSprite.Size.Y);
-						WidgetUtils.DrawSpriteCentered(tabSprite, tabPalette, new float2(r.X + r.Width / 2f, r.Y + 8), scale);
+						var scale = Math.Min(30f / tabSprite.Size.X, 18f / tabSprite.Size.Y);
+						WidgetUtils.DrawSpriteCentered(tabSprite, tabPalette, new float2(r.X + r.Width / 2f, r.Y + 11), scale);
 					}
 
 					var count = tab.Actors.Count.ToString();
-					DrawText(text, count, r.Right - 4 - text.Measure(count).X, r.Bottom - 16, Color.White);
+					DrawText(text, count, r.Right - 4 - text.Measure(count).X, r.Bottom - 17, Color.White);
 				}
 			}
 
@@ -557,42 +652,6 @@ namespace OpenRA.Mods.RA2.Widgets
 				}
 			}
 
-			// Passengers of transports. Clicking one lets it out.
-			var hoverCargo = -1;
-			if (cargoVisible)
-			{
-				var shownCargo = CargoShown;
-				for (var i = 0; i < capacity && i < shownCargo + (cargoSlots.Count > capacity ? 1 : 0); i++)
-				{
-					var r = CargoRect(rb, i);
-					if (i >= shownCargo)
-					{
-						ButtonWidget.DrawBackground(ButtonCollection, r, true, false, false, false);
-						var more = "+" + (cargoSlots.Count - shownCargo);
-						DrawText(text, more, r.X + (r.Width - text.Measure(more).X) / 2, r.Y + 3, Color.Gray);
-						continue;
-					}
-
-					var hover = hovering && r.Contains(mouse.X, mouse.Y);
-					if (hover)
-						hoverCargo = i;
-
-					ButtonWidget.DrawBackground(ButtonCollection, r, false, false, hover, false);
-
-					var passenger = cargoSlots[i].Passenger;
-					if (TryGetCameo(passenger, out var cargoSprite, out var cargoPalette))
-					{
-						var scale = Math.Min((r.Width - 4) / cargoSprite.Size.X, (r.Height - 4) / cargoSprite.Size.Y);
-						WidgetUtils.DrawSpriteCentered(cargoSprite, cargoPalette, new float2(r.X + r.Width / 2f, r.Y + r.Height / 2f), scale);
-					}
-					else
-					{
-						var initial = DisplayName(passenger).Substring(0, 1);
-						DrawText(text, initial, r.X + (r.Width - text.Measure(initial).X) / 2, r.Y + 3, Color.White);
-					}
-				}
-			}
-
 			// Ability buttons.
 			var hoverSlot = -1;
 			for (var slot = 0; slot < Slots; slot++)
@@ -624,11 +683,7 @@ namespace OpenRA.Mods.RA2.Widgets
 
 			// Hint line.
 			var hint = "";
-			if (hoverCargo >= 0)
-			{
-				hint = DisplayName(cargoSlots[hoverCargo].Passenger) + ": click to unload";
-			}
-			else if (hoverSlot >= 0)
+			if (hoverSlot >= 0)
 			{
 				var info = abilities[hoverSlot].Info;
 				hint = info.Name + (string.IsNullOrEmpty(info.Description) ? "" : ": " + info.Description);
@@ -641,6 +696,68 @@ namespace OpenRA.Mods.RA2.Widgets
 
 			if (hint.Length > 0)
 				DrawText(text, Fit(hint, rb.Width - 20, text), rb.X + 10, rb.Y + 124, Color.FromArgb(255, 210, 210, 210));
+
+			if (CargoBoxVisible)
+				DrawCargoBox(CargoBounds, title, text, hovering, mouse);
+		}
+
+		void DrawCargoBox(Rectangle cb, SpriteFont title, SpriteFont text, bool hovering, int2 mouse)
+		{
+			WidgetUtils.DrawPanel(PanelCollection, cb);
+			DrawText(title, "Cargo  " + cargoWeight + "/" + cargoMaxWeight, cb.X + 10, cb.Y + 6, Color.White);
+
+			// Tiles for the passengers, then dim ones for the seats still empty.
+			var hint = cargoSlots.Count == 0 ? "No passengers" : "";
+			var overflow = cargoSlots.Count > CargoCapacity;
+			var shown = CargoShown;
+			var tiles = Math.Min(CargoCapacity, Math.Max(cargoSlots.Count, cargoMaxWeight));
+			for (var i = 0; i < tiles; i++)
+			{
+				var r = CargoRect(cb, i);
+				if (i >= cargoSlots.Count)
+				{
+					ButtonWidget.DrawBackground(ButtonCollection, r, true, false, false, false);
+					continue;
+				}
+
+				if (overflow && i >= shown)
+				{
+					ButtonWidget.DrawBackground(ButtonCollection, r, true, false, false, false);
+					var more = "+" + (cargoSlots.Count - shown);
+					DrawText(title, more, r.X + (r.Width - title.Measure(more).X) / 2, r.Y + 11, Color.Gray);
+					continue;
+				}
+
+				var hover = hovering && r.Contains(mouse.X, mouse.Y);
+				ButtonWidget.DrawBackground(ButtonCollection, r, false, false, hover, false);
+
+				var passenger = cargoSlots[i].Passenger;
+				if (hover)
+					hint = DisplayName(passenger) + ": click to unload";
+
+				if (TryGetCameo(passenger, out var sprite, out var palette))
+				{
+					var scale = Math.Min((r.Width - 4) / sprite.Size.X, (r.Height - 4) / sprite.Size.Y);
+					WidgetUtils.DrawSpriteCentered(sprite, palette, new float2(r.X + r.Width / 2f, r.Y + r.Height / 2f), scale);
+				}
+				else
+				{
+					var initial = DisplayName(passenger).Substring(0, 1);
+					DrawText(title, initial, r.X + (r.Width - title.Measure(initial).X) / 2, r.Y + 11, Color.White);
+				}
+			}
+
+			// Unload everything.
+			var button = UnloadAllRect(cb);
+			var buttonHover = hovering && button.Contains(mouse.X, mouse.Y);
+			ButtonWidget.DrawBackground(ButtonCollection, button, !cargoCanUnload, false, buttonHover, false);
+			var label = "Unload All";
+			DrawText(title, label, button.X + (button.Width - title.Measure(label).X) / 2, button.Y + 7, cargoCanUnload ? Color.White : Color.Gray);
+			if (buttonHover)
+				hint = cargoCanUnload ? "Let every passenger out" : "Can't unload here, or nobody inside";
+
+			if (hint.Length > 0)
+				DrawText(text, Fit(hint, cb.Width - 20, text), cb.X + 10, cb.Y + 110, Color.FromArgb(255, 210, 210, 210));
 		}
 	}
 }
