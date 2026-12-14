@@ -34,6 +34,9 @@ namespace OpenRA.Mods.RA2.Traits
 			"It has to be an order the unit already understands and that needs no target, such as DeployTransform or GrantConditionOnDeploy.")]
 		public readonly string Order = null;
 
+		[Desc("Name of an actor whose build palette cameo is drawn on the button. Leave empty for a text-only button.")]
+		public readonly string IconActor = null;
+
 		[Desc("Draw the button highlighted while this condition is active on the unit.")]
 		public readonly string ActiveCondition = null;
 

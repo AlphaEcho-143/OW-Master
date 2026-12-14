@@ -39,6 +39,15 @@ namespace OpenRA.Mods.Common.Traits.Render
 		[PaletteReference]
 		public readonly string Palette = "chrome";
 
+		[Desc("Draw a separate row of pips for each AmmoPool instead of one combined row. Only matters with more than one pool.")]
+		public readonly bool SeparatePools = true;
+
+		[Desc("Pips per row when SeparatePools applies, by AmmoPool name. Pools not listed use PipCount, or their own Ammo.")]
+		public readonly Dictionary<string, int> PoolPipCounts = new();
+
+		[Desc("Vertical distance between rows when SeparatePools applies. Defaults to the pip height plus 1.")]
+		public readonly int RowStride = 0;
+
 		[Desc("Name(s) of AmmoPool(s) that use this decoration. Leave empty to include all pools.")]
 		public readonly string[] AmmoPools = Array.Empty<string>();
 
@@ -71,6 +80,32 @@ namespace OpenRA.Mods.Common.Traits.Render
 			var pipSize = pips.Image.Size.XY.ToInt2();
 			var pipStride = Info.PipStride != int2.Zero ? Info.PipStride : new int2(pipSize.X, 0);
 			screenPos -= pipSize / 2;
+
+			if (Info.SeparatePools && ammo.Length > 1)
+			{
+				var rowStride = Info.RowStride > 0 ? Info.RowStride : pipSize.Y + 1;
+				for (var row = 0; row < ammo.Length; row++)
+				{
+					var pool = ammo[row];
+					if (pool.Info.Ammo <= 0)
+						continue;
+
+					var count = Info.PoolPipCounts.TryGetValue(pool.Info.Name, out var configured) && configured > 0
+						? configured
+						: Info.PipCount > 0 ? Info.PipCount : pool.Info.Ammo;
+
+					var rowPos = screenPos + new int2(0, row * rowStride);
+					for (var i = 0; i < count; i++)
+					{
+						pips.PlayRepeating(pool.CurrentAmmoCount * count > i * pool.Info.Ammo ? Info.FullSequence : Info.EmptySequence);
+						yield return new UISpriteRenderable(pips.Image, self.CenterPosition, rowPos, 0, palette);
+
+						rowPos += pipStride;
+					}
+				}
+
+				yield break;
+			}
 
 			var currentAmmo = 0;
 			var totalAmmo = 0;

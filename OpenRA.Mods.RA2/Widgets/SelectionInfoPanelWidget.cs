@@ -286,15 +286,14 @@ namespace OpenRA.Mods.RA2.Widgets
 						panickedUnits++;
 				}
 
+				// Pools line up by position, not by name, so pools that share a name stay separate.
+				var poolIndex = 0;
 				foreach (var pool in a.TraitsImplementing<AmmoPool>())
 				{
-					var stat = ammo.FirstOrDefault(s => s.Name == pool.Info.Name);
-					if (stat == null)
-					{
-						stat = new AmmoStat { Name = pool.Info.Name };
-						ammo.Add(stat);
-					}
+					while (ammo.Count <= poolIndex)
+						ammo.Add(new AmmoStat { Name = pool.Info.Name });
 
+					var stat = ammo[poolIndex++];
 					stat.Current += pool.CurrentAmmoCount;
 					stat.Max += pool.Info.Ammo;
 				}
@@ -487,23 +486,28 @@ namespace OpenRA.Mods.RA2.Widgets
 
 		bool TryGetCameo(Actor actor, out Sprite sprite, out PaletteReference palette)
 		{
+			return TryGetCameo(actor.Info, actor.Owner, out sprite, out palette);
+		}
+
+		bool TryGetCameo(ActorInfo info, Player owner, out Sprite sprite, out PaletteReference palette)
+		{
 			sprite = null;
 			palette = null;
 
-			var key = actor.Info.Name + "|" + actor.Owner.InternalName;
+			var key = info.Name + "|" + owner.InternalName;
 			if (!cameoCache.TryGetValue(key, out var cached))
 			{
 				cached = (null, null);
-				var rsi = actor.Info.TraitInfoOrDefault<RenderSpritesInfo>();
-				var bi = actor.Info.TraitInfoOrDefault<BuildableInfo>();
+				var rsi = info.TraitInfoOrDefault<RenderSpritesInfo>();
+				var bi = info.TraitInfoOrDefault<BuildableInfo>();
 				if (rsi != null && bi != null && !string.IsNullOrEmpty(bi.Icon))
 				{
-					var image = rsi.GetImage(actor.Info, actor.Owner.Faction.InternalName);
+					var image = rsi.GetImage(info, owner.Faction.InternalName);
 					var icon = new Animation(world, image);
 					if (icon.HasSequence(bi.Icon))
 					{
 						icon.Play(bi.Icon);
-						cached = (icon.Image, bi.IconPaletteIsPlayerPalette ? bi.IconPalette + actor.Owner.InternalName : bi.IconPalette);
+						cached = (icon.Image, bi.IconPaletteIsPlayerPalette ? bi.IconPalette + owner.InternalName : bi.IconPalette);
 					}
 				}
 
@@ -516,6 +520,11 @@ namespace OpenRA.Mods.RA2.Widgets
 			sprite = cached.Sprite;
 			palette = worldRenderer.Palette(cached.Palette);
 			return true;
+		}
+
+		static string PoolLabel(string name)
+		{
+			return string.IsNullOrEmpty(name) ? "" : char.ToUpperInvariant(name[0]) + name.Substring(1);
 		}
 
 		static string Fit(string text, int width, SpriteFont font)
@@ -598,7 +607,8 @@ namespace OpenRA.Mods.RA2.Widgets
 			var barWidth = 112;
 			var barHeight = 8;
 			var hasMorale = moraleUnits > 0 && maxMorale > 0;
-			var rowCount = (maxHp > 0 ? 1 : 0) + (hasMorale ? 1 : 0) + (ammo.Count > 0 ? 1 : 0);
+			var ammoRows = Math.Min(ammo.Count, 3);
+			var rowCount = (maxHp > 0 ? 1 : 0) + (hasMorale ? 1 : 0) + ammoRows;
 			var row = 0;
 
 			int NextRowY()
@@ -633,23 +643,17 @@ namespace OpenRA.Mods.RA2.Widgets
 				DrawText(text, Fit("Morale " + (morale / moraleUnits), infoRight - textX, text), textX, y - 6, label);
 			}
 
-			// Ammo pools side by side.
-			if (ammo.Count > 0)
+			// One bar per ammo pool.
+			for (var i = 0; i < ammoRows; i++)
 			{
+				var stat = ammo[i];
 				var y = NextRowY();
-				var shown = Math.Min(ammo.Count, 4);
-				var cellWidth = (infoRight - barX) / shown;
-				for (var i = 0; i < shown; i++)
-				{
-					var stat = ammo[i];
-					var x = barX + i * cellWidth;
-					var width = Math.Min(barWidth, Math.Max(cellWidth - 52, 16));
-					var fraction = stat.Max > 0 ? (float)stat.Current / stat.Max : 0f;
-					DrawBar(new Rectangle(x, y, width, barHeight), fraction, Color.FromArgb(255, 215, 170, 60));
+				var fraction = stat.Max > 0 ? (float)stat.Current / stat.Max : 0f;
+				DrawBar(new Rectangle(barX, y, barWidth, barHeight), fraction, Color.FromArgb(255, 215, 170, 60));
 
-					var textX = x + width + 6;
-					DrawText(text, Fit(stat.Current + "/" + stat.Max, x + cellWidth - textX, text), textX, y - 6, stat.Current == 0 ? Color.FromArgb(255, 255, 110, 110) : Color.White);
-				}
+				var textX = barX + barWidth + 8;
+				var label = ammo.Count > 1 ? PoolLabel(stat.Name) + " " : "";
+				DrawText(text, Fit(label + stat.Current + "/" + stat.Max, infoRight - textX, text), textX, y - 6, stat.Current == 0 ? Color.FromArgb(255, 255, 110, 110) : Color.White);
 			}
 
 			// Ability buttons.
@@ -671,13 +675,29 @@ namespace OpenRA.Mods.RA2.Widgets
 				var label = string.IsNullOrEmpty(ability.Info.Label) ? ability.Info.Name : ability.Info.Label;
 				var fg = enabled ? Color.White : Color.Gray;
 				var labelText = Fit(label, r.Width - 6, title);
-				DrawText(title, labelText, r.X + (r.Width - title.Measure(labelText).X) / 2, r.Y + 2, fg);
+
+				// With an icon, the label and hotkey are drawn over it instead of beside it.
+				var hasIcon = false;
+				if (!string.IsNullOrEmpty(ability.Info.IconActor)
+					&& world.Map.Rules.Actors.TryGetValue(ability.Info.IconActor.ToLowerInvariant(), out var iconInfo)
+					&& TryGetCameo(iconInfo, g.Owner, out var iconSprite, out var iconPalette))
+				{
+					var scale = Math.Min((r.Width - 6) / iconSprite.Size.X, (r.Height - 6) / iconSprite.Size.Y);
+					WidgetUtils.DrawSpriteCentered(iconSprite, iconPalette, new float2(r.X + r.Width / 2f, r.Y + r.Height / 2f), scale);
+					if (!enabled)
+						WidgetUtils.FillRectWithColor(new Rectangle(r.X + 2, r.Y + 2, r.Width - 4, r.Height - 4), Color.FromArgb(150, 0, 0, 0));
+
+					hasIcon = true;
+				}
+
+				DrawText(title, labelText, r.X + (r.Width - title.Measure(labelText).X) / 2, hasIcon ? r.Bottom - 17 : r.Y + 2, fg);
 
 				var hotkey = AbilityKey(slot).GetValue();
 				if (hotkey.IsValid())
 				{
 					var keyText = Fit(hotkey.DisplayString(), r.Width - 6, text);
-					DrawText(text, keyText, r.X + (r.Width - text.Measure(keyText).X) / 2, r.Y + 18, enabled ? Color.FromArgb(255, 200, 200, 200) : Color.DimGray);
+					var keyX = hasIcon ? r.X + 4 : r.X + (r.Width - text.Measure(keyText).X) / 2;
+					DrawText(text, keyText, keyX, hasIcon ? r.Y - 1 : r.Y + 18, enabled ? Color.FromArgb(255, 200, 200, 200) : Color.DimGray);
 				}
 			}
 
