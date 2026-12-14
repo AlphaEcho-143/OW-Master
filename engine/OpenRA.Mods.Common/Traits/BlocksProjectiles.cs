@@ -9,6 +9,7 @@
  */
 #endregion
 
+using System;
 using System.Linq;
 using OpenRA.Traits;
 
@@ -21,6 +22,10 @@ namespace OpenRA.Mods.Common.Traits
 
 		[Desc("Determines what projectiles to block based on their allegiance to the wall owner.")]
 		public readonly PlayerRelationship ValidRelationships = PlayerRelationship.Ally | PlayerRelationship.Neutral | PlayerRelationship.Enemy;
+
+		[Desc("Shooters standing within this many cells of this actor (0 = disabled) can fire over it.",
+			"It still blocks shots from further away, so it works as cover.")]
+		public readonly int ShooterPassCells = 0;
 
 		public override object Create(ActorInitializer init) { return new BlocksProjectiles(this); }
 	}
@@ -44,15 +49,29 @@ namespace OpenRA.Mods.Common.Traits
 					.Any(Exts.IsTraitEnabled));
 		}
 
-		public static bool AnyBlockingActorsBetween(World world, Player owner, WPos start, WPos end, WDist width, out WPos hit)
+		static bool CanFireOver(IBlocksProjectiles blocker, Actor wall, CPos shooterCell)
+		{
+			var bp = blocker as BlocksProjectiles;
+			if (bp == null || bp.Info.ShooterPassCells <= 0)
+				return false;
+
+			var d = shooterCell - wall.Location;
+			return Math.Max(Math.Abs(d.X), Math.Abs(d.Y)) <= bp.Info.ShooterPassCells;
+		}
+
+		// 'origin' is where the shot was fired from. Projectiles that are checked a segment at a time
+		// pass their launch position so that blockers can let nearby shooters fire over them.
+		public static bool AnyBlockingActorsBetween(World world, Player owner, WPos start, WPos end, WDist width, out WPos hit, WPos? origin = null)
 		{
 			var actors = world.FindBlockingActorsOnLine(start, end, width);
 			var length = (end - start).Length;
+			var shooterCell = world.Map.CellContaining(origin ?? start);
 
 			foreach (var a in actors)
 			{
 				var blockers = a.TraitsImplementing<IBlocksProjectiles>()
 					.Where(Exts.IsTraitEnabled).Where(t => t.ValidRelationships.HasRelationship(a.Owner.RelationshipWith(owner)))
+					.Where(t => !CanFireOver(t, a, shooterCell))
 					.ToList();
 
 				if (blockers.Count == 0)

@@ -63,7 +63,7 @@ courage:
 		Filename: courage.shp
 		Tick: 60
 		Offset: 0, 0, 10
-		ZOffset: 2c0
+		ZOffset: 9c0
 	icon:
 		Filename: courage.png
 	idle:

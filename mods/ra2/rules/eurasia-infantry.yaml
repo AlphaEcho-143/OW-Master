@@ -50,6 +50,10 @@ eurasiathrall:
 courage:
 	Inherits: ^Vehicle
 	-Voiced:
+	WithProjectedShadow:
+		Shear: 0.6
+		Squash: -0.35
+		ShadowColor: 00000070
 	Buildable:
 		Queue: Vehicle
 		BuildPaletteOrder: 110

@@ -51,6 +51,8 @@ pilot:
 		Type: PILOTREFUND
 	Passenger:
 		CargoType: Pilots
+	WithProjectedShadow:
+		Sheer: 0.6
 
 pilotE:
 	Inherits: pilot
@@ -111,6 +113,8 @@ europae1:
 		Sequence: stand
 	ExternalCondition@melee:
 		Condition: melee
+	WithProjectedShadow:
+		Sheer: 0.6
 
 waterthief:
 	Inherits: europae1
@@ -200,3 +204,5 @@ europae2:
 		Condition: melee
 		Range: 1c512
 		ExitBuffer: 0c256
+	WithProjectedShadow:
+		Sheer: 0.6

@@ -90,6 +90,13 @@ namespace OpenRA.Graphics
 			return new SpriteRenderable(sprite, pos, Offset, ZOffset, Palette, scale, Alpha, newTint, newTintModifiers, IsDecoration, rotation);
 		}
 
+		// A copy of this sprite warped onto the ground as a shadow, see ProjectedSpriteRenderable.
+		public IRenderable AsProjectedShadow(in WVec positionOffset, int zOffset, in float3 color, float shadowAlpha, float shear, float squash)
+		{
+			return new ProjectedSpriteRenderable(sprite, pos + positionOffset, Offset, zOffset, Palette, scale, shadowAlpha, color,
+				TintModifiers | TintModifiers.ReplaceColor, shear, squash);
+		}
+
 		float3 ScreenPosition(WorldRenderer wr)
 		{
 			var s = 0.5f * scale * sprite.Size;

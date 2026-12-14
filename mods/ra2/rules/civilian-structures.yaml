@@ -10,8 +10,25 @@ cafncw:
 
 gasand:
 	Inherits: ^Fence
+	Buildable:
+		Queue: Support
+		BuildPaletteOrder: 15
+		Prerequisites: barracks
+		Description: Sandbag barrier.\nInfantry standing next to it can fire over it,\nand it blocks fire from further away.\nCrushable by vehicles.
 	Tooltip:
 		Name: Sandbags
+	Valued:
+		Cost: 50
+	Health:
+		HP: 200
+	LineBuild:
+		NodeTypes: sandbag
+	LineBuildNode:
+		Types: sandbag
+	WithWallSpriteBody:
+		Type: sandbag
+	BlocksProjectiles:
+		ShooterPassCells: 1
 	SoundOnDamageTransition:
 		DamagedSounds: gsancrua.wav, gsancrub.wav
 		DestroyedSounds: gsancrua.wav, gsancrub.wav

@@ -171,6 +171,11 @@ namespace OpenRA.Graphics
 			nv += 6;
 		}
 
+		public void DrawSprite(Sprite s, PaletteReference pal, in float3 a, in float3 b, in float3 c, in float3 d, in float3 tint, float alpha)
+		{
+			DrawSprite(s, ResolveTextureIndex(s, pal), a, b, c, d, tint, alpha);
+		}
+
 		public void DrawVertexBuffer(IVertexBuffer<Vertex> buffer, int start, int length, PrimitiveType type, IEnumerable<Sheet> sheets, BlendMode blendMode)
 		{
 			var i = 0;
