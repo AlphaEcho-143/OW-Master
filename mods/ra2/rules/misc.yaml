@@ -181,9 +181,11 @@ FLAMEGUY:
 		Palette: effect
 	WithSpriteBody:
 	KillsSelf:
-		Delay: 15
+		Delay: 200
 		RemoveInstead: true
 	DriftVisual:
+		Speed: 8
+		Rise: 6
 
 WPSMOKE.small:
 	Inherits: ^WPSmoke
@@ -199,6 +201,15 @@ WPFIRE.small:
 	Inherits: ^WPFire
 	RenderSprites:
 		Image: smallfire
+
+WPFIRE.center:
+	Inherits: ^WPFire
+	RenderSprites:
+		Image: largefire
+	KillsSelf:
+		Delay: 150
+	PeriodicExplosion@glow:
+		Weapon: WPGlow
 
 WPFIRE.medium:
 	Inherits: ^WPFire

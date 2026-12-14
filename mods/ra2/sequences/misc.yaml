@@ -388,6 +388,10 @@ zbomb:
 		Filename: zbomb.shp
 		Facings: 32
 
+resupply:
+	idle:
+		Filename: resupply.png
+
 largesmoke:
 	idle:
 		Filename: lgrysmk1.shp

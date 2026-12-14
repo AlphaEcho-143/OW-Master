@@ -248,11 +248,13 @@ MirageGunE:
 		DamageTypes: Prone50Percent, TriggerProne, FlameDeath
 	Warhead@WPSmoke: SpawnTemporaryActor
 		Actors: WPSMOKE.large
+	Warhead@WPCenterFire: SpawnTemporaryActor
+		Actors: WPFIRE.center
 	Warhead@WPCluster: FireCluster
 		Weapon: WPSubmunition
 		RandomClusterCount: 5
 		Dimensions: 3,3
-		Footprint: xxx xXx xxx
+		Footprint: xxx x-x xxx
 
 WPSubmunition:
 	ReloadDelay: 1
@@ -278,11 +280,22 @@ WPBurn:
 	Range: 1c0
 	Warhead@Smoke: SpawnTemporaryActor
 		Actors: WPSMOKE.small
+		Chance: 25
 	Warhead@Dam: SpreadDamage
 		Damage: 6
 		Spread: 384
 		ValidTargets: Infantry
 		DamageTypes: FlameDeath
+
+WPGlow:
+	ReloadDelay: 200
+	Range: 1c0
+	Warhead@Light: LightFlash
+		Color: ff8c32
+		Range: 3c512
+		Strength: 1.0
+		Duration: 150
+		FadeSteps: 6
 
 120mmx:
 	Inherits: 120mm

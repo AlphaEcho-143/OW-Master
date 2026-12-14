@@ -121,6 +121,8 @@ merkavaeur:
 		PoolPipCounts:
 			shells: 10
 			wp: 6
+	WithDecoration@RESUPPLY:
+		RequiresCondition: resupplied && (ammo-shell < 30 || ammo-wp < 12)
 	WithMuzzleOverlay:
 	AutoTarget:
 	RenderSprites:

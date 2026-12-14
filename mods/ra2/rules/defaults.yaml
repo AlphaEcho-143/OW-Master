@@ -843,6 +843,13 @@
 ^Resuppliable:
 	ExternalCondition@RESUPPLY:
 		Condition: resupplied
+	WithDecoration@RESUPPLY:
+		Image: resupply
+		Sequence: idle
+		Position: Top
+		BlinkInterval: 12
+		BlinkPattern: On, Off
+		RequiresCondition: resupplied
 
 ^Vehicle:
 	Inherits@1: ^ExistsInWorld

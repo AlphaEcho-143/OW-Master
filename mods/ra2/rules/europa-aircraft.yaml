@@ -101,7 +101,7 @@ ch47:
 		Queue: Vehicle
 		BuildPaletteOrder: 90
 		Prerequisites: ~gaweap
-		Description: Heavy transport helicopter can carry vehicles or infantry. \n Strong vs Infantry\n  Weak vs Vehicles, Aircraft
+		Description: Heavy lift helicopter that carries vehicles.\n  When landed, resupplies ammo for allied ground units within 6 cells.\n  Strong vs Infantry\n  Weak vs Vehicles, Aircraft
 	Valued:
 		Cost: 1000
 	UpdatesPlayerStatistics:
@@ -119,6 +119,7 @@ ch47:
 		Speed: 240
 		AltitudeVelocity: 120
 		CruisingCondition: cruising
+		AirborneCondition: airborne
 		Crushes: crate
 	RenderVoxels:
 		Scale: 13
@@ -128,29 +129,39 @@ ch47:
 	Hovers@CRUISING:
 		RequiresCondition: cruising
 		BobDistance: -45
-	Cargo:
-		Types: Infantry
-		MaxWeight: 33
-		UnloadVoice: Move
-		RequiresCondition: !carryathing
-		LoadedCondition: hasCargoLoaded
-	WithCargoPipsDecoration:
-		Position: BottomLeft
-		RequiresSelection: true
-		Palette: pips
-		CustomPipSequences:
-			blue: pip-blue
-			yellow: pip-yellow
-			green: pip-green
-			red: pip-red
 	Carryall:
 		BeforeLoadDelay: 5
 		BeforeUnloadDelay: 5
 		LocalOffset: 0,0,-600
 		PickUpCursor: undeploy
 		CarryCondition: carryingathing
-		RequiresCondition: !hasCargoLoaded
 		Voice: Move
+	GrantCondition@LANDED:
+		Condition: landed
+		RequiresCondition: !airborne && !carryingathing
+	ProximityExternalCondition@RESUPPLY:
+		Condition: resupplied
+		Range: 6c0
+		ValidRelationships: Ally
+		RequiresCondition: landed
+	WithRangeCircle@RESUPPLY:
+		Range: 6c0
+		Color: 7FD4FF80
+		BorderColor: 00000060
+		Visible: Always
+		ValidRelationships: Ally
+		RequiresCondition: landed
+	LandInPlace:
+		RequiresCondition: !carryingathing
+	PanelAbility@land:
+		Slot: 1
+		Name: Land and Resupply
+		Label: Land
+		Description: Land here. Allied ground units within 6 cells regain ammo
+		Order: LandInPlace
+		IconActor: ch47
+		ActiveCondition: landed
+		RequiresCondition: !carryingathing
 	SpawnActorOnDeath:
 		Actor: ch47husk
 	HitShape:
@@ -249,13 +260,34 @@ apachec:
 	Inherits@EuropanDefaults: ^EuropanVehicle
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Tooltip:
-		Name: AH-64D Hydras
+		Name: AH-64D
 	Selectable:
 		Bounds: 1689, 2896, 0, -965
-	GrantConditionOnDeploy:
-		UndeployedCondition: hydrason
-		DeployedCondition: hellfireson
-		Voice: Move
+	GrantConditionOnOrder@hydras:
+		Order: SelectHydras
+		Condition: hydrason
+		Group: missiles
+		InitialActive: true
+	GrantConditionOnOrder@hellfires:
+		Order: SelectHellfire
+		Condition: hellfireson
+		Group: missiles
+	PanelAbility@hydras:
+		Slot: 1
+		Name: Hydra rockets
+		Label: Hydra
+		Description: Fire unguided Hydra rocket pods
+		Order: SelectHydras
+		ActiveCondition: hydrason
+		IconActor: apachec
+	PanelAbility@hellfires:
+		Slot: 2
+		Name: Hellfire missiles
+		Label: Hellfire
+		Description: Fire guided Hellfire missiles
+		Order: SelectHellfire
+		ActiveCondition: hellfireson
+		IconActor: apachec
 	Health:
 		HP: 500
 	Armor:
@@ -322,15 +354,18 @@ apachec:
 	Voiced:
 		VoiceSet: HarrierVoice
 	AmmoPool@primary:
+		Name: hydras
 		Armaments: hyds
 		Ammo: 30
 		AmmoCondition: ammo1
 	AmmoPool@secondary:
+		Name: hellfires
 		Armaments: hellfs
 		Ammo: 8
 		AmmoCondition: ammo2
 	Rearmable:
 		RearmActors: gaairc, amradr
+		AmmoPools: hydras, hellfires
 	RenderVoxels:
 		Image: apachec
 		LightAmbientColor: 1, 1, 1
@@ -350,6 +385,9 @@ apachec:
 		FullSequence: pip-ammo
 		EmptySequence: pip-ammoempty
 		Palette: pips
+		PoolPipCounts:
+			hydras: 10
+			hellfires: 8
 
 apachechusk:
 	Inherits: ^HelicopterHusk
