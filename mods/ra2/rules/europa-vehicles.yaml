@@ -4,6 +4,7 @@ merkavaeur:
 	Inherits@SCRAPSEED: ^ScrapSeedingVehicleMedium
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
+	Inherits@RESUPPLY: ^Resuppliable
 	Valued:
 		Cost: 700
 	UpdatesPlayerStatistics:
@@ -77,10 +78,12 @@ merkavaeur:
 		Ammo: 12
 		AmmoCondition: ammo-wp
 	ReloadAmmoPool@shells:
+		RequiresCondition: resupplied
 		AmmoPool: shells
 		Delay: 75
 		ResetOnFire: true
 	ReloadAmmoPool@wp:
+		RequiresCondition: resupplied
 		AmmoPool: wp
 		Delay: 250
 		ResetOnFire: true

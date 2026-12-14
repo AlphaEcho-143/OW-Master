@@ -840,6 +840,10 @@
 	MapEditorData:
 		Categories: Animal
 
+^Resuppliable:
+	ExternalCondition@RESUPPLY:
+		Condition: resupplied
+
 ^Vehicle:
 	Inherits@1: ^ExistsInWorld
 	Inherits@2: ^GainsExperience
