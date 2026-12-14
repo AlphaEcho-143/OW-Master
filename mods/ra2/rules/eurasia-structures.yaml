@@ -102,6 +102,12 @@ adsmcv:
 		Facing: 384
 		TransformSounds: uplace.wav
 		NoTransformNotification: BuildingCannotPlaceAudio
+	PanelAbility@deploy:
+		Slot: 1
+		Name: Deploy in place
+		Label: Deploy
+		Description: Deploys where the unit stands, without choosing a spot
+		Order: DeployTransform
 
 powerproxy.deaddrop:
 	AlwaysVisible:

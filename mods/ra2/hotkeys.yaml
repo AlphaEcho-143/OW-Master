@@ -21,3 +21,38 @@ ProductionTypeAircraft: U
 ProductionTypeNaval: I
 	Description: Naval Tab 
 	Types: Production
+
+CycleSelectionInfo: Tab
+	Description: Cycle selected unit type
+	Types: Unit
+	Contexts: Player
+
+PanelAbility1: Z
+	Description: Selection panel ability 1
+	Types: Unit
+	Contexts: Player
+
+PanelAbility2: X
+	Description: Selection panel ability 2
+	Types: Unit
+	Contexts: Player
+
+PanelAbility3: V
+	Description: Selection panel ability 3
+	Types: Unit
+	Contexts: Player
+
+PanelAbility4: G
+	Description: Selection panel ability 4
+	Types: Unit
+	Contexts: Player
+
+PanelAbility5: J
+	Description: Selection panel ability 5
+	Types: Unit
+	Contexts: Player
+
+PanelAbility6: K
+	Description: Selection panel ability 6
+	Types: Unit
+	Contexts: Player

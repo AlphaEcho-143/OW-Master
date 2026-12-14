@@ -229,6 +229,18 @@ namespace OpenRA.Mods.Common.Traits
 
 				self.QueueActivity(order.Queued, new UnloadCargo(self, Info.LoadRange));
 			}
+			else if (order.OrderString == "UnloadPassenger")
+			{
+				// Sent by the selection info panel. ExtraData is the ActorID of the passenger to let out.
+				var passenger = cargo.Find(c => c.ActorID == order.ExtraData);
+				if (passenger == null || (!order.Queued && !CanUnload()))
+					return;
+
+				// UnloadCargo lets out the last passenger first, so move the chosen one to the end and unload only that one.
+				cargo.Remove(passenger);
+				cargo.Add(passenger);
+				self.QueueActivity(order.Queued, new UnloadCargo(self, Info.LoadRange, false));
+			}
 		}
 
 		public bool CanUnload(BlockedByActor check = BlockedByActor.None)
