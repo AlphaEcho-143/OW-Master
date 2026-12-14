@@ -172,6 +172,29 @@ FLAMEGUY:
 	PeriodicExplosion:
 		Weapon: WPBurn
 
+^WPSmoke:
+	Inherits@1: ^SpriteActor
+	Immobile:
+		OccupiesSpace: false
+	HiddenUnderFog:
+	RenderSprites:
+		Palette: effect
+	WithSpriteBody:
+	KillsSelf:
+		Delay: 15
+		RemoveInstead: true
+	DriftVisual:
+
+WPSMOKE.small:
+	Inherits: ^WPSmoke
+	RenderSprites:
+		Image: smallsmoke
+
+WPSMOKE.large:
+	Inherits: ^WPSmoke
+	RenderSprites:
+		Image: largesmoke
+
 WPFIRE.small:
 	Inherits: ^WPFire
 	RenderSprites:

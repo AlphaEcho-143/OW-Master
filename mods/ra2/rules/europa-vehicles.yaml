@@ -80,12 +80,12 @@ merkavaeur:
 	ReloadAmmoPool@shells:
 		RequiresCondition: resupplied
 		AmmoPool: shells
-		Delay: 75
+		Delay: 43
 		ResetOnFire: true
 	ReloadAmmoPool@wp:
 		RequiresCondition: resupplied
 		AmmoPool: wp
-		Delay: 250
+		Delay: 143
 		ResetOnFire: true
 	GrantConditionOnOrder@shells:
 		Order: SwitchShells

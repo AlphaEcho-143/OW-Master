@@ -246,10 +246,8 @@ MirageGunE:
 	Warhead@1Dam: SpreadDamage
 		Damage: 45
 		DamageTypes: Prone50Percent, TriggerProne, FlameDeath
-	Warhead@WPSmoke: CreateEffect
-		Image: largesmoke
-		Explosions: idle
-		ForceDisplayAtGroundLevel: true
+	Warhead@WPSmoke: SpawnTemporaryActor
+		Actors: WPSMOKE.large
 	Warhead@WPCluster: FireCluster
 		Weapon: WPSubmunition
 		RandomClusterCount: 5
@@ -267,10 +265,8 @@ WPSubmunition:
 	Warhead@Fire: SpawnTemporaryActor
 		Actors: WPFIRE.small, WPFIRE.medium
 		ValidTargets: Ground, Water
-	Warhead@Smoke: CreateEffect
-		Image: smallsmoke
-		Explosions: idle
-		ForceDisplayAtGroundLevel: true
+	Warhead@Smoke: SpawnTemporaryActor
+		Actors: WPSMOKE.small
 	Warhead@Dam: SpreadDamage
 		Damage: 25
 		Spread: 256
@@ -280,10 +276,8 @@ WPSubmunition:
 WPBurn:
 	ReloadDelay: 20
 	Range: 1c0
-	Warhead@Smoke: CreateEffect
-		Image: smallsmoke
-		Explosions: idle
-		ForceDisplayAtGroundLevel: true
+	Warhead@Smoke: SpawnTemporaryActor
+		Actors: WPSMOKE.small
 	Warhead@Dam: SpreadDamage
 		Damage: 6
 		Spread: 384

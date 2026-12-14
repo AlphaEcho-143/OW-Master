@@ -15,15 +15,12 @@ using OpenRA.Traits;
 
 namespace OpenRA.Mods.RA2.Traits
 {
-	[Desc("Lets an aircraft be ordered to land where it hovers and to take off again, without picking a target cell. " +
-		"Meant for the selection info panel's PanelAbility buttons.")]
+	[Desc("Lets an aircraft be ordered to land where it hovers, without picking a target cell. " +
+		"Meant for the selection info panel's PanelAbility buttons. Any move order makes it take off again.")]
 	public class LandInPlaceInfo : ConditionalTraitInfo, Requires<AircraftInfo>
 	{
 		[Desc("Order that makes the aircraft land on the cell it is over.")]
 		public readonly string LandOrder = "LandInPlace";
-
-		[Desc("Order that makes the aircraft take off and hover at cruise altitude.")]
-		public readonly string TakeOffOrder = "TakeOffInPlace";
 
 		public override object Create(ActorInitializer init) { return new LandInPlace(this); }
 	}
@@ -42,11 +39,6 @@ namespace OpenRA.Mods.RA2.Traits
 			{
 				self.CancelActivity();
 				self.QueueActivity(new Land(self, Target.FromCell(self.World, self.Location)));
-			}
-			else if (order.OrderString == Info.TakeOffOrder)
-			{
-				self.CancelActivity();
-				self.QueueActivity(new TakeOff(self));
 			}
 		}
 	}
