@@ -158,6 +158,32 @@ FLAMEGUY:
 		DeathPaletteIsPlayerPalette: false
 	HitShape:
 
+^WPFire:
+	Inherits@1: ^SpriteActor
+	Immobile:
+		OccupiesSpace: false
+	HiddenUnderFog:
+	RenderSprites:
+		Palette: effect
+	WithSpriteBody:
+	KillsSelf:
+		Delay: 100, 140
+		RemoveInstead: true
+	PeriodicExplosion:
+		Weapon: WPBurn
+
+WPFIRE.small:
+	Inherits: ^WPFire
+	RenderSprites:
+		Image: smallfire
+
+WPFIRE.medium:
+	Inherits: ^WPFire
+	RenderSprites:
+		Image: mediumfire
+	KillsSelf:
+		Delay: 120, 170
+
 INGALITE:
 	Interactable:
 	EditorOnlyTooltip:

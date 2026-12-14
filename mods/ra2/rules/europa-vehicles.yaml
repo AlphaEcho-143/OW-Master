@@ -28,15 +28,26 @@ merkavaeur:
 	Turreted:
 		TurnSpeed: 20
 	Armament@primary:
+		Name: shell
 		Weapon: 120mm
 		LocalOffset: 1000,0,512
 		MuzzleSequence: muzzle
-		RequiresCondition: !rank-elite
+		RequiresCondition: !rank-elite && shellson
+		PauseOnCondition: !ammo-shell
 	Armament@elite:
+		Name: shell
 		Weapon: 120mmE
 		LocalOffset: 1000,0,512
 		MuzzleSequence: muzzle-2
-		RequiresCondition: rank-elite
+		RequiresCondition: rank-elite && shellson
+		PauseOnCondition: !ammo-shell
+	Armament@wp:
+		Name: wp
+		Weapon: 120mmWP
+		LocalOffset: 1000,0,512
+		MuzzleSequence: muzzle
+		RequiresCondition: wpon
+		PauseOnCondition: !ammo-wp
 	Armament@secondary:
 		Weapon: 7.62mm
 		LocalOffset: 832,-100,512
@@ -54,6 +65,59 @@ merkavaeur:
 		RequiresCondition: rank-elite
 	AttackTurreted:
 		Voice: Attack
+		Armaments: primary, shell, wp
+	AmmoPool@shells:
+		Name: shells
+		Armaments: shell
+		Ammo: 30
+		AmmoCondition: ammo-shell
+	AmmoPool@wp:
+		Name: wp
+		Armaments: wp
+		Ammo: 12
+		AmmoCondition: ammo-wp
+	ReloadAmmoPool@shells:
+		AmmoPool: shells
+		Delay: 75
+		ResetOnFire: true
+	ReloadAmmoPool@wp:
+		AmmoPool: wp
+		Delay: 250
+		ResetOnFire: true
+	GrantConditionOnOrder@shells:
+		Order: SwitchShells
+		Condition: shellson
+		Group: maingun
+		InitialActive: true
+	GrantConditionOnOrder@wp:
+		Order: SwitchWP
+		Condition: wpon
+		Group: maingun
+	PanelAbility@shells:
+		Slot: 1
+		Name: HE Shells
+		Label: HE
+		Description: Fire standard 120mm shells
+		Order: SwitchShells
+		IconActor: merkavaeur
+		ActiveCondition: shellson
+	PanelAbility@wp:
+		Slot: 2
+		Name: White Phosphorus
+		Label: WP
+		Description: Fire 120mm white phosphorus shells that scatter burning fragments
+		Order: SwitchWP
+		IconActor: merkavaeur
+		ActiveCondition: wpon
+	WithAmmoPipsDecoration:
+		Position: BottomLeft
+		RequiresSelection: true
+		FullSequence: pip-ammo
+		EmptySequence: pip-ammoempty
+		Palette: pips
+		PoolPipCounts:
+			shells: 10
+			wp: 6
 	WithMuzzleOverlay:
 	AutoTarget:
 	RenderSprites:

@@ -240,6 +240,44 @@ MirageGunE:
 		Explosions: large_watersplash
 		ImpactSounds: gexpwala.wav
 
+120mmWP:
+	Inherits: 120mm
+	ReloadDelay: 90
+	Warhead@1Dam: SpreadDamage
+		Damage: 45
+		DamageTypes: Prone50Percent, TriggerProne, FlameDeath
+	Warhead@WPCluster: FireCluster
+		Weapon: WPSubmunition
+		RandomClusterCount: 5
+		Dimensions: 3,3
+		Footprint: xxx xXx xxx
+
+WPSubmunition:
+	ReloadDelay: 1
+	Range: 5c0
+	Projectile: Bullet
+		Speed: 120
+		LaunchAngle: 120
+		Blockable: false
+		Inaccuracy: 0
+	Warhead@Fire: SpawnTemporaryActor
+		Actors: WPFIRE.small, WPFIRE.medium
+		ValidTargets: Ground, Water
+	Warhead@Dam: SpreadDamage
+		Damage: 25
+		Spread: 256
+		ValidTargets: Infantry
+		DamageTypes: FlameDeath
+
+WPBurn:
+	ReloadDelay: 20
+	Range: 1c0
+	Warhead@Dam: SpreadDamage
+		Damage: 6
+		Spread: 384
+		ValidTargets: Infantry
+		DamageTypes: FlameDeath
+
 120mmx:
 	Inherits: 120mm
 	Report: vapoat1a.wav
