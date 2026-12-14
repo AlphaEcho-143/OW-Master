@@ -133,6 +133,8 @@ europae2:
 	Inherits@2: ^Parachutable
 	Inherits@AUTOTARGET: ^AutoTargetGroundAssaultMove
 	Inherits@MC: ^MindControllable
+	RenderSprites:
+		PlayerPalette: playershift
 	Buildable:
 		Queue: Infantry
 		Prerequisites: ~nahand
