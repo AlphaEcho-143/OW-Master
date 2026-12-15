@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 452
+					Height: WINDOW_BOTTOM - 562
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -397,6 +397,107 @@ Container@EDITOR_WORLD_ROOT:
 										TerrainTemplatePreview@TILE_PREVIEW:
 											X: 4
 											Y: 4
+				Background@BRUSH_BG:
+					Logic: BrushOptionsLogic
+					X: WINDOW_RIGHT - 320
+					Y: WINDOW_BOTTOM - 196
+					Width: 310
+					Height: 104
+					Children:
+						Label@SIZE_LABEL:
+							X: 10
+							Y: 8
+							Width: 52
+							Height: 22
+							Text: Size:
+							Align: Right
+							Font: TinyBold
+						Button@SIZE_DOWN:
+							X: 66
+							Y: 8
+							Width: 26
+							Height: 22
+							Text: -
+							Font: TinyBold
+						Label@SIZE_VALUE:
+							X: 96
+							Y: 8
+							Width: 40
+							Height: 22
+							Align: Center
+							Font: Bold
+						Button@SIZE_UP:
+							X: 140
+							Y: 8
+							Width: 26
+							Height: 22
+							Text: +
+							Font: TinyBold
+						Label@SHAPE_LABEL:
+							X: 10
+							Y: 36
+							Width: 52
+							Height: 22
+							Text: Shape:
+							Align: Right
+							Font: TinyBold
+						Button@SHAPE_SQUARE:
+							X: 66
+							Y: 36
+							Width: 70
+							Height: 22
+							Text: Square
+							Font: TinyBold
+						Button@SHAPE_CIRCLE:
+							X: 140
+							Y: 36
+							Width: 70
+							Height: 22
+							Text: Circle
+							Font: TinyBold
+						Button@SHAPE_DIAMOND:
+							X: 214
+							Y: 36
+							Width: 70
+							Height: 22
+							Text: Diamond
+							Font: TinyBold
+						Label@MODE_LABEL:
+							X: 10
+							Y: 64
+							Width: 52
+							Height: 22
+							Text: Mode:
+							Align: Right
+							Font: TinyBold
+						Button@MODE_TERRAIN:
+							X: 66
+							Y: 64
+							Width: 54
+							Height: 22
+							Text: Terrain
+							Font: TinyBold
+						Button@MODE_RAISE:
+							X: 124
+							Y: 64
+							Width: 54
+							Height: 22
+							Text: Raise
+							Font: TinyBold
+						Button@MODE_LOWER:
+							X: 182
+							Y: 64
+							Width: 54
+							Height: 22
+							Text: Lower
+							Font: TinyBold
+						Button@MODE_LEVEL:
+							X: 240
+							Y: 64
+							Width: 54
+							Height: 22
+							Text: Level
+							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false
 			Logic: LayerSelectorLogic

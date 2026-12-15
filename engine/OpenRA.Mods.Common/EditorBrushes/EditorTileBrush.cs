@@ -30,11 +30,10 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly EditorCursorLayer editorCursor;
 		readonly int cursorToken;
 
-		/// <summary>Side length, in cells, of the square brush used for single-cell templates. Alt + mouse wheel changes it.</summary>
-		public static int BrushSize = 1;
+		readonly EditorSelectionLayer selectionLayer;
 
-		const int MaxBrushSize = 15;
-
+		// Everything painted between pressing and releasing the button is one undo step.
+		PaintStrokeEditorAction stroke;
 		bool painting;
 		CPos? lastCell;
 
@@ -49,6 +48,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			editorActionManager = world.WorldActor.Trait<EditorActionManager>();
 			editorCursor = world.WorldActor.Trait<EditorCursorLayer>();
+			selectionLayer = world.WorldActor.TraitOrDefault<EditorSelectionLayer>();
 
 			Template = id;
 			worldRenderer = wr;
@@ -62,10 +62,14 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			if (mi.Event == MouseInputEvent.Scroll && mi.Modifiers.HasModifier(Modifiers.Alt))
 			{
-				BrushSize = (BrushSize + (mi.Delta.Y > 0 ? 1 : -1)).Clamp(1, MaxBrushSize);
-				editorWidget.SetTooltip($"Brush size: {BrushSize}");
+				EditorBrushOptions.ChangeSize(mi.Delta.Y > 0 ? 1 : -1);
+				editorWidget.SetTooltip($"Brush size: {EditorBrushOptions.Size}");
 				return true;
 			}
+
+			if ((mi.Event == MouseInputEvent.Move || mi.Event == MouseInputEvent.Down) && IsSingleCellTemplate()
+				&& selectionLayer != null && editorCursor.CurrentToken == cursorToken)
+				selectionLayer.BrushFootprint = new List<CPos>(EditorBrushOptions.CellsAround(worldRenderer.Viewport.ViewToWorld(mi.Location)));
 
 			// Exclusively uses left and right mouse buttons, but nothing else
 			if (mi.Button != MouseButton.Left && mi.Button != MouseButton.Right)
@@ -88,11 +92,13 @@ namespace OpenRA.Mods.Common.Widgets
 				{
 					painting = true;
 					lastCell = null;
+					stroke = null;
 				}
 				else if (mi.Event == MouseInputEvent.Up)
 				{
 					painting = false;
 					lastCell = null;
+					stroke = null;
 				}
 			}
 
@@ -135,68 +141,41 @@ namespace OpenRA.Mods.Common.Widgets
 			var from = isMoving && lastCell.HasValue ? lastCell.Value : cell;
 			lastCell = cell;
 
-			var low = -(BrushSize - 1) / 2;
-			var high = BrushSize / 2;
 			var seen = new HashSet<CPos>();
 			var cells = new List<CPos>();
-			foreach (var c in CellsOnLine(from, cell))
+			foreach (var c in EditorBrushOptions.CellsOnLine(from, cell))
 			{
-				for (var y = low; y <= high; y++)
+				foreach (var p in EditorBrushOptions.CellsAround(c))
 				{
-					for (var x = low; x <= high; x++)
-					{
-						var p = c + new CVec(x, y);
-						if (!map.Tiles.Contains(p))
-							continue;
+					if (!map.Tiles.Contains(p))
+						continue;
 
-						// While dragging, skip cells that already hold this template
-						if (isMoving && map.Tiles[p].Type == Template)
-							continue;
+					// While dragging, skip cells that already hold this template
+					if (isMoving && map.Tiles[p].Type == Template)
+						continue;
 
-						if (seen.Add(p))
-							cells.Add(p);
-					}
+					if (seen.Add(p))
+						cells.Add(p);
 				}
 			}
 
 			if (cells.Count == 0)
 				return;
 
-			if (cells.Count == 1)
-				editorActionManager.Add(new PaintTileEditorAction(Template, map, cells[0]));
-			else
-				editorActionManager.Add(new PaintTileAreaEditorAction(Template, map, cells));
+			AddToStroke(cells.Count == 1
+				? new PaintTileEditorAction(Template, map, cells[0])
+				: new PaintTileAreaEditorAction(Template, map, cells), cells.Count);
 		}
 
-		static IEnumerable<CPos> CellsOnLine(CPos a, CPos b)
+		void AddToStroke(IEditorAction action, int tiles)
 		{
-			var dx = System.Math.Abs(b.X - a.X);
-			var dy = System.Math.Abs(b.Y - a.Y);
-			var sx = a.X < b.X ? 1 : -1;
-			var sy = a.Y < b.Y ? 1 : -1;
-			var err = dx - dy;
-			var x = a.X;
-			var y = a.Y;
-
-			while (true)
+			if (stroke == null)
 			{
-				yield return new CPos(x, y);
-				if (x == b.X && y == b.Y)
-					yield break;
-
-				var e2 = 2 * err;
-				if (e2 > -dy)
-				{
-					err -= dy;
-					x += sx;
-				}
-
-				if (e2 < dx)
-				{
-					err += dx;
-					y += sy;
-				}
+				stroke = new PaintStrokeEditorAction(action, tiles);
+				editorActionManager.Add(stroke);
 			}
+			else
+				stroke.Extend(action, tiles);
 		}
 
 		void PaintCell(CPos cell, bool isMoving)
@@ -205,7 +184,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (isMoving && PlacementOverlapsSameTemplate(template, cell))
 				return;
 
-			editorActionManager.Add(new PaintTileEditorAction(Template, world.Map, cell));
+			AddToStroke(new PaintTileEditorAction(Template, world.Map, cell), 1);
 		}
 
 		void FloodFillWithBrush(CPos cell)
@@ -249,6 +228,8 @@ namespace OpenRA.Mods.Common.Widgets
 		public void Dispose()
 		{
 			editorCursor.Clear(cursorToken);
+			if (selectionLayer != null)
+				selectionLayer.BrushFootprint = null;
 		}
 	}
 
@@ -321,6 +302,45 @@ namespace OpenRA.Mods.Common.Widgets
 				mapTiles[undoTile.Cell] = undoTile.MapTile;
 				mapHeight[undoTile.Cell] = undoTile.Height;
 			}
+		}
+	}
+
+	sealed class PaintStrokeEditorAction : IEditorAction
+	{
+		readonly List<IEditorAction> actions = new();
+		int tiles;
+
+		public string Text => $"Painted {tiles} tiles";
+
+		public PaintStrokeEditorAction(IEditorAction first, int count)
+		{
+			actions.Add(first);
+			tiles = count;
+		}
+
+		public void Execute()
+		{
+			Do();
+		}
+
+		// Called as the stroke continues; the new part is applied immediately.
+		public void Extend(IEditorAction action, int count)
+		{
+			action.Execute();
+			actions.Add(action);
+			tiles += count;
+		}
+
+		public void Do()
+		{
+			foreach (var a in actions)
+				a.Do();
+		}
+
+		public void Undo()
+		{
+			for (var i = actions.Count - 1; i >= 0; i--)
+				actions[i].Undo();
 		}
 	}
 

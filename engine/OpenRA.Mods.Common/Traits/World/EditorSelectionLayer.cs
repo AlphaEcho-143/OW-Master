@@ -51,6 +51,9 @@ namespace OpenRA.Mods.Common.Traits
 		public CellRegion CopyRegion { get; private set; }
 		public CellRegion PasteRegion { get; private set; }
 
+		/// <summary>Cells under the current brush, drawn with the copy overlay.</summary>
+		public IReadOnlyCollection<CPos> BrushFootprint { get; set; }
+
 		public EditorSelectionLayer(Actor self, EditorSelectionLayerInfo info)
 		{
 			if (self.World.Type != WorldType.Editor)
@@ -100,6 +103,12 @@ namespace OpenRA.Mods.Common.Traits
 				foreach (var c in CopyRegion)
 					yield return new SpriteRenderable(copyTile, wr.World.Map.CenterOfCell(c),
 							WVec.Zero, -511, palette, 1f, copyAlpha * info.FootprintAlpha, float3.Ones, TintModifiers.IgnoreWorldTint, true);
+
+			if (BrushFootprint != null)
+				foreach (var c in BrushFootprint)
+					if (map.Contains(c))
+						yield return new SpriteRenderable(copyTile, wr.World.Map.CenterOfCell(c),
+							WVec.Zero, -511, palette, 1f, copyAlpha * info.FootprintAlpha * 0.6f, float3.Ones, TintModifiers.IgnoreWorldTint, true);
 
 			if (PasteRegion != null)
 				foreach (var c in PasteRegion)

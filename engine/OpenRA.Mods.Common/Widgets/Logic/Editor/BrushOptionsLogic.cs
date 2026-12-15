@@ -1,0 +1,69 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using OpenRA.Graphics;
+using OpenRA.Widgets;
+
+namespace OpenRA.Mods.Common.Widgets.Logic
+{
+	// Drives the brush options box under the editor's tile list: size, shape and what the brush paints.
+	public class BrushOptionsLogic : ChromeLogic
+	{
+		readonly EditorViewportControllerWidget editor;
+		readonly WorldRenderer worldRenderer;
+
+		[ObjectCreator.UseCtor]
+		public BrushOptionsLogic(Widget widget, WorldRenderer worldRenderer)
+		{
+			this.worldRenderer = worldRenderer;
+
+			// This widget sits in TILE_WIDGETS, which is a sibling of the editor viewport's parent chain
+			editor = widget.Parent.Parent.Get<EditorViewportControllerWidget>("MAP_EDITOR");
+
+			widget.Get<LabelWidget>("SIZE_VALUE").GetText = () => EditorBrushOptions.Size.ToString();
+			widget.Get<ButtonWidget>("SIZE_DOWN").OnClick = () => EditorBrushOptions.ChangeSize(-1);
+			widget.Get<ButtonWidget>("SIZE_UP").OnClick = () => EditorBrushOptions.ChangeSize(1);
+
+			SetupShape(widget, "SHAPE_SQUARE", BrushShape.Square);
+			SetupShape(widget, "SHAPE_CIRCLE", BrushShape.Circle);
+			SetupShape(widget, "SHAPE_DIAMOND", BrushShape.Diamond);
+
+			SetupMode(widget, "MODE_TERRAIN", BrushMode.Terrain);
+			SetupMode(widget, "MODE_RAISE", BrushMode.Raise);
+			SetupMode(widget, "MODE_LOWER", BrushMode.Lower);
+			SetupMode(widget, "MODE_LEVEL", BrushMode.Level);
+		}
+
+		static void SetupShape(Widget widget, string id, BrushShape shape)
+		{
+			var button = widget.Get<ButtonWidget>(id);
+			button.IsHighlighted = () => EditorBrushOptions.Shape == shape;
+			button.OnClick = () => EditorBrushOptions.Shape = shape;
+		}
+
+		void SetupMode(Widget widget, string id, BrushMode mode)
+		{
+			var button = widget.Get<ButtonWidget>(id);
+			button.IsHighlighted = () => mode == BrushMode.Terrain
+				? editor.CurrentBrush is not EditorHeightBrush
+				: editor.CurrentBrush is EditorHeightBrush height && height.Mode == mode;
+
+			button.OnClick = () =>
+			{
+				// Terrain mode hands the brush back to the tile list: pick a tile to paint with it
+				if (mode == BrushMode.Terrain)
+					editor.ClearBrush();
+				else
+					editor.SetBrush(new EditorHeightBrush(editor, mode, worldRenderer));
+			};
+		}
+	}
+}

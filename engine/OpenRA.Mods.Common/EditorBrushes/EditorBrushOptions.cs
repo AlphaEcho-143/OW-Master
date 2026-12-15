@@ -1,0 +1,93 @@
+#region Copyright & License Information
+/*
+ * Copyright (c) The OpenRA Developers and Contributors
+ * This file is part of OpenRA, which is free software. It is made
+ * available to you under the terms of the GNU General Public License
+ * as published by the Free Software Foundation, either version 3 of
+ * the License, or (at your option) any later version. For more
+ * information, see COPYING.
+ */
+#endregion
+
+using System;
+using System.Collections.Generic;
+
+namespace OpenRA.Mods.Common.Widgets
+{
+	public enum BrushShape { Square, Circle, Diamond }
+
+	public enum BrushMode { Terrain, Raise, Lower, Level }
+
+	/// <summary>Brush settings shared by the tile and height brushes and the editor's brush options panel.</summary>
+	public static class EditorBrushOptions
+	{
+		public const int MaxSize = 15;
+
+		public static int Size { get; private set; } = 1;
+		public static BrushShape Shape = BrushShape.Square;
+
+		public static void ChangeSize(int delta)
+		{
+			Size = (Size + delta).Clamp(1, MaxSize);
+		}
+
+		/// <summary>The cells covered by the brush when centred on the given cell.</summary>
+		public static IEnumerable<CPos> CellsAround(CPos center)
+		{
+			var low = -(Size - 1) / 2;
+			var high = Size / 2;
+			var mid = (low + high) / 2.0;
+			var radius = Size / 2.0;
+
+			for (var y = low; y <= high; y++)
+			{
+				for (var x = low; x <= high; x++)
+				{
+					var dx = x - mid;
+					var dy = y - mid;
+					var inside = Shape switch
+					{
+						BrushShape.Circle => dx * dx + dy * dy <= radius * radius,
+						BrushShape.Diamond => Math.Abs(dx) + Math.Abs(dy) <= radius,
+						_ => true,
+					};
+
+					if (inside)
+						yield return center + new CVec(x, y);
+				}
+			}
+		}
+
+		/// <summary>Every cell crossed by a straight line from a to b, inclusive.</summary>
+		public static IEnumerable<CPos> CellsOnLine(CPos a, CPos b)
+		{
+			var dx = Math.Abs(b.X - a.X);
+			var dy = Math.Abs(b.Y - a.Y);
+			var sx = a.X < b.X ? 1 : -1;
+			var sy = a.Y < b.Y ? 1 : -1;
+			var err = dx - dy;
+			var x = a.X;
+			var y = a.Y;
+
+			while (true)
+			{
+				yield return new CPos(x, y);
+				if (x == b.X && y == b.Y)
+					yield break;
+
+				var e2 = 2 * err;
+				if (e2 > -dy)
+				{
+					err -= dy;
+					x += sx;
+				}
+
+				if (e2 < dx)
+				{
+					err += dx;
+					y += sy;
+				}
+			}
+		}
+	}
+}

@@ -6,6 +6,7 @@ overlay:
 	build-valid-temperate:
 	build-valid-snow:
 	build-valid-urban:
+	build-valid-placeholder:
 	build-invalid:
 		Start: 1
 	target-select:
@@ -16,6 +17,8 @@ overlay:
 	target-valid-temperate:
 		Start: 2
 	target-valid-urban:
+		Start: 2
+	target-valid-placeholder:
 		Start: 2
 
 editor-overlay:
