@@ -182,7 +182,7 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			if (misses > 0 && changes.Count == 0)
-				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a low cell that has a neighbour exactly one step higher.");
+				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a cell with a neighbour exactly one step higher and no lower cell to its east or south.");
 
 			return changes;
 		}

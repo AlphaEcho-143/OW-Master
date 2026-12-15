@@ -64,6 +64,21 @@ namespace OpenRA.Mods.Common.Traits
 		static readonly CVec West = new(-1, 0);
 		static readonly CVec[] Neighbours = { North, East, South, West };
 
+		static readonly CVec[] Ring =
+		{
+			new(-1, -1), new(0, -1), new(1, -1), new(-1, 0), new(1, 0), new(-1, 1), new(0, 1), new(1, 1),
+		};
+
+		// Corner heights (top, right, bottom, left) in steps for ramp types 1-20, matching the engine's ramp table
+		static readonly int[][] RampCorners =
+		{
+			new[] { 0, 1, 1, 0 }, new[] { 0, 0, 1, 1 }, new[] { 1, 0, 0, 1 }, new[] { 1, 1, 0, 0 },
+			new[] { 0, 0, 1, 0 }, new[] { 0, 0, 0, 1 }, new[] { 1, 0, 0, 0 }, new[] { 0, 1, 0, 0 },
+			new[] { 0, 1, 1, 1 }, new[] { 1, 0, 1, 1 }, new[] { 1, 1, 0, 1 }, new[] { 1, 1, 1, 0 },
+			new[] { 0, 1, 2, 1 }, new[] { 1, 0, 1, 2 }, new[] { 2, 1, 0, 1 }, new[] { 1, 2, 1, 0 },
+			new[] { 0, 1, 0, 1 }, new[] { 1, 0, 1, 0 }, new[] { 0, 1, 0, 1 }, new[] { 1, 0, 1, 0 },
+		};
+
 		// Which corners (top, right, bottom, left) a ramp type raises by one step: bit 0 = top, 1 = right, 2 = bottom, 3 = left
 		static readonly Dictionary<int, int> RampByCorners = new()
 		{
@@ -92,54 +107,132 @@ namespace OpenRA.Mods.Common.Traits
 			return template == rule.Rim || (template >= rule.WallSet && template < rule.WallSet + span * span);
 		}
 
-		static int Drop(Map map, EditorElevationRuleInfo rule, CPos cell, byte height, CVec direction)
+		// The drop from a cell to its neighbour in a direction. A ramp only counts as the way through the cliff if it
+		// really rises to the height of the cell along the edge they share; a ramp that doesn't leaves the cliff in place.
+		static int Drop(Map map, EditorElevationRuleInfo rule, Func<CPos, ushort> tileAt, CPos cell, byte height, CVec direction)
 		{
 			var n = cell + direction;
 			if (!map.Height.Contains(n))
 				return 0;
 
-			// A ramp is the way through a cliff, so it never counts as a drop
-			if (IsRamp(rule, map.Tiles[n].Type))
-				return 0;
+			var drop = Math.Max(0, height - map.Height[n]);
+			var t = tileAt(n);
+			if (drop > 0 && IsRamp(rule, t))
+			{
+				// The edge of the ramp cell that touches this cell, as indexes into (top, right, bottom, left)
+				int a, b;
+				if (direction == East)
+				{
+					a = 0;
+					b = 3;
+				}
+				else if (direction == South)
+				{
+					a = 0;
+					b = 1;
+				}
+				else if (direction == West)
+				{
+					a = 1;
+					b = 2;
+				}
+				else
+				{
+					a = 2;
+					b = 3;
+				}
 
-			return Math.Max(0, height - map.Height[n]);
+				var corners = RampCorners[t - rule.RampSet];
+				if (corners[a] >= drop && corners[b] >= drop)
+					return 0;
+			}
+
+			return drop;
+		}
+
+		static bool IsManagedRamp(EditorElevationRuleInfo rule, ushort template)
+		{
+			if (!IsRamp(rule, template))
+				return false;
+
+			var type = template - rule.RampSet + 1;
+			foreach (var v in RampByCorners.Values)
+				if (v == type)
+					return true;
+
+			return false;
 		}
 
 		/// <summary>
-		/// Works out which cells around the changed ones need a different cliff tile, from the heights currently on the map.
-		/// Ramp cells are left alone, and cells that hold some other terrain are only replaced where a cliff is needed.
+		/// Works out which cells around the changed ones need a different cliff or ramp tile, from the heights currently on
+		/// the map. Ramps the tools placed are re-fitted to the heights around them (and flattened if nothing is higher
+		/// beside them any more); ramps of other shapes are left alone. Cells that hold some other terrain are only
+		/// replaced where a cliff is needed.
 		/// </summary>
 		public static List<(CPos Cell, ushort Template)> CliffFixups(World world, IEnumerable<CPos> changed)
 		{
-			var result = new List<(CPos, ushort)>();
 			var map = world.Map;
 			var rule = ActiveRule(world);
 			if (rule == null)
-				return result;
+				return new List<(CPos, ushort)>();
 
-			var candidates = new HashSet<CPos>();
+			// Tiles as they will be once these fixups are applied, so later steps see earlier ones
+			var pending = new Dictionary<CPos, ushort>();
+			ushort TileAt(CPos c) => pending.TryGetValue(c, out var t) ? t : map.Tiles[c].Type;
+
+			// A ramp depends on the cells around it, diagonals included
+			var around = new HashSet<CPos>();
 			foreach (var c in changed)
 			{
-				candidates.Add(c);
-				foreach (var n in Neighbours)
-					candidates.Add(c + n);
+				around.Add(c);
+				foreach (var r in Ring)
+					around.Add(c + r);
 			}
 
-			var span = rule.MaxDiff + 1;
-			foreach (var c in candidates)
+			// Step 1: re-fit ramps to the heights around them
+			foreach (var c in around)
 			{
 				if (!map.Tiles.Contains(c))
 					continue;
 
 				var current = map.Tiles[c].Type;
+				if (!IsManagedRamp(rule, current))
+					continue;
+
+				var fit = RampFor(world, rule, c);
+				var target = fit ?? rule.Base;
+				if (target != current)
+					pending[c] = target;
+			}
+
+			// Step 2: cliffs, for those cells and for the neighbours of any ramp that changed, since walls depend on ramps
+			var cells = new HashSet<CPos>();
+			foreach (var c in around)
+			{
+				cells.Add(c);
+				foreach (var n in Neighbours)
+					cells.Add(c + n);
+			}
+
+			foreach (var c in pending.Keys.ToList())
+				foreach (var n in Neighbours)
+					cells.Add(c + n);
+
+			var span = rule.MaxDiff + 1;
+			foreach (var c in cells)
+			{
+				if (!map.Tiles.Contains(c))
+					continue;
+
+				var current = TileAt(c);
 				if (IsRamp(rule, current))
 					continue;
 
 				var h = map.Height[c];
-				var dE = Drop(map, rule, c, h, East);
-				var dS = Drop(map, rule, c, h, South);
-				var dW = Drop(map, rule, c, h, West);
-				var dN = Drop(map, rule, c, h, North);
+				var dE = Drop(map, rule, TileAt, c, h, East);
+				var dS = Drop(map, rule, TileAt, c, h, South);
+				var dW = Drop(map, rule, TileAt, c, h, West);
+				var dN = Drop(map, rule, TileAt, c, h, North);
 
 				ushort target;
 				if (dE > 0 || dS > 0)
@@ -152,14 +245,20 @@ namespace OpenRA.Mods.Common.Traits
 					target = current;
 
 				if (target != current)
-					result.Add((c, target));
+					pending[c] = target;
 			}
+
+			var result = new List<(CPos, ushort)>();
+			foreach (var kv in pending)
+				if (map.Tiles[kv.Key].Type != kv.Value)
+					result.Add((kv.Key, kv.Value));
 
 			return result;
 		}
 
 		/// <summary>
-		/// The ramp tile that joins this cell to the neighbours exactly one step higher than it, or null if no ramp shape fits.
+		/// The ramp tile that joins this cell to the neighbours exactly one step higher than it, or null if no ramp shape fits
+		/// (or the cell is higher than its east or south neighbour, where the ramp would leave a hole under it).
 		/// A neighbour raises the two corners of this cell that it touches.
 		/// </summary>
 		public static ushort? RampFor(World world, EditorElevationRuleInfo rule, CPos cell)
@@ -169,6 +268,12 @@ namespace OpenRA.Mods.Common.Traits
 				return null;
 
 			var h = map.Height[cell];
+
+			// A ramp tile has no cliff face of its own, so it can't sit above a lower cell on a side the camera sees
+			var east = cell + East;
+			var south = cell + South;
+			if ((map.Height.Contains(east) && map.Height[east] < h) || (map.Height.Contains(south) && map.Height[south] < h))
+				return null;
 
 			bool Up(int dx, int dy)
 			{
