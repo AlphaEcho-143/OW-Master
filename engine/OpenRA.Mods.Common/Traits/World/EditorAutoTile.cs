@@ -51,24 +51,18 @@ namespace OpenRA.Mods.Common.Traits
 	{
 		static readonly CVec[] Neighbours = { new(0, -1), new(1, 0), new(0, 1), new(-1, 0) };
 
-		/// <summary>
-		/// Works out which cells around the changed ones need a different edge tile.
-		/// A plain tile and all of its edge variants count as the same terrain, so one pass settles everything.
-		/// </summary>
-		public static List<(CPos Cell, ushort Template)> Fixups(World world, IEnumerable<CPos> changed)
+		static EditorAutoTileRuleInfo[] ActiveRules(World world)
 		{
-			var result = new List<(CPos, ushort)>();
 			var map = world.Map;
-
-			var rules = world.WorldActor.TraitsImplementing<EditorAutoTileRule>()
+			return world.WorldActor.TraitsImplementing<EditorAutoTileRule>()
 				.Select(r => r.Info)
 				.Where(i => string.IsNullOrEmpty(i.Tileset) || string.Equals(i.Tileset, map.Tileset, StringComparison.OrdinalIgnoreCase))
 				.ToArray();
+		}
 
-			if (rules.Length == 0)
-				return result;
-
-			// Template id -> the plain template of its terrain
+		// Template id -> the plain template of its terrain
+		static Dictionary<ushort, ushort> BuildFamily(EditorAutoTileRuleInfo[] rules)
+		{
 			var family = new Dictionary<ushort, ushort>();
 			foreach (var r in rules)
 			{
@@ -80,6 +74,31 @@ namespace OpenRA.Mods.Common.Traits
 			// Terrains that only ever appear as an Other still need to be recognised as neighbours
 			foreach (var r in rules)
 				family.TryAdd(r.Other, r.Other);
+
+			return family;
+		}
+
+		/// <summary>Maps a template id to the plain template of its terrain, so edge variants compare equal to their base.</summary>
+		public static Func<ushort, ushort> TerrainResolver(World world)
+		{
+			var family = BuildFamily(ActiveRules(world));
+			return t => family.TryGetValue(t, out var terrain) ? terrain : t;
+		}
+
+		/// <summary>
+		/// Works out which cells around the changed ones need a different edge tile.
+		/// A plain tile and all of its edge variants count as the same terrain, so one pass settles everything.
+		/// </summary>
+		public static List<(CPos Cell, ushort Template)> Fixups(World world, IEnumerable<CPos> changed)
+		{
+			var result = new List<(CPos, ushort)>();
+			var map = world.Map;
+
+			var rules = ActiveRules(world);
+			if (rules.Length == 0)
+				return result;
+
+			var family = BuildFamily(rules);
 
 			var candidates = new HashSet<CPos>();
 			foreach (var c in changed)

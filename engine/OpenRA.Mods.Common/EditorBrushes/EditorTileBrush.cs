@@ -201,10 +201,16 @@ namespace OpenRA.Mods.Common.Widgets
 			var mapTiles = map.Tiles;
 			var replace = mapTiles[cell];
 
-			if (replace.Type == Template)
+			// With auto edges on, a plain tile and its edge variants are the same terrain, so a fill flows across them
+			System.Func<ushort, ushort> terrainOf = EditorBrushOptions.AutoEdges ? EditorAutoTiler.TerrainResolver(world) : t => t;
+			if (terrainOf(replace.Type) == terrainOf(Template))
 				return;
 
-			editorActionManager.Add(new FloodFillEditorAction(Template, map, cell));
+			System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups = null;
+			if (EditorBrushOptions.AutoEdges)
+				fixups = painted => EditorAutoTiler.Fixups(world, painted);
+
+			editorActionManager.Add(new FloodFillEditorAction(Template, map, cell, terrainOf, fixups));
 		}
 
 		bool PlacementOverlapsSameTemplate(TerrainTemplateInfo template, CPos cell)
@@ -391,15 +397,22 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly ushort template;
 		readonly Map map;
 		readonly CPos cell;
+		readonly System.Func<ushort, ushort> terrainOf;
+		readonly System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups;
 
-		readonly Queue<UndoTile> undoTiles = new();
+		// A stack, because a cell can be recorded twice (filled, then given an edge tile) and must be restored in reverse
+		readonly Stack<UndoTile> undoTiles = new();
+		readonly List<CPos> painted = new();
 		readonly TerrainTemplateInfo terrainTemplate;
 
-		public FloodFillEditorAction(ushort template, Map map, CPos cell)
+		public FloodFillEditorAction(ushort template, Map map, CPos cell, System.Func<ushort, ushort> terrainOf,
+			System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups)
 		{
 			this.template = template;
 			this.map = map;
 			this.cell = cell;
+			this.terrainOf = terrainOf;
+			this.fixups = fixups;
 
 			var terrainInfo = (ITemplatedTerrainInfo)map.Rules.TerrainInfo;
 			terrainTemplate = terrainInfo.Templates[template];
@@ -417,6 +430,8 @@ namespace OpenRA.Mods.Common.Widgets
 			var touched = new CellLayer<bool>(map);
 			var mapTiles = map.Tiles;
 			var replace = mapTiles[cell];
+			var replaceTerrain = terrainOf(replace.Type);
+			painted.Clear();
 
 			void MaybeEnqueue(CPos newCell)
 			{
@@ -434,7 +449,7 @@ namespace OpenRA.Mods.Common.Widgets
 					for (var x = 0; x < terrainTemplate.Size.X; x++)
 					{
 						var c = cellToCheck + new CVec(x, y);
-						if (!map.Contains(c) || mapTiles[c].Type != replace.Type)
+						if (!map.Contains(c) || terrainOf(mapTiles[c].Type) != replaceTerrain)
 							return false;
 					}
 				}
@@ -475,6 +490,12 @@ namespace OpenRA.Mods.Common.Widgets
 						MaybeEnqueue(lowerCell);
 				}
 			}
+
+			if (fixups == null)
+				return;
+
+			foreach (var (c, t) in fixups(painted))
+				SetEdgeTile(c, t);
 		}
 
 		public void Undo()
@@ -484,11 +505,24 @@ namespace OpenRA.Mods.Common.Widgets
 
 			while (undoTiles.Count > 0)
 			{
-				var undoTile = undoTiles.Dequeue();
+				var undoTile = undoTiles.Pop();
 
 				mapTiles[undoTile.Cell] = undoTile.MapTile;
 				mapHeight[undoTile.Cell] = undoTile.Height;
 			}
+		}
+
+		void SetEdgeTile(CPos c, ushort edgeTemplate)
+		{
+			var mapTiles = map.Tiles;
+			var mapHeight = map.Height;
+			if (!mapTiles.Contains(c))
+				return;
+
+			var edge = ((ITemplatedTerrainInfo)map.Rules.TerrainInfo).Templates[edgeTemplate];
+			undoTiles.Push(new UndoTile(c, mapTiles[c], mapHeight[c]));
+			mapTiles[c] = new TerrainTile(edgeTemplate, 0);
+			mapHeight[c] = (byte)(mapHeight[c] + edge[0].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 		}
 
 		void PaintSingleCell(CPos cellToPaint)
@@ -509,7 +543,8 @@ namespace OpenRA.Mods.Common.Widgets
 						if (!mapTiles.Contains(c))
 							continue;
 
-						undoTiles.Enqueue(new UndoTile(c, mapTiles[c], mapHeight[c]));
+						undoTiles.Push(new UndoTile(c, mapTiles[c], mapHeight[c]));
+						painted.Add(c);
 
 						mapTiles[c] = new TerrainTile(template, index);
 						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
