@@ -96,6 +96,9 @@ namespace OpenRA.Mods.Common.Traits
 
 			Bounds = r.Union();
 
+			if (Bounds.Width <= 0 || Bounds.Height <= 0)
+				Log.Write("debug", $"Editor actor {id} ({reference.Type}) has empty screen bounds ({Bounds}); it will not be drawn. Check its sprite sequence and palette.");
+
 			SelectionBox = new SelectionBoxAnnotationRenderable(new WPos(CenterPosition.X, CenterPosition.Y, 8192),
 				new Rectangle(Bounds.X, Bounds.Y, Bounds.Width, Bounds.Height), Color.White);
 		}

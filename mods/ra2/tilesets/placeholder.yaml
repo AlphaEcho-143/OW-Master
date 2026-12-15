@@ -1,0 +1,1009 @@
+General:
+	Name: Placeholder
+	Id: PLACEHOLDER
+	Extensions: .png
+	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
+	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Ramps
+	SheetSize: 1024
+	EnableDepth: false
+
+Terrain:
+	TerrainType@Clear:
+		Type: Clear
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Road:
+		Type: Road
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Bridge:
+		Type: Bridge
+		Color: 403C34
+		TargetTypes: Ground
+	TerrainType@Rail:
+		Type: Rail
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Impassable:
+		Type: Impassable
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Water:
+		Type: Water
+		Color: 745537
+		TargetTypes: Water
+	TerrainType@DirtRoad:
+		Type: DirtRoad
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Rough:
+		Type: Rough
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Cliff:
+		Type: Cliff
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Ore:
+		Type: Ore
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 948060
+		TargetTypes: Ground
+	TerrainType@Gems:
+		Type: Gems
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+	TerrainType@Cycorpses:
+		Type: Cycorpses
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+
+
+Templates:
+	Template@0:
+		Categories: Placeholder Base
+		Id: 0
+		Images: placeholder-tiles.png
+		Frames: 0
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@1:
+		Categories: Placeholder Base
+		Id: 1
+		Images: placeholder-tiles.png
+		Frames: 1
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@2:
+		Categories: Placeholder Base
+		Id: 2
+		Images: placeholder-tiles.png
+		Frames: 2
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: CDB873
+				MaxColor: E2CB80
+	Template@3:
+		Categories: Placeholder Base
+		Id: 3
+		Images: placeholder-tiles.png
+		Frames: 3
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				MinColor: 46682D
+				MaxColor: 4D7332
+	Template@4:
+		Categories: Placeholder Base
+		Id: 4
+		Images: placeholder-tiles.png
+		Frames: 4
+		Size: 1, 1
+		Tiles:
+			0: Water
+				MinColor: 2C69AB
+				MaxColor: 3174BE
+	Template@5:
+		Categories: Placeholder Base
+		Id: 5
+		Images: placeholder-tiles.png
+		Frames: 5
+		Size: 1, 1
+		Tiles:
+			0: Road
+				MinColor: 838383
+				MaxColor: 909090
+	Template@6:
+		Categories: Placeholder Base
+		Id: 6
+		Images: placeholder-tiles.png
+		Frames: 6
+		Size: 1, 1
+		Tiles:
+			0: Impassable
+				MinColor: 646464
+				MaxColor: 6F6F6F
+	Template@7:
+		Categories: Placeholder Base
+		Id: 7
+		Images: placeholder-tiles.png
+		Frames: 7
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@16:
+		Categories: Placeholder Grass-Dirt
+		Id: 16
+		Images: placeholder-tiles.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@17:
+		Categories: Placeholder Grass-Dirt
+		Id: 17
+		Images: placeholder-tiles.png
+		Frames: 9
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@18:
+		Categories: Placeholder Grass-Dirt
+		Id: 18
+		Images: placeholder-tiles.png
+		Frames: 10
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@19:
+		Categories: Placeholder Grass-Dirt
+		Id: 19
+		Images: placeholder-tiles.png
+		Frames: 11
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@20:
+		Categories: Placeholder Grass-Dirt
+		Id: 20
+		Images: placeholder-tiles.png
+		Frames: 12
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@21:
+		Categories: Placeholder Grass-Dirt
+		Id: 21
+		Images: placeholder-tiles.png
+		Frames: 13
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@22:
+		Categories: Placeholder Grass-Dirt
+		Id: 22
+		Images: placeholder-tiles.png
+		Frames: 14
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@23:
+		Categories: Placeholder Grass-Dirt
+		Id: 23
+		Images: placeholder-tiles.png
+		Frames: 15
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@24:
+		Categories: Placeholder Grass-Dirt
+		Id: 24
+		Images: placeholder-tiles.png
+		Frames: 16
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@25:
+		Categories: Placeholder Grass-Dirt
+		Id: 25
+		Images: placeholder-tiles.png
+		Frames: 17
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@26:
+		Categories: Placeholder Grass-Dirt
+		Id: 26
+		Images: placeholder-tiles.png
+		Frames: 18
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@27:
+		Categories: Placeholder Grass-Dirt
+		Id: 27
+		Images: placeholder-tiles.png
+		Frames: 19
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@28:
+		Categories: Placeholder Grass-Dirt
+		Id: 28
+		Images: placeholder-tiles.png
+		Frames: 20
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@29:
+		Categories: Placeholder Grass-Dirt
+		Id: 29
+		Images: placeholder-tiles.png
+		Frames: 21
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@30:
+		Categories: Placeholder Grass-Dirt
+		Id: 30
+		Images: placeholder-tiles.png
+		Frames: 22
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@31:
+		Categories: Placeholder Grass-Dirt
+		Id: 31
+		Images: placeholder-tiles.png
+		Frames: 23
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@32:
+		Categories: Placeholder Grass-Sand
+		Id: 32
+		Images: placeholder-tiles.png
+		Frames: 24
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@33:
+		Categories: Placeholder Grass-Sand
+		Id: 33
+		Images: placeholder-tiles.png
+		Frames: 25
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@34:
+		Categories: Placeholder Grass-Sand
+		Id: 34
+		Images: placeholder-tiles.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@35:
+		Categories: Placeholder Grass-Sand
+		Id: 35
+		Images: placeholder-tiles.png
+		Frames: 27
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@36:
+		Categories: Placeholder Grass-Sand
+		Id: 36
+		Images: placeholder-tiles.png
+		Frames: 28
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@37:
+		Categories: Placeholder Grass-Sand
+		Id: 37
+		Images: placeholder-tiles.png
+		Frames: 29
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@38:
+		Categories: Placeholder Grass-Sand
+		Id: 38
+		Images: placeholder-tiles.png
+		Frames: 30
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@39:
+		Categories: Placeholder Grass-Sand
+		Id: 39
+		Images: placeholder-tiles.png
+		Frames: 31
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@40:
+		Categories: Placeholder Grass-Sand
+		Id: 40
+		Images: placeholder-tiles.png
+		Frames: 32
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@41:
+		Categories: Placeholder Grass-Sand
+		Id: 41
+		Images: placeholder-tiles.png
+		Frames: 33
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@42:
+		Categories: Placeholder Grass-Sand
+		Id: 42
+		Images: placeholder-tiles.png
+		Frames: 34
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@43:
+		Categories: Placeholder Grass-Sand
+		Id: 43
+		Images: placeholder-tiles.png
+		Frames: 35
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@44:
+		Categories: Placeholder Grass-Sand
+		Id: 44
+		Images: placeholder-tiles.png
+		Frames: 36
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@45:
+		Categories: Placeholder Grass-Sand
+		Id: 45
+		Images: placeholder-tiles.png
+		Frames: 37
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@46:
+		Categories: Placeholder Grass-Sand
+		Id: 46
+		Images: placeholder-tiles.png
+		Frames: 38
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@47:
+		Categories: Placeholder Grass-Sand
+		Id: 47
+		Images: placeholder-tiles.png
+		Frames: 39
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@48:
+		Categories: Placeholder Grass-Water
+		Id: 48
+		Images: placeholder-tiles.png
+		Frames: 40
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@49:
+		Categories: Placeholder Grass-Water
+		Id: 49
+		Images: placeholder-tiles.png
+		Frames: 41
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@50:
+		Categories: Placeholder Grass-Water
+		Id: 50
+		Images: placeholder-tiles.png
+		Frames: 42
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@51:
+		Categories: Placeholder Grass-Water
+		Id: 51
+		Images: placeholder-tiles.png
+		Frames: 43
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@52:
+		Categories: Placeholder Grass-Water
+		Id: 52
+		Images: placeholder-tiles.png
+		Frames: 44
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@53:
+		Categories: Placeholder Grass-Water
+		Id: 53
+		Images: placeholder-tiles.png
+		Frames: 45
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@54:
+		Categories: Placeholder Grass-Water
+		Id: 54
+		Images: placeholder-tiles.png
+		Frames: 46
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@55:
+		Categories: Placeholder Grass-Water
+		Id: 55
+		Images: placeholder-tiles.png
+		Frames: 47
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@56:
+		Categories: Placeholder Grass-Water
+		Id: 56
+		Images: placeholder-tiles.png
+		Frames: 48
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@57:
+		Categories: Placeholder Grass-Water
+		Id: 57
+		Images: placeholder-tiles.png
+		Frames: 49
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@58:
+		Categories: Placeholder Grass-Water
+		Id: 58
+		Images: placeholder-tiles.png
+		Frames: 50
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@59:
+		Categories: Placeholder Grass-Water
+		Id: 59
+		Images: placeholder-tiles.png
+		Frames: 51
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@60:
+		Categories: Placeholder Grass-Water
+		Id: 60
+		Images: placeholder-tiles.png
+		Frames: 52
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@61:
+		Categories: Placeholder Grass-Water
+		Id: 61
+		Images: placeholder-tiles.png
+		Frames: 53
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@62:
+		Categories: Placeholder Grass-Water
+		Id: 62
+		Images: placeholder-tiles.png
+		Frames: 54
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@63:
+		Categories: Placeholder Grass-Water
+		Id: 63
+		Images: placeholder-tiles.png
+		Frames: 55
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 579237
+				MaxColor: 60A13C
+	Template@64:
+		Categories: Placeholder Dirt-Sand
+		Id: 64
+		Images: placeholder-tiles.png
+		Frames: 56
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@65:
+		Categories: Placeholder Dirt-Sand
+		Id: 65
+		Images: placeholder-tiles.png
+		Frames: 57
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@66:
+		Categories: Placeholder Dirt-Sand
+		Id: 66
+		Images: placeholder-tiles.png
+		Frames: 58
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@67:
+		Categories: Placeholder Dirt-Sand
+		Id: 67
+		Images: placeholder-tiles.png
+		Frames: 59
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@68:
+		Categories: Placeholder Dirt-Sand
+		Id: 68
+		Images: placeholder-tiles.png
+		Frames: 60
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@69:
+		Categories: Placeholder Dirt-Sand
+		Id: 69
+		Images: placeholder-tiles.png
+		Frames: 61
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@70:
+		Categories: Placeholder Dirt-Sand
+		Id: 70
+		Images: placeholder-tiles.png
+		Frames: 62
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@71:
+		Categories: Placeholder Dirt-Sand
+		Id: 71
+		Images: placeholder-tiles.png
+		Frames: 63
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@72:
+		Categories: Placeholder Dirt-Sand
+		Id: 72
+		Images: placeholder-tiles.png
+		Frames: 64
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@73:
+		Categories: Placeholder Dirt-Sand
+		Id: 73
+		Images: placeholder-tiles.png
+		Frames: 65
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@74:
+		Categories: Placeholder Dirt-Sand
+		Id: 74
+		Images: placeholder-tiles.png
+		Frames: 66
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@75:
+		Categories: Placeholder Dirt-Sand
+		Id: 75
+		Images: placeholder-tiles.png
+		Frames: 67
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@76:
+		Categories: Placeholder Dirt-Sand
+		Id: 76
+		Images: placeholder-tiles.png
+		Frames: 68
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@77:
+		Categories: Placeholder Dirt-Sand
+		Id: 77
+		Images: placeholder-tiles.png
+		Frames: 69
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@78:
+		Categories: Placeholder Dirt-Sand
+		Id: 78
+		Images: placeholder-tiles.png
+		Frames: 70
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@79:
+		Categories: Placeholder Dirt-Sand
+		Id: 79
+		Images: placeholder-tiles.png
+		Frames: 71
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@100:
+		Categories: Placeholder Ramps
+		Id: 100
+		Images: placeholder-tiles.png
+		Frames: 72
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@101:
+		Categories: Placeholder Ramps
+		Id: 101
+		Images: placeholder-tiles.png
+		Frames: 73
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@102:
+		Categories: Placeholder Ramps
+		Id: 102
+		Images: placeholder-tiles.png
+		Frames: 74
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@103:
+		Categories: Placeholder Ramps
+		Id: 103
+		Images: placeholder-tiles.png
+		Frames: 75
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@104:
+		Categories: Placeholder Ramps
+		Id: 104
+		Images: placeholder-tiles.png
+		Frames: 76
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@105:
+		Categories: Placeholder Ramps
+		Id: 105
+		Images: placeholder-tiles.png
+		Frames: 77
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@106:
+		Categories: Placeholder Ramps
+		Id: 106
+		Images: placeholder-tiles.png
+		Frames: 78
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@107:
+		Categories: Placeholder Ramps
+		Id: 107
+		Images: placeholder-tiles.png
+		Frames: 79
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@108:
+		Categories: Placeholder Ramps
+		Id: 108
+		Images: placeholder-tiles.png
+		Frames: 80
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@109:
+		Categories: Placeholder Ramps
+		Id: 109
+		Images: placeholder-tiles.png
+		Frames: 81
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@110:
+		Categories: Placeholder Ramps
+		Id: 110
+		Images: placeholder-tiles.png
+		Frames: 82
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@111:
+		Categories: Placeholder Ramps
+		Id: 111
+		Images: placeholder-tiles.png
+		Frames: 83
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@112:
+		Categories: Placeholder Ramps
+		Id: 112
+		Images: placeholder-tiles.png
+		Frames: 84
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@113:
+		Categories: Placeholder Ramps
+		Id: 113
+		Images: placeholder-tiles.png
+		Frames: 85
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@114:
+		Categories: Placeholder Ramps
+		Id: 114
+		Images: placeholder-tiles.png
+		Frames: 86
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@115:
+		Categories: Placeholder Ramps
+		Id: 115
+		Images: placeholder-tiles.png
+		Frames: 87
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@116:
+		Categories: Placeholder Ramps
+		Id: 116
+		Images: placeholder-tiles.png
+		Frames: 88
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@117:
+		Categories: Placeholder Ramps
+		Id: 117
+		Images: placeholder-tiles.png
+		Frames: 89
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@118:
+		Categories: Placeholder Ramps
+		Id: 118
+		Images: placeholder-tiles.png
+		Frames: 90
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@119:
+		Categories: Placeholder Ramps
+		Id: 119
+		Images: placeholder-tiles.png
+		Frames: 91
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				MinColor: 4D8331
+				MaxColor: 569036

@@ -4,6 +4,11 @@
 		Tileset: TEMPERATE
 		Filename: isotem.pal
 		ShadowIndex: 1
+	PaletteFromFile@terrain-temperate-placeholder:
+		Name: terrain
+		Tileset: PLACEHOLDER
+		Filename: isotem.pal
+		ShadowIndex: 1
 	PaletteFromFile@terrain-snow:
 		Name: terrain
 		Tileset: SNOW
@@ -27,9 +32,19 @@
 		Tileset: TEMPERATE
 		Filename: unittem.pal
 		ShadowIndex: 1
+	PaletteFromFile@playertem-placeholder:
+		Name: player
+		Tileset: PLACEHOLDER
+		Filename: unittem.pal
+		ShadowIndex: 1
 	PaletteFromFile@temperatecity:
 		Name: city
 		Tileset: TEMPERATE
+		Filename: citytem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperatecity-placeholder:
+		Name: city
+		Tileset: PLACEHOLDER
 		Filename: citytem.pal
 		ShadowIndex: 1
 	PaletteFromFile@snowcity:
@@ -45,6 +60,11 @@
 	PaletteFromFile@temperateliberty:
 		Name: liberty
 		Tileset: TEMPERATE
+		Filename: libtem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperateliberty-placeholder:
+		Name: liberty
+		Tileset: PLACEHOLDER
 		Filename: libtem.pal
 		ShadowIndex: 1
 	PaletteFromFile@snowliberty:

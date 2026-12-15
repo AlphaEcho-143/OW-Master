@@ -3,6 +3,7 @@ hdstn01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: hdstn01.tem
+			PLACEHOLDER: hdstn01.tem
 			SNOW: hdstn01.sno
 			URBAN: hdstn01.urb
 
@@ -11,6 +12,7 @@ lt_gen01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_gen01.tem
+			PLACEHOLDER: lt_gen01.tem
 			SNOW: lt_gen01.sno
 			URBAN: lt_gen01.urb
 
@@ -19,6 +21,7 @@ lt_gen02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_gen02.tem
+			PLACEHOLDER: lt_gen02.tem
 			SNOW: lt_gen02.sno
 			URBAN: lt_gen02.urb
 
@@ -27,6 +30,7 @@ lt_gen03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_gen03.tem
+			PLACEHOLDER: lt_gen03.tem
 			SNOW: lt_gen03.sno
 			URBAN: lt_gen03.urb
 
@@ -35,6 +39,7 @@ lt_gen04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_gen04.tem
+			PLACEHOLDER: lt_gen04.tem
 			SNOW: lt_gen04.sno
 			URBAN: lt_gen04.urb
 
@@ -43,6 +48,7 @@ lt_sgn01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_sgn01.tem
+			PLACEHOLDER: lt_sgn01.tem
 			SNOW: lt_sgn01.sno
 			URBAN: lt_sgn01.urb
 
@@ -51,6 +57,7 @@ lt_sgn02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_sgn02.tem
+			PLACEHOLDER: lt_sgn02.tem
 			SNOW: lt_sgn02.sno
 			URBAN: lt_sgn02.urb
 
@@ -59,6 +66,7 @@ lt_sgn03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_sgn03.tem
+			PLACEHOLDER: lt_sgn03.tem
 			SNOW: lt_sgn03.sno
 			URBAN: lt_sgn03.urb
 
@@ -67,6 +75,7 @@ lt_sgn04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_sgn04.tem
+			PLACEHOLDER: lt_sgn04.tem
 			SNOW: lt_sgn04.sno
 			URBAN: lt_sgn04.urb
 		ShadowStart: -1
@@ -76,6 +85,7 @@ lt_eur01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_eur01.tem
+			PLACEHOLDER: lt_eur01.tem
 			SNOW: lt_eur01.sno
 			URBAN: lt_eur01.urb
 
@@ -84,6 +94,7 @@ lt_eur02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: lt_eur02.tem
+			PLACEHOLDER: lt_eur02.tem
 			SNOW: lt_eur02.sno
 			URBAN: lt_eur02.urb
 
@@ -92,6 +103,7 @@ pole01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: pole01.tem
+			PLACEHOLDER: pole01.tem
 			SNOW: pole01.sno
 			URBAN: pole01.urb
 
@@ -100,6 +112,7 @@ pole02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: pole02.tem
+			PLACEHOLDER: pole02.tem
 			SNOW: pole02.sno
 			URBAN: pole02.urb
 
@@ -108,6 +121,7 @@ sign01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign01.tem
+			PLACEHOLDER: sign01.tem
 			SNOW: sign01.sno
 			URBAN: sign01.urb
 
@@ -116,6 +130,7 @@ sign02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign02.tem
+			PLACEHOLDER: sign02.tem
 			SNOW: sign02.sno
 			URBAN: sign02.urb
 
@@ -124,6 +139,7 @@ sign03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign03.tem
+			PLACEHOLDER: sign03.tem
 			SNOW: sign03.sno
 			URBAN: sign03.urb
 		ShadowStart: -1
@@ -133,6 +149,7 @@ sign04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign04.tem
+			PLACEHOLDER: sign04.tem
 			SNOW: sign04.sno
 			URBAN: sign04.urb
 
@@ -141,6 +158,7 @@ sign05:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign05.tem
+			PLACEHOLDER: sign05.tem
 			SNOW: sign05.sno
 			URBAN: sign05.urb
 
@@ -149,6 +167,7 @@ sign06:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: sign06.tem
+			PLACEHOLDER: sign06.tem
 			SNOW: sign06.sno
 			URBAN: sign06.urb
 
@@ -157,6 +176,7 @@ trff01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trff01.tem
+			PLACEHOLDER: trff01.tem
 			SNOW: trff01.sno
 			URBAN: trff01.urb
 
@@ -165,6 +185,7 @@ camsc01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc01.shp
+			PLACEHOLDER: ctmsc01.shp
 			SNOW: camsc01.shp
 			URBAN: cumsc01.shp
 
@@ -173,6 +194,7 @@ camsc02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc02.shp
+			PLACEHOLDER: ctmsc02.shp
 			SNOW: camsc02.shp
 			URBAN: cumsc02.shp
 
@@ -181,6 +203,7 @@ camsc03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc03.shp
+			PLACEHOLDER: ctmsc03.shp
 			SNOW: camsc03.shp
 			URBAN: cumsc03.shp
 
@@ -189,6 +212,7 @@ camsc04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc04.shp
+			PLACEHOLDER: ctmsc04.shp
 			SNOW: camsc04.shp
 			URBAN: cumsc04.shp
 
@@ -197,6 +221,7 @@ camsc05:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc05.shp
+			PLACEHOLDER: ctmsc05.shp
 			SNOW: camsc05.shp
 			URBAN: cumsc05.shp
 
@@ -205,6 +230,7 @@ camsc06:
 	idle-fire:
 		TilesetFilenames:
 			TEMPERATE: ctmsc06a.shp
+			PLACEHOLDER: ctmsc06a.shp
 			SNOW: camsc06a.shp
 			URBAN: cumsc06a.shp
 		Length: 4
@@ -213,6 +239,7 @@ camsc06:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc06.shp
+			PLACEHOLDER: ctmsc06.shp
 			SNOW: camsc06.shp
 			URBAN: cumsc06.shp
 
@@ -221,6 +248,7 @@ camsc11:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc11.shp
+			PLACEHOLDER: ctmsc11.shp
 			SNOW: camsc11.shp
 			URBAN: cumsc11.shp
 
@@ -229,6 +257,7 @@ camsc12:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc12.shp
+			PLACEHOLDER: ctmsc12.shp
 			SNOW: camsc12.shp
 			URBAN: cumsc12.shp
 
@@ -237,6 +266,7 @@ camsc13:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmsc13.shp
+			PLACEHOLDER: ctmsc13.shp
 			SNOW: camsc13.shp
 			URBAN: cumsc13.shp
 
@@ -245,6 +275,7 @@ trff02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trff02.tem
+			PLACEHOLDER: trff02.tem
 			SNOW: trff02.sno
 			URBAN: trff02.urb
 
@@ -253,6 +284,7 @@ trff03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trff03.tem
+			PLACEHOLDER: trff03.tem
 			SNOW: trff03.sno
 			URBAN: trff03.urb
 
@@ -261,6 +293,7 @@ trff04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trff04.tem
+			PLACEHOLDER: trff04.tem
 			SNOW: trff04.sno
 			URBAN: trff04.urb
 
@@ -269,6 +302,7 @@ camisc01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmisc01.shp
+			PLACEHOLDER: ctmisc01.shp
 			SNOW: camisc01.shp
 			URBAN: cumisc01.shp
 
@@ -277,6 +311,7 @@ camisc02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmisc02.shp
+			PLACEHOLDER: ctmisc02.shp
 			SNOW: camisc02.shp
 			URBAN: cumisc02.shp
 		ShadowStart: -1
@@ -286,6 +321,7 @@ camisc03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmisc03.shp
+			PLACEHOLDER: ctmisc03.shp
 			SNOW: camisc03.shp
 			URBAN: cumisc03.shp
 
@@ -294,6 +330,7 @@ camisc04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmisc04.shp
+			PLACEHOLDER: ctmisc04.shp
 			SNOW: camisc04.shp
 			URBAN: cumisc04.shp
 
@@ -302,6 +339,7 @@ camisc05:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: ctmisc05.shp
+			PLACEHOLDER: ctmisc05.shp
 			SNOW: camisc05.shp
 			URBAN: cumisc05.shp
 
@@ -310,6 +348,7 @@ camisc06:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctmisc06.shp
+			PLACEHOLDER: ctmisc06.shp
 			SNOW: camisc06.shp
 			URBAN: cumisc06.shp
 
@@ -318,6 +357,7 @@ caeuro05:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: cteuro05.shp
+			PLACEHOLDER: cteuro05.shp
 			SNOW: caeuro05.shp
 			URBAN: cueuro05.shp
 		Offset: 0, -30, 30
@@ -327,6 +367,7 @@ capark01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: ctpark01.shp
+			PLACEHOLDER: ctpark01.shp
 			SNOW: capark01.shp
 			URBAN: cupark01.shp
 
@@ -335,6 +376,7 @@ capark02:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: ctpark02.shp
+			PLACEHOLDER: ctpark02.shp
 			SNOW: capark02.shp
 			URBAN: cupark02.shp
 		Offset: -15, -22, 22
@@ -344,6 +386,7 @@ capark03:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: ctpark03.shp
+			PLACEHOLDER: ctpark03.shp
 			SNOW: capark03.shp
 			URBAN: cupark03.shp
 		Offset: 0, -30, 30
@@ -365,6 +408,7 @@ gagate_a:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: gtgate_a.shp
+			PLACEHOLDER: gtgate_a.shp
 			SNOW: gagate_a.shp
 			URBAN: gugate_a.shp
 		Offset: 0, -15
@@ -374,6 +418,7 @@ gagate_a:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtgate_a.shp
+			PLACEHOLDER: gtgate_a.shp
 			SNOW: gagate_a.shp
 			URBAN: gugate_a.shp
 		#ShadowStart: 30

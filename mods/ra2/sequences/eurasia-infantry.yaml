@@ -54,6 +54,23 @@ eurasiae1:
 	Inherits@MC: ^MindControllable
 	Defaults:
 		Filename: eurasiasoldier.shp
+	# Frame layout of eurasiasoldier.shp, kept independent of the europae2 PNG sheet it inherits from
+	prone-stand:
+		Start: 280
+		Length: 1
+		Stride: 8
+	prone-shoot:
+		Start: 351
+	liedown:
+		Start: 239
+	standup:
+		Start: 239
+	die1:
+		Start: 367
+	die2:
+		Start: 367
+	bash:
+		-Facings:
 	icon:
 		Filename: soldier.png
 

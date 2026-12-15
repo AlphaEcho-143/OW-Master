@@ -90,6 +90,9 @@ namespace OpenRA.Graphics
 			return new SpriteRenderable(sprite, pos, Offset, ZOffset, Palette, scale, Alpha, newTint, newTintModifiers, IsDecoration, rotation);
 		}
 
+		// True for full-colour (PNG) sprites, false for palette indexed ones.
+		public bool IsFullColor => sprite.Channel == TextureChannel.RGBA;
+
 		// A copy of this sprite warped onto the ground as a shadow, see ProjectedSpriteRenderable.
 		public IRenderable AsProjectedShadow(in WVec positionOffset, int zOffset, in float3 color, float shadowAlpha, float shear, float squash)
 		{

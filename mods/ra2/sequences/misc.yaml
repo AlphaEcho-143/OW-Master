@@ -92,6 +92,7 @@ crate:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: crate.tem
+			PLACEHOLDER: crate.tem
 			SNOW: crate.sno
 			URBAN: crate.urb
 		Offset: 0, -12, 12
@@ -101,6 +102,7 @@ crate:
 	water:
 		TilesetFilenames:
 			TEMPERATE: wcrate.tem
+			PLACEHOLDER: wcrate.tem
 			SNOW: wcrate.sno
 			URBAN: wcrate.urb
 
@@ -454,163 +456,195 @@ resources:
 	tib01:
 		TilesetFilenames:
 			TEMPERATE: tib01.tem
+			PLACEHOLDER: tib01.tem
 			SNOW: tib01.sno
 			URBAN: tib01.urb
 	tib02:
 		TilesetFilenames:
 			TEMPERATE: tib02.tem
+			PLACEHOLDER: tib02.tem
 			SNOW: tib02.sno
 			URBAN: tib02.urb
 		#Frames: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0
 	tib03:
 		TilesetFilenames:
 			TEMPERATE: tib03.tem
+			PLACEHOLDER: tib03.tem
 			SNOW: tib03.sno
 			URBAN: tib03.urb
 	tib04:
 		TilesetFilenames:
 			TEMPERATE: tib04.tem
+			PLACEHOLDER: tib04.tem
 			SNOW: tib04.sno
 			URBAN: tib04.urb
 	tib05:
 		TilesetFilenames:
 			TEMPERATE: tib05.tem
+			PLACEHOLDER: tib05.tem
 			SNOW: tib05.sno
 			URBAN: tib05.urb
 	tib06:
 		TilesetFilenames:
 			TEMPERATE: tib06.tem
+			PLACEHOLDER: tib06.tem
 			SNOW: tib06.sno
 			URBAN: tib06.urb
 	tib07:
 		TilesetFilenames:
 			TEMPERATE: tib07.tem
+			PLACEHOLDER: tib07.tem
 			SNOW: tib07.sno
 			URBAN: tib07.urb
 	tib08:
 		TilesetFilenames:
 			TEMPERATE: tib08.tem
+			PLACEHOLDER: tib08.tem
 			SNOW: tib08.sno
 			URBAN: tib08.urb
 	tib09:
 		TilesetFilenames:
 			TEMPERATE: tib09.tem
+			PLACEHOLDER: tib09.tem
 			SNOW: tib09.sno
 			URBAN: tib09.urb
 	tib10:
 		TilesetFilenames:
 			TEMPERATE: tib10.tem
+			PLACEHOLDER: tib10.tem
 			SNOW: tib10.sno
 			URBAN: tib10.urb
 	tib11:
 		TilesetFilenames:
 			TEMPERATE: tib11.tem
+			PLACEHOLDER: tib11.tem
 			SNOW: tib11.sno
 			URBAN: tib11.urb
 	tib12:
 		TilesetFilenames:
 			TEMPERATE: tib12.tem
+			PLACEHOLDER: tib12.tem
 			SNOW: tib12.sno
 			URBAN: tib12.urb
 	tib13:
 		TilesetFilenames:
 			TEMPERATE: tib13.tem
+			PLACEHOLDER: tib13.tem
 			SNOW: tib13.sno
 			URBAN: tib13.urb
 	tib14:
 		TilesetFilenames:
 			TEMPERATE: tib14.tem
+			PLACEHOLDER: tib14.tem
 			SNOW: tib14.sno
 			URBAN: tib14.urb
 		#Frames: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0
 	tib15:
 		TilesetFilenames:
 			TEMPERATE: tib15.tem
+			PLACEHOLDER: tib15.tem
 			SNOW: tib15.sno
 			URBAN: tib15.urb
 	tib16:
 		TilesetFilenames:
 			TEMPERATE: tib16.tem
+			PLACEHOLDER: tib16.tem
 			SNOW: tib16.sno
 			URBAN: tib16.urb
 	tib17:
 		TilesetFilenames:
 			TEMPERATE: tib17.tem
+			PLACEHOLDER: tib17.tem
 			SNOW: tib17.sno
 			URBAN: tib17.urb
 	tib18:
 		TilesetFilenames:
 			TEMPERATE: tib18.tem
+			PLACEHOLDER: tib18.tem
 			SNOW: tib18.sno
 			URBAN: tib18.urb
 	tib19:
 		TilesetFilenames:
 			TEMPERATE: tib19.tem
+			PLACEHOLDER: tib19.tem
 			SNOW: tib19.sno
 			URBAN: tib19.urb
 	tib20:
 		TilesetFilenames:
 			TEMPERATE: tib20.tem
+			PLACEHOLDER: tib20.tem
 			SNOW: tib20.sno
 			URBAN: tib20.urb
 	gem01:
 		TilesetFilenames:
 			TEMPERATE: gem01.tem
+			PLACEHOLDER: gem01.tem
 			SNOW: gem01.sno
 			URBAN: gem01.urb
 	gem02:
 		TilesetFilenames:
 			TEMPERATE: gem02.tem
+			PLACEHOLDER: gem02.tem
 			SNOW: gem02.sno
 			URBAN: gem02.urb
 	gem03:
 		TilesetFilenames:
 			TEMPERATE: gem03.tem
+			PLACEHOLDER: gem03.tem
 			SNOW: gem03.sno
 			URBAN: gem03.urb
 	gem04:
 		TilesetFilenames:
 			TEMPERATE: gem04.tem
+			PLACEHOLDER: gem04.tem
 			SNOW: gem04.sno
 			URBAN: gem04.urb
 	gem05:
 		TilesetFilenames:
 			TEMPERATE: gem05.tem
+			PLACEHOLDER: gem05.tem
 			SNOW: gem05.sno
 			URBAN: gem05.urb
 	gem06:
 		TilesetFilenames:
 			TEMPERATE: gem06.tem
+			PLACEHOLDER: gem06.tem
 			SNOW: gem06.sno
 			URBAN: gem06.urb
 	gem07:
 		TilesetFilenames:
 			TEMPERATE: gem07.tem
+			PLACEHOLDER: gem07.tem
 			SNOW: gem07.sno
 			URBAN: gem07.urb
 	gem08:
 		TilesetFilenames:
 			TEMPERATE: gem08.tem
+			PLACEHOLDER: gem08.tem
 			SNOW: gem08.sno
 			URBAN: gem08.urb
 	gem09:
 		TilesetFilenames:
 			TEMPERATE: gem09.tem
+			PLACEHOLDER: gem09.tem
 			SNOW: gem09.sno
 			URBAN: gem09.urb
 	gem10:
 		TilesetFilenames:
 			TEMPERATE: gem10.tem
+			PLACEHOLDER: gem10.tem
 			SNOW: gem10.sno
 			URBAN: gem10.urb
 	gem11:
 		TilesetFilenames:
 			TEMPERATE: gem11.tem
+			PLACEHOLDER: gem11.tem
 			SNOW: gem11.sno
 			URBAN: gem11.urb
 	gem12:
 		TilesetFilenames:
 			TEMPERATE: gem12.tem
+			PLACEHOLDER: gem12.tem
 			SNOW: gem12.sno
 			URBAN: gem12.urb
 	bp1:
@@ -650,31 +684,37 @@ smallscorches:
 	sc1:
 		TilesetFilenames:
 			TEMPERATE: burnt01.tem
+			PLACEHOLDER: burnt01.tem
 			SNOW: burnt01.sno
 			URBAN: burnt01.urb
 	sc2:
 		TilesetFilenames:
 			TEMPERATE: burnt02.tem
+			PLACEHOLDER: burnt02.tem
 			SNOW: burnt02.sno
 			URBAN: burnt02.urb
 	sc3:
 		TilesetFilenames:
 			TEMPERATE: burnt03.tem
+			PLACEHOLDER: burnt03.tem
 			SNOW: burnt03.sno
 			URBAN: burnt03.urb
 	sc4:
 		TilesetFilenames:
 			TEMPERATE: burnt04.tem
+			PLACEHOLDER: burnt04.tem
 			SNOW: burnt04.sno
 			URBAN: burnt04.urb
 	sc5:
 		TilesetFilenames:
 			TEMPERATE: burnt05.tem
+			PLACEHOLDER: burnt05.tem
 			SNOW: burnt05.sno
 			URBAN: burnt05.urb
 	sc6:
 		TilesetFilenames:
 			TEMPERATE: burnt06.tem
+			PLACEHOLDER: burnt06.tem
 			SNOW: burnt06.sno
 			URBAN: burnt06.urb
 
@@ -685,21 +725,25 @@ mediumscorches:
 	sc7:
 		TilesetFilenames:
 			TEMPERATE: burnt07.tem
+			PLACEHOLDER: burnt07.tem
 			SNOW: burnt07.sno
 			URBAN: burnt07.urb
 	sc8:
 		TilesetFilenames:
 			TEMPERATE: burnt08.tem
+			PLACEHOLDER: burnt08.tem
 			SNOW: burnt08.sno
 			URBAN: burnt08.urb
 	sc9:
 		TilesetFilenames:
 			TEMPERATE: burnt09.tem
+			PLACEHOLDER: burnt09.tem
 			SNOW: burnt09.sno
 			URBAN: burnt09.urb
 	sc10:
 		TilesetFilenames:
 			TEMPERATE: burnt10.tem
+			PLACEHOLDER: burnt10.tem
 			SNOW: burnt10.sno
 			URBAN: burnt10.urb
 
@@ -710,11 +754,13 @@ largescorches:
 	sc11:
 		TilesetFilenames:
 			TEMPERATE: burnt11.tem
+			PLACEHOLDER: burnt11.tem
 			SNOW: burnt11.sno
 			URBAN: burnt11.urb
 	sc12:
 		TilesetFilenames:
 			TEMPERATE: burnt12.tem
+			PLACEHOLDER: burnt12.tem
 			SNOW: burnt12.sno
 			URBAN: burnt12.urb
 
@@ -725,31 +771,37 @@ smallcraters:
 	cr1:
 		TilesetFilenames:
 			TEMPERATE: crater01.tem
+			PLACEHOLDER: crater01.tem
 			SNOW: crater01.sno
 			URBAN: crater01.urb
 	cr2:
 		TilesetFilenames:
 			TEMPERATE: crater02.tem
+			PLACEHOLDER: crater02.tem
 			SNOW: crater02.sno
 			URBAN: crater02.urb
 	cr3:
 		TilesetFilenames:
 			TEMPERATE: crater03.tem
+			PLACEHOLDER: crater03.tem
 			SNOW: crater03.sno
 			URBAN: crater03.urb
 	cr4:
 		TilesetFilenames:
 			TEMPERATE: crater04.tem
+			PLACEHOLDER: crater04.tem
 			SNOW: crater04.sno
 			URBAN: crater04.urb
 	cr5:
 		TilesetFilenames:
 			TEMPERATE: crater05.tem
+			PLACEHOLDER: crater05.tem
 			SNOW: crater05.sno
 			URBAN: crater05.urb
 	cr6:
 		TilesetFilenames:
 			TEMPERATE: crater06.tem
+			PLACEHOLDER: crater06.tem
 			SNOW: crater06.sno
 			URBAN: crater06.urb
 
@@ -760,21 +812,25 @@ mediumcraters:
 	cr7:
 		TilesetFilenames:
 			TEMPERATE: crater07.tem
+			PLACEHOLDER: crater07.tem
 			SNOW: crater07.sno
 			URBAN: crater07.urb
 	cr8:
 		TilesetFilenames:
 			TEMPERATE: crater08.tem
+			PLACEHOLDER: crater08.tem
 			SNOW: crater08.sno
 			URBAN: crater08.urb
 	cr9:
 		TilesetFilenames:
 			TEMPERATE: crater09.tem
+			PLACEHOLDER: crater09.tem
 			SNOW: crater09.sno
 			URBAN: crater09.urb
 	cr10:
 		TilesetFilenames:
 			TEMPERATE: crater10.tem
+			PLACEHOLDER: crater10.tem
 			SNOW: crater10.sno
 			URBAN: crater10.urb
 
@@ -785,11 +841,13 @@ largecraters:
 	cr11:
 		TilesetFilenames:
 			TEMPERATE: crater11.tem
+			PLACEHOLDER: crater11.tem
 			SNOW: crater11.sno
 			URBAN: crater11.urb
 	cr12:
 		TilesetFilenames:
 			TEMPERATE: crater12.tem
+			PLACEHOLDER: crater12.tem
 			SNOW: crater12.sno
 			URBAN: crater12.urb
 
@@ -831,6 +889,7 @@ trock01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trock01.tem
+			PLACEHOLDER: trock01.tem
 			SNOW: trock01.sno
 			URBAN: trock01.urb
 
@@ -839,6 +898,7 @@ trock02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trock02.tem
+			PLACEHOLDER: trock02.tem
 			SNOW: trock02.sno
 			URBAN: trock02.urb
 
@@ -847,6 +907,7 @@ trock03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trock03.tem
+			PLACEHOLDER: trock03.tem
 			SNOW: trock03.sno
 			URBAN: trock03.urb
 
@@ -855,6 +916,7 @@ trock04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trock04.tem
+			PLACEHOLDER: trock04.tem
 			SNOW: trock04.sno
 			URBAN: trock04.urb
 
@@ -863,6 +925,7 @@ trock05:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: trock05.tem
+			PLACEHOLDER: trock05.tem
 			SNOW: trock05.sno
 			URBAN: trock05.urb
 
@@ -871,6 +934,7 @@ srock01:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: srock01.tem
+			PLACEHOLDER: srock01.tem
 			SNOW: srock01.sno
 			URBAN: srock01.urb
 
@@ -879,6 +943,7 @@ srock02:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: srock02.tem
+			PLACEHOLDER: srock02.tem
 			SNOW: srock02.sno
 			URBAN: srock02.urb
 
@@ -887,6 +952,7 @@ srock03:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: srock03.tem
+			PLACEHOLDER: srock03.tem
 			SNOW: srock03.sno
 			URBAN: srock03.urb
 
@@ -895,6 +961,7 @@ srock04:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: srock04.tem
+			PLACEHOLDER: srock04.tem
 			SNOW: srock04.sno
 			URBAN: srock04.urb
 
@@ -903,6 +970,7 @@ srock05:
 	idle:
 		TilesetFilenames:
 			TEMPERATE: srock05.tem
+			PLACEHOLDER: srock05.tem
 			SNOW: srock05.sno
 			URBAN: srock05.urb
 

@@ -30,7 +30,13 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly EditorCursorLayer editorCursor;
 		readonly int cursorToken;
 
+		/// <summary>Side length, in cells, of the square brush used for single-cell templates. Alt + mouse wheel changes it.</summary>
+		public static int BrushSize = 1;
+
+		const int MaxBrushSize = 15;
+
 		bool painting;
+		CPos? lastCell;
 
 		public EditorTileBrush(EditorViewportControllerWidget editorWidget, ushort id, WorldRenderer wr)
 		{
@@ -54,6 +60,13 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public bool HandleMouseInput(MouseInput mi)
 		{
+			if (mi.Event == MouseInputEvent.Scroll && mi.Modifiers.HasModifier(Modifiers.Alt))
+			{
+				BrushSize = (BrushSize + (mi.Delta.Y > 0 ? 1 : -1)).Clamp(1, MaxBrushSize);
+				editorWidget.SetTooltip($"Brush size: {BrushSize}");
+				return true;
+			}
+
 			// Exclusively uses left and right mouse buttons, but nothing else
 			if (mi.Button != MouseButton.Left && mi.Button != MouseButton.Right)
 				return false;
@@ -72,9 +85,15 @@ namespace OpenRA.Mods.Common.Widgets
 			if (mi.Button == MouseButton.Left)
 			{
 				if (mi.Event == MouseInputEvent.Down)
+				{
 					painting = true;
+					lastCell = null;
+				}
 				else if (mi.Event == MouseInputEvent.Up)
+				{
 					painting = false;
+					lastCell = null;
+				}
 			}
 
 			if (!painting)
@@ -94,10 +113,90 @@ namespace OpenRA.Mods.Common.Widgets
 				FloodFillWithBrush(cell);
 				painting = false;
 			}
+			else if (IsSingleCellTemplate())
+				PaintBrush(cell, isMoving);
 			else
 				PaintCell(cell, isMoving);
 
 			return true;
+		}
+
+		bool IsSingleCellTemplate()
+		{
+			var template = terrainInfo.Templates[Template];
+			return template.Size.X == 1 && template.Size.Y == 1;
+		}
+
+		// Paints a BrushSize x BrushSize square at the cursor, and every cell crossed since the previous mouse
+		// event so that fast drags leave no gaps. Everything painted by one event is a single undo step.
+		void PaintBrush(CPos cell, bool isMoving)
+		{
+			var map = world.Map;
+			var from = isMoving && lastCell.HasValue ? lastCell.Value : cell;
+			lastCell = cell;
+
+			var low = -(BrushSize - 1) / 2;
+			var high = BrushSize / 2;
+			var seen = new HashSet<CPos>();
+			var cells = new List<CPos>();
+			foreach (var c in CellsOnLine(from, cell))
+			{
+				for (var y = low; y <= high; y++)
+				{
+					for (var x = low; x <= high; x++)
+					{
+						var p = c + new CVec(x, y);
+						if (!map.Tiles.Contains(p))
+							continue;
+
+						// While dragging, skip cells that already hold this template
+						if (isMoving && map.Tiles[p].Type == Template)
+							continue;
+
+						if (seen.Add(p))
+							cells.Add(p);
+					}
+				}
+			}
+
+			if (cells.Count == 0)
+				return;
+
+			if (cells.Count == 1)
+				editorActionManager.Add(new PaintTileEditorAction(Template, map, cells[0]));
+			else
+				editorActionManager.Add(new PaintTileAreaEditorAction(Template, map, cells));
+		}
+
+		static IEnumerable<CPos> CellsOnLine(CPos a, CPos b)
+		{
+			var dx = System.Math.Abs(b.X - a.X);
+			var dy = System.Math.Abs(b.Y - a.Y);
+			var sx = a.X < b.X ? 1 : -1;
+			var sy = a.Y < b.Y ? 1 : -1;
+			var err = dx - dy;
+			var x = a.X;
+			var y = a.Y;
+
+			while (true)
+			{
+				yield return new CPos(x, y);
+				if (x == b.X && y == b.Y)
+					yield break;
+
+				var e2 = 2 * err;
+				if (e2 > -dy)
+				{
+					err -= dy;
+					x += sx;
+				}
+
+				if (e2 < dx)
+				{
+					err += dx;
+					y += sy;
+				}
+			}
 		}
 
 		void PaintCell(CPos cell, bool isMoving)
@@ -222,6 +321,38 @@ namespace OpenRA.Mods.Common.Widgets
 				mapTiles[undoTile.Cell] = undoTile.MapTile;
 				mapHeight[undoTile.Cell] = undoTile.Height;
 			}
+		}
+	}
+
+	sealed class PaintTileAreaEditorAction : IEditorAction
+	{
+		public string Text { get; }
+
+		readonly List<PaintTileEditorAction> actions = new();
+
+		public PaintTileAreaEditorAction(ushort template, Map map, List<CPos> cells)
+		{
+			foreach (var c in cells)
+				actions.Add(new PaintTileEditorAction(template, map, c));
+
+			Text = $"Painted {cells.Count} tiles (template {template})";
+		}
+
+		public void Execute()
+		{
+			Do();
+		}
+
+		public void Do()
+		{
+			foreach (var a in actions)
+				a.Do();
+		}
+
+		public void Undo()
+		{
+			for (var i = actions.Count - 1; i >= 0; i--)
+				actions[i].Undo();
 		}
 	}
 

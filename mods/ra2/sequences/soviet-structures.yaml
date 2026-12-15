@@ -20,6 +20,7 @@ nacnst:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntcnstmk.shp
+			PLACEHOLDER: ntcnstmk.shp
 			SNOW: nacnstmk.shp
 			URBAN: nucnstmk.shp
 		Length: 31
@@ -113,6 +114,7 @@ napowr:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntpowrmk.shp
+			PLACEHOLDER: ntpowrmk.shp
 			SNOW: napowrmk.shp
 			URBAN: nupowrmk.shp
 		Length: 26
@@ -142,6 +144,7 @@ nahand:
 	make:
 		TilesetFilenames:
 			TEMPERATE: nthandmk.shp
+			PLACEHOLDER: nthandmk.shp
 			SNOW: nahandmk.shp
 			URBAN: nuhandmk.shp
 	icon:
@@ -163,6 +166,7 @@ narefn:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntrefnmk.shp
+			PLACEHOLDER: ntrefnmk.shp
 			SNOW: narefnmk.shp
 			URBAN: nurefnmk.shp
 		Length: 26
@@ -232,6 +236,7 @@ naradr:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntradrmk.shp
+			PLACEHOLDER: ntradrmk.shp
 			SNOW: naradrmk.shp
 			URBAN: nuradrmk.shp
 		Length: 30
@@ -332,6 +337,7 @@ naweap:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntweapmk.shp
+			PLACEHOLDER: ntweapmk.shp
 			SNOW: naweapmk.shp
 			URBAN: nuweapmk.shp
 	icon:
@@ -399,6 +405,7 @@ nayard:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntyardmk.shp
+			PLACEHOLDER: ntyardmk.shp
 			SNOW: nayardmk.shp
 			URBAN: nuyardmk.shp
 	repair:
@@ -469,6 +476,7 @@ nadept:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntdeptmk.shp
+			PLACEHOLDER: ntdeptmk.shp
 			SNOW: nadeptmk.shp
 			URBAN: nudeptmk.shp
 	repair:
@@ -531,6 +539,7 @@ nanrct:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntnrctmk.shp
+			PLACEHOLDER: ntnrctmk.shp
 			SNOW: nanrctmk.shp
 			URBAN: nunrctmk.shp
 	icon:
@@ -558,6 +567,7 @@ natech:
 	make:
 		TilesetFilenames:
 			TEMPERATE: nttechmk.shp
+			PLACEHOLDER: nttechmk.shp
 			SNOW: natechmk.shp
 			URBAN: nutechmk.shp
 	icon:
@@ -592,6 +602,7 @@ naclon:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntclonmk.shp
+			PLACEHOLDER: ntclonmk.shp
 			SNOW: naclonmk.shp
 			URBAN: nuclonmk.shp
 	icon:
@@ -634,6 +645,7 @@ napsis:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntpsismk.shp
+			PLACEHOLDER: ntpsismk.shp
 			SNOW: napsismk.shp
 			URBAN: nupsismk.shp
 		Length: 24
@@ -671,6 +683,7 @@ namisl:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntmislmk.shp
+			PLACEHOLDER: ntmislmk.shp
 			SNOW: namislmk.shp
 			URBAN: numislmk.shp
 		Length: 26
@@ -712,6 +725,7 @@ nairon:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntironmk.shp
+			PLACEHOLDER: ntironmk.shp
 			SNOW: naironmk.shp
 			URBAN: nuironmk.shp
 	icon:
@@ -722,6 +736,7 @@ nawall:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: ntwall.shp
+			PLACEHOLDER: ntwall.shp
 			SNOW: nawall.shp
 			URBAN: nuwall.shp
 	icon:
@@ -753,6 +768,7 @@ nalasr:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntlasrmk.shp
+			PLACEHOLDER: ntlasrmk.shp
 			SNOW: nalasrmk.shp
 			URBAN: nulasrmk.shp
 		Length: 12
@@ -817,6 +833,7 @@ tesla:
 	make:
 		TilesetFilenames:
 			TEMPERATE: nttslamk.shp
+			PLACEHOLDER: nttslamk.shp
 			SNOW: natslamk.shp
 			URBAN: nutslamk.shp
 	icon:
@@ -848,6 +865,7 @@ naflak:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntflakmk.shp
+			PLACEHOLDER: ntflakmk.shp
 			SNOW: naflakmk.shp
 			URBAN: nuflakmk.shp
 		Length: 9

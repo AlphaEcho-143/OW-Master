@@ -406,6 +406,18 @@ World:
 EditorWorld:
 	Inherits: ^BaseWorld
 	EditorActorLayer:
+	EditorMarkerOverlay@START:
+		Actors: mpspawn
+		Label: Start
+		Color: 33FF33
+	EditorMarkerOverlay@MOB:
+		Actors: mobspawn
+		Label: Creeps
+		Color: FF4444
+	EditorMarkerOverlay@WAYPOINT:
+		Actors: waypoint
+		Label: WP
+		Color: 33CCFF
 	EditorCursorLayer:
 	EditorResourceLayer:
 		RecalculateResourceDensity: true

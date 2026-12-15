@@ -95,16 +95,15 @@ europae2:
 	Inherits: ^Animal
 	Inherits@MC: ^MindControllable
 	Defaults:
-		Filename: europae2.shp
+		Filename: europae2-sheet.png
 	stand:
 		Start: 0
 		Length: 1
 		Scale: 0.4
 		Facings: 8
 	run:
-		Filename: europae2-run.png
 		Scale: 0.4
-		Start: 0
+		Start: 8
 		Length: 9
 		Facings: 8
 		Tick: 100
@@ -129,7 +128,8 @@ europae2:
 	prone-stand:
 		Scale: 0.4
 		Start: 280
-		Stride: 8
+		Length: 1
+		Stride: 9
 		Facings: 8
 	prone-run:
 		Scale: 0.4
@@ -139,30 +139,30 @@ europae2:
 		Tick: 100
 	prone-shoot:
 		Scale: 0.4
-		Start: 351
+		Start: 352
 		Length: 2
 		Facings: 8
 		Tick: 80
 	liedown:
 		Scale: 0.4
-		Start: 239
+		Start: 240
 		Length: 5
 		Facings: 8
 		Tick: 100
 	standup:
 		Scale: 0.4
-		Start: 239
+		Start: 240
 		Length: 5
 		Facings: 8
 		Tick: 100
 	die1:
 		Scale: 0.4
-		Start: 367
+		Start: 368
 		Length: 5
 		Facings: 8
 	die2:
 		Scale: 0.4
-		Start: 367
+		Start: 368
 		Length: 5
 		Facings: 8
 	die4:
@@ -181,9 +181,10 @@ europae2:
 		Length: *
 		Tick: 80
 	bash:
-		Scale:0.4
+		Scale: 0.4
 		Start: 408
 		Length: 5
+		Facings: 8
 		Tick: 50
 	icon:
 		Filename: conscript.png

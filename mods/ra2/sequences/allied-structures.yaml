@@ -10,6 +10,7 @@ gacnst:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtcnstmk.shp
+			PLACEHOLDER: gtcnstmk.shp
 			SNOW: gacnstmk.shp
 			URBAN: gucnstmk.shp
 		Length: 29
@@ -85,6 +86,7 @@ gapowr:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtpowrmk.shp
+			PLACEHOLDER: gtpowrmk.shp
 			SNOW: gapowrmk.shp
 			URBAN: gupowrmk.shp
 	icon:
@@ -126,6 +128,7 @@ gapile:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtpilemk.shp
+			PLACEHOLDER: gtpilemk.shp
 			SNOW: gapilemk.shp
 			URBAN: gupilemk.shp
 	icon:
@@ -147,6 +150,7 @@ garefn:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtrefnmk.shp
+			PLACEHOLDER: gtrefnmk.shp
 			SNOW: garefnmk.shp
 			URBAN: gurefnmk.shp
 	idle-drill:
@@ -270,6 +274,7 @@ gaairc:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtaircmk.shp
+			PLACEHOLDER: gtaircmk.shp
 			SNOW: gaaircmk.shp
 			URBAN: guaircmk.shp
 	icon:
@@ -383,6 +388,7 @@ gaweap:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtweapmk.shp
+			PLACEHOLDER: gtweapmk.shp
 			SNOW: gaweapmk.shp
 			URBAN: guweapmk.shp
 	icon:
@@ -437,6 +443,7 @@ gayard:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtyardmk.shp
+			PLACEHOLDER: gtyardmk.shp
 			SNOW: gayardmk.shp
 			URBAN: guyardmk.shp
 	repair:
@@ -494,6 +501,7 @@ gadept:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtdeptmk.shp
+			PLACEHOLDER: gtdeptmk.shp
 			SNOW: gadeptmk.shp
 			URBAN: gudeptmk.shp
 	repair:
@@ -543,6 +551,7 @@ gatech:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gttechmk.shp
+			PLACEHOLDER: gttechmk.shp
 			SNOW: gatechmk.shp
 			URBAN: gutechmk.shp
 	icon:
@@ -579,6 +588,7 @@ gaorep:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtorepmk.shp
+			PLACEHOLDER: gtorepmk.shp
 			SNOW: gaorepmk.shp
 			URBAN: guorepmk.shp
 	icon:
@@ -589,6 +599,7 @@ gawall:
 	Defaults:
 		TilesetFilenames:
 			TEMPERATE: gtwall.shp
+			PLACEHOLDER: gtwall.shp
 			SNOW: gawall.shp
 			URBAN: guwall.shp
 	icon:
@@ -620,6 +631,7 @@ gapill:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtpillmk.shp
+			PLACEHOLDER: gtpillmk.shp
 			SNOW: gapillmk.shp
 			URBAN: gupillmk.shp
 		Length: 8
@@ -651,6 +663,7 @@ nasam:
 	make:
 		TilesetFilenames:
 			TEMPERATE: ntsammk.shp
+			PLACEHOLDER: ntsammk.shp
 			SNOW: nasammk.shp
 			URBAN: nusammk.shp
 		Length: 8
@@ -683,6 +696,7 @@ gtgcan:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtgcanmk.shp
+			PLACEHOLDER: gtgcanmk.shp
 			SNOW: gagcanmk.shp
 			URBAN: gugcanmk.shp
 		Length: 12
@@ -726,6 +740,7 @@ gaspysat:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtspstmk.shp
+			PLACEHOLDER: gtspstmk.shp
 			SNOW: gaspstmk.shp
 			URBAN: guspstmk.shp
 		Tick: 90
@@ -751,6 +766,7 @@ gagap:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtgapmk.shp
+			PLACEHOLDER: gtgapmk.shp
 			SNOW: gagapmk.shp
 			URBAN: gugapmk.shp
 		Length: 9
@@ -775,6 +791,7 @@ gaweat:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtwethmk.shp
+			PLACEHOLDER: gtwethmk.shp
 			SNOW: gawethmk.shp
 			URBAN: guwethmk.shp
 	icon:
@@ -815,6 +832,7 @@ gacsph:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtcsphmk.shp
+			PLACEHOLDER: gtcsphmk.shp
 			SNOW: gacsphmk.shp
 			URBAN: gucsphmk.shp
 	icon:
@@ -876,6 +894,7 @@ atesla:
 	make:
 		TilesetFilenames:
 			TEMPERATE: gtprismk.shp
+			PLACEHOLDER: gtprismk.shp
 			SNOW: gaprismk.shp
 			URBAN: guprismk.shp
 		Length: 8

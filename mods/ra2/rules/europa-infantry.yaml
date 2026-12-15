@@ -135,6 +135,9 @@ europae2:
 	Inherits@MC: ^MindControllable
 	RenderSprites:
 		PlayerPalette: playershift
+	WithSpriteTint:
+		Tint: 0.8, 0.8, 0.8
+		FullColorOnly: true
 	Buildable:
 		Queue: Infantry
 		Prerequisites: ~nahand

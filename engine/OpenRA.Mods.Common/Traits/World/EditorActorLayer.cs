@@ -46,6 +46,9 @@ namespace OpenRA.Mods.Common.Traits
 		WorldRenderer worldRenderer;
 
 		public MapPlayers Players { get; private set; }
+
+		/// <summary>Every actor preview on the map, regardless of viewport or sprite bounds.</summary>
+		public IEnumerable<EditorActorPreview> AllPreviews => previews;
 		PlayerReference worldOwner;
 
 		public EditorActorLayer(EditorActorLayerInfo info)
