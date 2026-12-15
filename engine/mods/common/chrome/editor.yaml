@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 562
+					Height: WINDOW_BOTTOM - 588
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -400,9 +400,9 @@ Container@EDITOR_WORLD_ROOT:
 				Background@BRUSH_BG:
 					Logic: BrushOptionsLogic
 					X: WINDOW_RIGHT - 320
-					Y: WINDOW_BOTTOM - 196
+					Y: WINDOW_BOTTOM - 222
 					Width: 310
-					Height: 104
+					Height: 130
 					Children:
 						Label@SIZE_LABEL:
 							X: 10
@@ -497,6 +497,21 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 54
 							Height: 22
 							Text: Level
+							Font: TinyBold
+						Label@EDGES_LABEL:
+							X: 10
+							Y: 92
+							Width: 52
+							Height: 22
+							Text: Edges:
+							Align: Right
+							Font: TinyBold
+						Button@AUTO_EDGES:
+							X: 66
+							Y: 92
+							Width: 110
+							Height: 22
+							Text: Auto edges
 							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false

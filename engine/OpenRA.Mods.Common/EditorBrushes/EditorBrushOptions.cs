@@ -26,6 +26,9 @@ namespace OpenRA.Mods.Common.Widgets
 		public static int Size { get; private set; } = 1;
 		public static BrushShape Shape = BrushShape.Square;
 
+		/// <summary>When on, the tile brush swaps in edge tiles where terrains meet (needs EditorAutoTileRule entries).</summary>
+		public static bool AutoEdges = true;
+
 		public static void ChangeSize(int delta)
 		{
 			Size = (Size + delta).Clamp(1, MaxSize);

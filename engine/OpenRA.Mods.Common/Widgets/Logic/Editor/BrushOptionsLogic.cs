@@ -36,6 +36,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			SetupShape(widget, "SHAPE_CIRCLE", BrushShape.Circle);
 			SetupShape(widget, "SHAPE_DIAMOND", BrushShape.Diamond);
 
+			var autoEdges = widget.Get<ButtonWidget>("AUTO_EDGES");
+			autoEdges.IsHighlighted = () => EditorBrushOptions.AutoEdges;
+			autoEdges.OnClick = () => EditorBrushOptions.AutoEdges ^= true;
+
 			SetupMode(widget, "MODE_TERRAIN", BrushMode.Terrain);
 			SetupMode(widget, "MODE_RAISE", BrushMode.Raise);
 			SetupMode(widget, "MODE_LOWER", BrushMode.Lower);

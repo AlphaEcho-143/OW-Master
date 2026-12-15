@@ -406,6 +406,26 @@ World:
 EditorWorld:
 	Inherits: ^BaseWorld
 	EditorActorLayer:
+	EditorAutoTileRule@GRASSDIRT:
+		Tileset: PLACEHOLDER
+		Base: 0
+		Other: 1
+		EdgeSet: 16
+	EditorAutoTileRule@GRASSSAND:
+		Tileset: PLACEHOLDER
+		Base: 0
+		Other: 2
+		EdgeSet: 32
+	EditorAutoTileRule@GRASSWATER:
+		Tileset: PLACEHOLDER
+		Base: 0
+		Other: 4
+		EdgeSet: 48
+	EditorAutoTileRule@DIRTSAND:
+		Tileset: PLACEHOLDER
+		Base: 1
+		Other: 2
+		EdgeSet: 64
 	EditorMarkerOverlay@START:
 		Actors: mpspawn
 		Label: Start

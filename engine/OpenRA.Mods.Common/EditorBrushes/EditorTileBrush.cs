@@ -165,6 +165,11 @@ namespace OpenRA.Mods.Common.Widgets
 			AddToStroke(cells.Count == 1
 				? new PaintTileEditorAction(Template, map, cells[0])
 				: new PaintTileAreaEditorAction(Template, map, cells), cells.Count);
+
+			// Edge tiles are part of the same undo step as the stroke that caused them
+			if (EditorBrushOptions.AutoEdges)
+				foreach (var (c, t) in EditorAutoTiler.Fixups(world, cells))
+					stroke.Extend(new PaintTileEditorAction(t, map, c), 0);
 		}
 
 		void AddToStroke(IEditorAction action, int tiles)
