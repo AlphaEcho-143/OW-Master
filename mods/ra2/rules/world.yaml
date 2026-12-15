@@ -426,6 +426,13 @@ EditorWorld:
 		Base: 1
 		Other: 2
 		EdgeSet: 64
+	EditorElevationRule@PLACEHOLDER:
+		Tileset: PLACEHOLDER
+		Base: 0
+		Rim: 8
+		WallSet: 200
+		MaxDiff: 8
+		RampSet: 100
 	EditorMarkerOverlay@START:
 		Actors: mpspawn
 		Label: Start

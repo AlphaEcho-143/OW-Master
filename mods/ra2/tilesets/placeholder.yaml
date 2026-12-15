@@ -3,7 +3,7 @@ General:
 	Id: PLACEHOLDER
 	Extensions: .png
 	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
-	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Ramps
+	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Ramps, Placeholder Cliffs
 	SheetSize: 1024
 	EnableDepth: false
 
@@ -147,11 +147,21 @@ Templates:
 			0: Cliff
 				MinColor: 554435
 				MaxColor: 5E4B3A
+	Template@8:
+		Categories: Placeholder Base
+		Id: 8
+		Images: placeholder-tiles.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 528A34
+				MaxColor: 5B9939
 	Template@16:
 		Categories: Placeholder Grass-Dirt
 		Id: 16
 		Images: placeholder-tiles.png
-		Frames: 8
+		Frames: 9
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -161,7 +171,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 17
 		Images: placeholder-tiles.png
-		Frames: 9
+		Frames: 10
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -171,7 +181,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 18
 		Images: placeholder-tiles.png
-		Frames: 10
+		Frames: 11
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -181,7 +191,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 19
 		Images: placeholder-tiles.png
-		Frames: 11
+		Frames: 12
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -191,7 +201,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 20
 		Images: placeholder-tiles.png
-		Frames: 12
+		Frames: 13
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -201,7 +211,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 21
 		Images: placeholder-tiles.png
-		Frames: 13
+		Frames: 14
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -211,7 +221,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 22
 		Images: placeholder-tiles.png
-		Frames: 14
+		Frames: 15
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -221,7 +231,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 23
 		Images: placeholder-tiles.png
-		Frames: 15
+		Frames: 16
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -231,7 +241,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 24
 		Images: placeholder-tiles.png
-		Frames: 16
+		Frames: 17
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -241,7 +251,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 25
 		Images: placeholder-tiles.png
-		Frames: 17
+		Frames: 18
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -251,7 +261,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 26
 		Images: placeholder-tiles.png
-		Frames: 18
+		Frames: 19
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -261,7 +271,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 27
 		Images: placeholder-tiles.png
-		Frames: 19
+		Frames: 20
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -271,7 +281,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 28
 		Images: placeholder-tiles.png
-		Frames: 20
+		Frames: 21
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -281,7 +291,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 29
 		Images: placeholder-tiles.png
-		Frames: 21
+		Frames: 22
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -291,7 +301,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 30
 		Images: placeholder-tiles.png
-		Frames: 22
+		Frames: 23
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -301,7 +311,7 @@ Templates:
 		Categories: Placeholder Grass-Dirt
 		Id: 31
 		Images: placeholder-tiles.png
-		Frames: 23
+		Frames: 24
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -311,7 +321,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 32
 		Images: placeholder-tiles.png
-		Frames: 24
+		Frames: 25
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -321,7 +331,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 33
 		Images: placeholder-tiles.png
-		Frames: 25
+		Frames: 26
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -331,7 +341,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 34
 		Images: placeholder-tiles.png
-		Frames: 26
+		Frames: 27
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -341,7 +351,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 35
 		Images: placeholder-tiles.png
-		Frames: 27
+		Frames: 28
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -351,7 +361,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 36
 		Images: placeholder-tiles.png
-		Frames: 28
+		Frames: 29
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -361,7 +371,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 37
 		Images: placeholder-tiles.png
-		Frames: 29
+		Frames: 30
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -371,7 +381,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 38
 		Images: placeholder-tiles.png
-		Frames: 30
+		Frames: 31
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -381,7 +391,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 39
 		Images: placeholder-tiles.png
-		Frames: 31
+		Frames: 32
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -391,7 +401,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 40
 		Images: placeholder-tiles.png
-		Frames: 32
+		Frames: 33
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -401,7 +411,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 41
 		Images: placeholder-tiles.png
-		Frames: 33
+		Frames: 34
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -411,7 +421,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 42
 		Images: placeholder-tiles.png
-		Frames: 34
+		Frames: 35
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -421,7 +431,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 43
 		Images: placeholder-tiles.png
-		Frames: 35
+		Frames: 36
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -431,7 +441,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 44
 		Images: placeholder-tiles.png
-		Frames: 36
+		Frames: 37
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -441,7 +451,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 45
 		Images: placeholder-tiles.png
-		Frames: 37
+		Frames: 38
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -451,7 +461,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 46
 		Images: placeholder-tiles.png
-		Frames: 38
+		Frames: 39
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -461,7 +471,7 @@ Templates:
 		Categories: Placeholder Grass-Sand
 		Id: 47
 		Images: placeholder-tiles.png
-		Frames: 39
+		Frames: 40
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -471,7 +481,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 48
 		Images: placeholder-tiles.png
-		Frames: 40
+		Frames: 41
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -481,7 +491,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 49
 		Images: placeholder-tiles.png
-		Frames: 41
+		Frames: 42
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -491,7 +501,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 50
 		Images: placeholder-tiles.png
-		Frames: 42
+		Frames: 43
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -501,7 +511,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 51
 		Images: placeholder-tiles.png
-		Frames: 43
+		Frames: 44
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -511,7 +521,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 52
 		Images: placeholder-tiles.png
-		Frames: 44
+		Frames: 45
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -521,7 +531,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 53
 		Images: placeholder-tiles.png
-		Frames: 45
+		Frames: 46
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -531,7 +541,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 54
 		Images: placeholder-tiles.png
-		Frames: 46
+		Frames: 47
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -541,7 +551,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 55
 		Images: placeholder-tiles.png
-		Frames: 47
+		Frames: 48
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -551,7 +561,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 56
 		Images: placeholder-tiles.png
-		Frames: 48
+		Frames: 49
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -561,7 +571,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 57
 		Images: placeholder-tiles.png
-		Frames: 49
+		Frames: 50
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -571,7 +581,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 58
 		Images: placeholder-tiles.png
-		Frames: 50
+		Frames: 51
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -581,7 +591,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 59
 		Images: placeholder-tiles.png
-		Frames: 51
+		Frames: 52
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -591,7 +601,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 60
 		Images: placeholder-tiles.png
-		Frames: 52
+		Frames: 53
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -601,7 +611,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 61
 		Images: placeholder-tiles.png
-		Frames: 53
+		Frames: 54
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -611,7 +621,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 62
 		Images: placeholder-tiles.png
-		Frames: 54
+		Frames: 55
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -621,7 +631,7 @@ Templates:
 		Categories: Placeholder Grass-Water
 		Id: 63
 		Images: placeholder-tiles.png
-		Frames: 55
+		Frames: 56
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -631,7 +641,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 64
 		Images: placeholder-tiles.png
-		Frames: 56
+		Frames: 57
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -641,7 +651,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 65
 		Images: placeholder-tiles.png
-		Frames: 57
+		Frames: 58
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -651,7 +661,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 66
 		Images: placeholder-tiles.png
-		Frames: 58
+		Frames: 59
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -661,7 +671,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 67
 		Images: placeholder-tiles.png
-		Frames: 59
+		Frames: 60
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -671,7 +681,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 68
 		Images: placeholder-tiles.png
-		Frames: 60
+		Frames: 61
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -681,7 +691,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 69
 		Images: placeholder-tiles.png
-		Frames: 61
+		Frames: 62
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -691,7 +701,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 70
 		Images: placeholder-tiles.png
-		Frames: 62
+		Frames: 63
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -701,7 +711,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 71
 		Images: placeholder-tiles.png
-		Frames: 63
+		Frames: 64
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -711,7 +721,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 72
 		Images: placeholder-tiles.png
-		Frames: 64
+		Frames: 65
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -721,7 +731,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 73
 		Images: placeholder-tiles.png
-		Frames: 65
+		Frames: 66
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -731,7 +741,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 74
 		Images: placeholder-tiles.png
-		Frames: 66
+		Frames: 67
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -741,7 +751,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 75
 		Images: placeholder-tiles.png
-		Frames: 67
+		Frames: 68
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -751,7 +761,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 76
 		Images: placeholder-tiles.png
-		Frames: 68
+		Frames: 69
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -761,7 +771,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 77
 		Images: placeholder-tiles.png
-		Frames: 69
+		Frames: 70
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -771,7 +781,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 78
 		Images: placeholder-tiles.png
-		Frames: 70
+		Frames: 71
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -781,7 +791,7 @@ Templates:
 		Categories: Placeholder Dirt-Sand
 		Id: 79
 		Images: placeholder-tiles.png
-		Frames: 71
+		Frames: 72
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -791,7 +801,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 100
 		Images: placeholder-tiles.png
-		Frames: 72
+		Frames: 73
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -802,7 +812,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 101
 		Images: placeholder-tiles.png
-		Frames: 73
+		Frames: 74
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -813,7 +823,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 102
 		Images: placeholder-tiles.png
-		Frames: 74
+		Frames: 75
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -824,7 +834,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 103
 		Images: placeholder-tiles.png
-		Frames: 75
+		Frames: 76
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -835,7 +845,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 104
 		Images: placeholder-tiles.png
-		Frames: 76
+		Frames: 77
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -846,7 +856,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 105
 		Images: placeholder-tiles.png
-		Frames: 77
+		Frames: 78
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -857,7 +867,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 106
 		Images: placeholder-tiles.png
-		Frames: 78
+		Frames: 79
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -868,7 +878,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 107
 		Images: placeholder-tiles.png
-		Frames: 79
+		Frames: 80
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -879,7 +889,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 108
 		Images: placeholder-tiles.png
-		Frames: 80
+		Frames: 81
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -890,7 +900,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 109
 		Images: placeholder-tiles.png
-		Frames: 81
+		Frames: 82
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -901,7 +911,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 110
 		Images: placeholder-tiles.png
-		Frames: 82
+		Frames: 83
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -912,7 +922,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 111
 		Images: placeholder-tiles.png
-		Frames: 83
+		Frames: 84
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -923,7 +933,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 112
 		Images: placeholder-tiles.png
-		Frames: 84
+		Frames: 85
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -934,7 +944,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 113
 		Images: placeholder-tiles.png
-		Frames: 85
+		Frames: 86
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -945,7 +955,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 114
 		Images: placeholder-tiles.png
-		Frames: 86
+		Frames: 87
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -956,7 +966,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 115
 		Images: placeholder-tiles.png
-		Frames: 87
+		Frames: 88
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -967,7 +977,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 116
 		Images: placeholder-tiles.png
-		Frames: 88
+		Frames: 89
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -978,7 +988,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 117
 		Images: placeholder-tiles.png
-		Frames: 89
+		Frames: 90
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -989,7 +999,7 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 118
 		Images: placeholder-tiles.png
-		Frames: 90
+		Frames: 91
 		Size: 1, 1
 		Tiles:
 			0: Clear
@@ -1000,10 +1010,810 @@ Templates:
 		Categories: Placeholder Ramps
 		Id: 119
 		Images: placeholder-tiles.png
-		Frames: 91
+		Frames: 92
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 20
 				MinColor: 4D8331
 				MaxColor: 569036
+	Template@201:
+		Categories: Placeholder Cliffs
+		Id: 201
+		Images: placeholder-tiles.png
+		Frames: 93
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@202:
+		Categories: Placeholder Cliffs
+		Id: 202
+		Images: placeholder-tiles.png
+		Frames: 94
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@203:
+		Categories: Placeholder Cliffs
+		Id: 203
+		Images: placeholder-tiles.png
+		Frames: 95
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@204:
+		Categories: Placeholder Cliffs
+		Id: 204
+		Images: placeholder-tiles.png
+		Frames: 96
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@205:
+		Categories: Placeholder Cliffs
+		Id: 205
+		Images: placeholder-tiles.png
+		Frames: 97
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@206:
+		Categories: Placeholder Cliffs
+		Id: 206
+		Images: placeholder-tiles.png
+		Frames: 98
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@207:
+		Categories: Placeholder Cliffs
+		Id: 207
+		Images: placeholder-tiles.png
+		Frames: 99
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@208:
+		Categories: Placeholder Cliffs
+		Id: 208
+		Images: placeholder-tiles.png
+		Frames: 100
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@209:
+		Categories: Placeholder Cliffs
+		Id: 209
+		Images: placeholder-tiles.png
+		Frames: 101
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@210:
+		Categories: Placeholder Cliffs
+		Id: 210
+		Images: placeholder-tiles.png
+		Frames: 102
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@211:
+		Categories: Placeholder Cliffs
+		Id: 211
+		Images: placeholder-tiles.png
+		Frames: 103
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@212:
+		Categories: Placeholder Cliffs
+		Id: 212
+		Images: placeholder-tiles.png
+		Frames: 104
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@213:
+		Categories: Placeholder Cliffs
+		Id: 213
+		Images: placeholder-tiles.png
+		Frames: 105
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@214:
+		Categories: Placeholder Cliffs
+		Id: 214
+		Images: placeholder-tiles.png
+		Frames: 106
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@215:
+		Categories: Placeholder Cliffs
+		Id: 215
+		Images: placeholder-tiles.png
+		Frames: 107
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@216:
+		Categories: Placeholder Cliffs
+		Id: 216
+		Images: placeholder-tiles.png
+		Frames: 108
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@217:
+		Categories: Placeholder Cliffs
+		Id: 217
+		Images: placeholder-tiles.png
+		Frames: 109
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@218:
+		Categories: Placeholder Cliffs
+		Id: 218
+		Images: placeholder-tiles.png
+		Frames: 110
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@219:
+		Categories: Placeholder Cliffs
+		Id: 219
+		Images: placeholder-tiles.png
+		Frames: 111
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@220:
+		Categories: Placeholder Cliffs
+		Id: 220
+		Images: placeholder-tiles.png
+		Frames: 112
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@221:
+		Categories: Placeholder Cliffs
+		Id: 221
+		Images: placeholder-tiles.png
+		Frames: 113
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@222:
+		Categories: Placeholder Cliffs
+		Id: 222
+		Images: placeholder-tiles.png
+		Frames: 114
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@223:
+		Categories: Placeholder Cliffs
+		Id: 223
+		Images: placeholder-tiles.png
+		Frames: 115
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@224:
+		Categories: Placeholder Cliffs
+		Id: 224
+		Images: placeholder-tiles.png
+		Frames: 116
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@225:
+		Categories: Placeholder Cliffs
+		Id: 225
+		Images: placeholder-tiles.png
+		Frames: 117
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@226:
+		Categories: Placeholder Cliffs
+		Id: 226
+		Images: placeholder-tiles.png
+		Frames: 118
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@227:
+		Categories: Placeholder Cliffs
+		Id: 227
+		Images: placeholder-tiles.png
+		Frames: 119
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@228:
+		Categories: Placeholder Cliffs
+		Id: 228
+		Images: placeholder-tiles.png
+		Frames: 120
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@229:
+		Categories: Placeholder Cliffs
+		Id: 229
+		Images: placeholder-tiles.png
+		Frames: 121
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@230:
+		Categories: Placeholder Cliffs
+		Id: 230
+		Images: placeholder-tiles.png
+		Frames: 122
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@231:
+		Categories: Placeholder Cliffs
+		Id: 231
+		Images: placeholder-tiles.png
+		Frames: 123
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@232:
+		Categories: Placeholder Cliffs
+		Id: 232
+		Images: placeholder-tiles.png
+		Frames: 124
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@233:
+		Categories: Placeholder Cliffs
+		Id: 233
+		Images: placeholder-tiles.png
+		Frames: 125
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@234:
+		Categories: Placeholder Cliffs
+		Id: 234
+		Images: placeholder-tiles.png
+		Frames: 126
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@235:
+		Categories: Placeholder Cliffs
+		Id: 235
+		Images: placeholder-tiles.png
+		Frames: 127
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@236:
+		Categories: Placeholder Cliffs
+		Id: 236
+		Images: placeholder-tiles.png
+		Frames: 128
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@237:
+		Categories: Placeholder Cliffs
+		Id: 237
+		Images: placeholder-tiles.png
+		Frames: 129
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@238:
+		Categories: Placeholder Cliffs
+		Id: 238
+		Images: placeholder-tiles.png
+		Frames: 130
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@239:
+		Categories: Placeholder Cliffs
+		Id: 239
+		Images: placeholder-tiles.png
+		Frames: 131
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@240:
+		Categories: Placeholder Cliffs
+		Id: 240
+		Images: placeholder-tiles.png
+		Frames: 132
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@241:
+		Categories: Placeholder Cliffs
+		Id: 241
+		Images: placeholder-tiles.png
+		Frames: 133
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@242:
+		Categories: Placeholder Cliffs
+		Id: 242
+		Images: placeholder-tiles.png
+		Frames: 134
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@243:
+		Categories: Placeholder Cliffs
+		Id: 243
+		Images: placeholder-tiles.png
+		Frames: 135
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@244:
+		Categories: Placeholder Cliffs
+		Id: 244
+		Images: placeholder-tiles.png
+		Frames: 136
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@245:
+		Categories: Placeholder Cliffs
+		Id: 245
+		Images: placeholder-tiles.png
+		Frames: 137
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@246:
+		Categories: Placeholder Cliffs
+		Id: 246
+		Images: placeholder-tiles.png
+		Frames: 138
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@247:
+		Categories: Placeholder Cliffs
+		Id: 247
+		Images: placeholder-tiles.png
+		Frames: 139
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@248:
+		Categories: Placeholder Cliffs
+		Id: 248
+		Images: placeholder-tiles.png
+		Frames: 140
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@249:
+		Categories: Placeholder Cliffs
+		Id: 249
+		Images: placeholder-tiles.png
+		Frames: 141
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@250:
+		Categories: Placeholder Cliffs
+		Id: 250
+		Images: placeholder-tiles.png
+		Frames: 142
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@251:
+		Categories: Placeholder Cliffs
+		Id: 251
+		Images: placeholder-tiles.png
+		Frames: 143
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@252:
+		Categories: Placeholder Cliffs
+		Id: 252
+		Images: placeholder-tiles.png
+		Frames: 144
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@253:
+		Categories: Placeholder Cliffs
+		Id: 253
+		Images: placeholder-tiles.png
+		Frames: 145
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@254:
+		Categories: Placeholder Cliffs
+		Id: 254
+		Images: placeholder-tiles.png
+		Frames: 146
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@255:
+		Categories: Placeholder Cliffs
+		Id: 255
+		Images: placeholder-tiles.png
+		Frames: 147
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@256:
+		Categories: Placeholder Cliffs
+		Id: 256
+		Images: placeholder-tiles.png
+		Frames: 148
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@257:
+		Categories: Placeholder Cliffs
+		Id: 257
+		Images: placeholder-tiles.png
+		Frames: 149
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@258:
+		Categories: Placeholder Cliffs
+		Id: 258
+		Images: placeholder-tiles.png
+		Frames: 150
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@259:
+		Categories: Placeholder Cliffs
+		Id: 259
+		Images: placeholder-tiles.png
+		Frames: 151
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@260:
+		Categories: Placeholder Cliffs
+		Id: 260
+		Images: placeholder-tiles.png
+		Frames: 152
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@261:
+		Categories: Placeholder Cliffs
+		Id: 261
+		Images: placeholder-tiles.png
+		Frames: 153
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@262:
+		Categories: Placeholder Cliffs
+		Id: 262
+		Images: placeholder-tiles.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@263:
+		Categories: Placeholder Cliffs
+		Id: 263
+		Images: placeholder-tiles.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@264:
+		Categories: Placeholder Cliffs
+		Id: 264
+		Images: placeholder-tiles.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@265:
+		Categories: Placeholder Cliffs
+		Id: 265
+		Images: placeholder-tiles.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@266:
+		Categories: Placeholder Cliffs
+		Id: 266
+		Images: placeholder-tiles.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@267:
+		Categories: Placeholder Cliffs
+		Id: 267
+		Images: placeholder-tiles.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@268:
+		Categories: Placeholder Cliffs
+		Id: 268
+		Images: placeholder-tiles.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@269:
+		Categories: Placeholder Cliffs
+		Id: 269
+		Images: placeholder-tiles.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@270:
+		Categories: Placeholder Cliffs
+		Id: 270
+		Images: placeholder-tiles.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@271:
+		Categories: Placeholder Cliffs
+		Id: 271
+		Images: placeholder-tiles.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@272:
+		Categories: Placeholder Cliffs
+		Id: 272
+		Images: placeholder-tiles.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@273:
+		Categories: Placeholder Cliffs
+		Id: 273
+		Images: placeholder-tiles.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@274:
+		Categories: Placeholder Cliffs
+		Id: 274
+		Images: placeholder-tiles.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@275:
+		Categories: Placeholder Cliffs
+		Id: 275
+		Images: placeholder-tiles.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@276:
+		Categories: Placeholder Cliffs
+		Id: 276
+		Images: placeholder-tiles.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@277:
+		Categories: Placeholder Cliffs
+		Id: 277
+		Images: placeholder-tiles.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@278:
+		Categories: Placeholder Cliffs
+		Id: 278
+		Images: placeholder-tiles.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@279:
+		Categories: Placeholder Cliffs
+		Id: 279
+		Images: placeholder-tiles.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A
+	Template@280:
+		Categories: Placeholder Cliffs
+		Id: 280
+		Images: placeholder-tiles.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 554435
+				MaxColor: 5E4B3A

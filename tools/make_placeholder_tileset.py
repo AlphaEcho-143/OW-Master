@@ -11,6 +11,10 @@ Edge sets are indexed by a 4-bit mask of which neighbours are the "other" terrai
     bit 0 (1) = cell y-1, the up-right edge     bit 1 (2) = cell x+1, the down-right edge
     bit 2 (4) = cell y+1, the down-left edge    bit 3 (8) = cell x-1, the up-left edge
 Template id = set base id + mask, so an autotiler only has to compute the mask.
+
+Cliff walls (ids 200+) are drawn on the HIGH cell: a flat top plus the two walls the camera can see, the down-right
+one (neighbour x+1 is lower by dE steps) and the down-left one (neighbour y+1 is lower by dS steps).
+Template id = WALL_FIRST_ID + dE * (MAX_DIFF + 1) + dS. The editor's elevation tool places them automatically.
 """
 import os
 import re
@@ -37,6 +41,7 @@ COLORS = {
     "pavement": (138, 138, 138),
     "rock": (106, 106, 106),
     "cliff": (90, 72, 56),
+    "rim": (87, 146, 55),
 }
 
 # (name, terrain type, colour key, template id)
@@ -49,6 +54,7 @@ BASE = [
     ("Pavement", "Road", "pavement", 5),
     ("Rock (impassable)", "Impassable", "rock", 6),
     ("Cliff face", "Cliff", "cliff", 7),
+    ("Cliff rim (impassable grass)", "Cliff", "rim", 8),
 ]
 
 # (category, base colour, edge colour, first template id)
@@ -58,6 +64,10 @@ EDGE_SETS = [
     ("Placeholder Grass-Water", "grass", "water", 48),
     ("Placeholder Dirt-Sand", "dirt", "sand", 64),
 ]
+
+WALL_FIRST_ID = 200
+MAX_DIFF = 8
+WALL_TOP_COLOR = "grass"
 
 RAMP_FIRST_ID = 100
 RAMP_COLOR = "grass"
@@ -92,22 +102,27 @@ def diamond_points():
 
 def render(points, fill_fn):
     """points: polygon in cell-origin coordinates. Returns (image, offset) with a hard-edged alpha."""
-    xs = [p[0] for p in points]
-    ys = [p[1] for p in points]
+    return render_layers([(points, fill_fn)])
+
+
+def render_layers(layers):
+    """layers: [(polygon, fill_fn)], drawn in order so later ones cover earlier ones.
+    Returns (image, offset) where offset is the sprite centre relative to the cell origin."""
+    xs = [p[0] for pts, _ in layers for p in pts]
+    ys = [p[1] for pts, _ in layers for p in pts]
     minx, maxx, miny, maxy = int(min(xs)), int(max(xs)), int(min(ys)), int(max(ys))
     w, h = maxx - minx, maxy - miny
-    big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(big)
-    d.polygon([((x - minx) * SS, (y - miny) * SS) for x, y in points], fill=(255, 255, 255, 255))
-    mask = big.resize((w, h), Image.BOX).split()[3].point(lambda a: 255 if a >= 128 else 0)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = img.load()
-    mp = mask.load()
-    for y in range(h):
-        for x in range(w):
-            if mp[x, y]:
-                px[x, y] = fill_fn(x + minx, y + miny) + (255,)
-    # offset of the sprite centre from the cell origin
+    for points, fill_fn in layers:
+        big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(big)
+        d.polygon([((x - minx) * SS, (y - miny) * SS) for x, y in points], fill=(255, 255, 255, 255))
+        mp = big.resize((w, h), Image.BOX).split()[3].point(lambda a: 255 if a >= 128 else 0).load()
+        for y in range(h):
+            for x in range(w):
+                if mp[x, y]:
+                    px[x, y] = fill_fn(x + minx, y + miny) + (255,)
     return img, ((minx + maxx) / 2.0, (miny + maxy) / 2.0)
 
 
@@ -152,6 +167,32 @@ def edge_tile(base, other, mask):
     return render(pts, fill)
 
 
+def wall_tile(de, ds):
+    """Flat top plus a right wall of de steps and a left wall of ds steps, as one sprite."""
+    pts = [(0, -STEP), (TILE_W // 2, 0), (TILE_W // 2, STEP * de), (0, STEP + STEP * de),
+           (0, STEP + STEP * ds), (-TILE_W // 2, STEP * ds), (-TILE_W // 2, 0)]
+    top = checker(COLORS[WALL_TOP_COLOR])
+    right_c = shade(COLORS["cliff"], 1.0)
+    left_c = shade(COLORS["cliff"], 0.72)
+
+    def fill(x, y):
+        px, py = x + 0.5, y + 0.5
+        if abs(px) / (TILE_W / 2.0) + abs(py) / float(STEP) <= 1.0:
+            return top(x, y)
+        if px >= 0:
+            depth = py - (STEP - px / 2.0)  # below the down-right edge of the top
+            base = right_c
+        else:
+            depth = py - (STEP + px / 2.0)  # below the down-left edge of the top
+            base = left_c
+        # a darker line at every height step so the wall reads as stacked levels
+        if depth >= 0 and int(depth) % STEP == STEP - 1:
+            return shade(base, 0.8)
+        return base
+
+    return render(pts, fill)
+
+
 def ramp_tile(heights):
     tl, tr, br, bl = heights
     pts = [(0, -STEP - STEP * tl), (TILE_W // 2, -STEP * tr), (0, STEP - STEP * br), (-TILE_W // 2, -STEP * bl)]
@@ -162,7 +203,19 @@ def ramp_tile(heights):
         y0 = ys[0]
         pts = [(0, y0 - 2), (TILE_W // 2, y0), (0, y0 + 2), (-TILE_W // 2, y0)]
     f = 0.82 + 0.12 * (sum(heights) / 4.0) + (0.10 if (tl + tr) > (bl + br) else 0.0)
-    return render(pts, checker(shade(COLORS[RAMP_COLOR], f)))
+    layers = []
+
+    # Side skirts: where the ramp rises above the flat neighbour on a side the camera can see (down-right and
+    # down-left), that side is a triangular cliff face. Without it there is a hole beside the ramp.
+    if tr > 0 or br > 0:
+        layers.append(([(TILE_W // 2, -STEP * tr), (0, STEP - STEP * br), (0, STEP), (TILE_W // 2, 0)],
+                       lambda x, y: shade(COLORS["cliff"], 1.0)))
+    if br > 0 or bl > 0:
+        layers.append(([(0, STEP - STEP * br), (-TILE_W // 2, -STEP * bl), (-TILE_W // 2, 0), (0, STEP)],
+                       lambda x, y: shade(COLORS["cliff"], 0.72)))
+
+    layers.append((pts, checker(shade(COLORS[RAMP_COLOR], f))))
+    return render_layers(layers)
 
 
 def main():
@@ -188,14 +241,28 @@ def main():
         add(ramp_tile(heights), id=RAMP_FIRST_ID + i, category="Placeholder Ramps", terrain="Clear",
             color=shade(COLORS[RAMP_COLOR], 0.9), name="Ramp %d" % (i + 1), ramp=i + 1)
 
-    # Lay frames out on a grid; each cell is 64 x 64 so every frame fits
+    small_count = len(frames)
+    for de in range(MAX_DIFF + 1):
+        for ds in range(MAX_DIFF + 1):
+            if de == 0 and ds == 0:
+                continue
+            add(wall_tile(de, ds), id=WALL_FIRST_ID + de * (MAX_DIFF + 1) + ds, category="Placeholder Cliffs",
+                terrain="Cliff", color=COLORS["cliff"], name="Cliff wall %d,%d" % (de, ds))
+
+    # Lay frames out on a grid. The first block is 64 x 64 cells; the cliff walls are taller, so they get 64 x 160 cells
     cols = 16
     cell = 64
-    rows = (len(frames) + cols - 1) // cols
-    sheet = Image.new("RGBA", (cols * cell, rows * cell), (0, 0, 0, 0))
+    tall = 30 + STEP * MAX_DIFF + 10
+    rows = (small_count + cols - 1) // cols
+    tall_rows = (len(frames) - small_count + cols - 1) // cols
+    sheet = Image.new("RGBA", (cols * cell, rows * cell + tall_rows * tall), (0, 0, 0, 0))
     info = PngInfo()
     for i, (img, off) in enumerate(frames):
-        x, y = (i % cols) * cell, (i // cols) * cell
+        if i < small_count:
+            x, y = (i % cols) * cell, (i // cols) * cell
+        else:
+            j = i - small_count
+            x, y = (j % cols) * cell, rows * cell + (j // cols) * tall
         sheet.paste(img, (x, y))
         info.add_text("Frame[%d]" % i, "%d,%d,%d,%d;%s,%s" % (x, y, img.width, img.height, off[0], off[1]))
     os.makedirs(os.path.dirname(SHEET), exist_ok=True)
@@ -207,7 +274,7 @@ def main():
     terrain_block = m.group(1)
 
     categories = ["Placeholder Base", "Placeholder Grass-Dirt", "Placeholder Grass-Sand",
-                  "Placeholder Grass-Water", "Placeholder Dirt-Sand", "Placeholder Ramps"]
+                  "Placeholder Grass-Water", "Placeholder Dirt-Sand", "Placeholder Ramps", "Placeholder Cliffs"]
     out = ["General:",
            "\tName: Placeholder",
            "\tId: PLACEHOLDER",

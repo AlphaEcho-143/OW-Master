@@ -15,29 +15,34 @@ using OpenRA.Mods.Common.Traits;
 
 namespace OpenRA.Mods.Common.Widgets
 {
-	/// <summary>Paints terrain height: raise or lower cells by one step, or level them to the height under the first click.</summary>
+	/// <summary>
+	/// Paints terrain height (raise, lower, level to the first click, or set a plateau to a chosen height),
+	/// and places ramps. Cliff walls are added around height changes when auto cliffs is on.
+	/// </summary>
 	public sealed class EditorHeightBrush : IEditorBrush
 	{
 		public readonly BrushMode Mode;
 
 		readonly EditorViewportControllerWidget editorWidget;
 		readonly WorldRenderer worldRenderer;
+		readonly World world;
 		readonly Map map;
 		readonly EditorActionManager editorActionManager;
 		readonly EditorSelectionLayer selectionLayer;
 
 		// A stroke is everything done between pressing and releasing the button, and is one undo step.
-		HeightStrokeEditorAction stroke;
+		ElevationStrokeEditorAction stroke;
 		readonly HashSet<CPos> touched = new();
 		bool painting;
 		CPos? lastCell;
-		byte levelHeight;
+		byte targetHeight;
 
 		public EditorHeightBrush(EditorViewportControllerWidget editorWidget, BrushMode mode, WorldRenderer wr)
 		{
 			this.editorWidget = editorWidget;
 			Mode = mode;
 			worldRenderer = wr;
+			world = wr.World;
 			map = wr.World.Map;
 			editorActionManager = wr.World.WorldActor.Trait<EditorActionManager>();
 			selectionLayer = wr.World.WorldActor.TraitOrDefault<EditorSelectionLayer>();
@@ -76,7 +81,11 @@ namespace OpenRA.Mods.Common.Widgets
 				stroke = null;
 				lastCell = null;
 				touched.Clear();
-				levelHeight = map.Height.Contains(cell) ? map.Height[cell] : (byte)0;
+
+				// Level copies the height under the first click, Plateau uses the height chosen in the brush options
+				targetHeight = Mode == BrushMode.Plateau
+					? (byte)EditorBrushOptions.Level
+					: map.Height.Contains(cell) ? map.Height[cell] : (byte)0;
 			}
 			else if (mi.Event == MouseInputEvent.Up)
 			{
@@ -98,37 +107,95 @@ namespace OpenRA.Mods.Common.Widgets
 			var from = lastCell ?? cell;
 			lastCell = cell;
 
-			var changes = new List<(CPos Cell, byte Old, byte New)>();
+			var painted = new List<CPos>();
 			foreach (var c in EditorBrushOptions.CellsOnLine(from, cell))
-			{
 				foreach (var p in EditorBrushOptions.CellsAround(c))
-				{
-					if (!map.Height.Contains(p) || !touched.Add(p))
-						continue;
+					if (map.Height.Contains(p) && touched.Add(p))
+						painted.Add(p);
 
-					var old = map.Height[p];
-					var target = Mode switch
-					{
-						BrushMode.Raise => (byte)(old + 1).Clamp(0, map.Grid.MaximumTerrainHeight),
-						BrushMode.Lower => (byte)(old - 1).Clamp(0, map.Grid.MaximumTerrainHeight),
-						_ => levelHeight,
-					};
-
-					if (target != old)
-						changes.Add((p, old, target));
-				}
-			}
-
-			if (changes.Count == 0)
+			if (painted.Count == 0)
 				return;
 
+			var changes = Mode == BrushMode.Ramp ? RampChanges(painted) : HeightChanges(painted);
+			if (changes.Count > 0)
+				Record(changes);
+
+			// Cliffs are worked out from the heights as they are now, after the changes above were applied
+			if (EditorBrushOptions.AutoCliffs && (changes.Count > 0 || Mode == BrushMode.Ramp))
+			{
+				var cliffs = new List<ElevationChange>();
+				foreach (var (c, t) in EditorElevation.CliffFixups(world, painted))
+					cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, 0), map.Height[c], map.Height[c]));
+
+				if (cliffs.Count > 0)
+					Record(cliffs);
+			}
+		}
+
+		List<ElevationChange> HeightChanges(List<CPos> painted)
+		{
+			var changes = new List<ElevationChange>();
+			foreach (var p in painted)
+			{
+				var old = map.Height[p];
+				var target = Mode switch
+				{
+					BrushMode.Raise => (byte)(old + 1).Clamp(0, map.Grid.MaximumTerrainHeight),
+					BrushMode.Lower => (byte)(old - 1).Clamp(0, map.Grid.MaximumTerrainHeight),
+					_ => targetHeight,
+				};
+
+				if (target != old)
+					changes.Add(new ElevationChange(p, map.Tiles[p], map.Tiles[p], old, target));
+			}
+
+			return changes;
+		}
+
+		List<ElevationChange> RampChanges(List<CPos> painted)
+		{
+			var changes = new List<ElevationChange>();
+			var rule = EditorElevation.ActiveRule(world);
+			if (rule == null)
+			{
+				editorWidget.SetTooltip("This tileset has no EditorElevationRule, so there are no ramps to place.");
+				return changes;
+			}
+
+			var misses = 0;
+			foreach (var p in painted)
+			{
+				var current = map.Tiles[p];
+				var ramp = EditorElevation.RampFor(world, rule, p);
+				if (ramp != null)
+				{
+					if (current.Type != ramp.Value)
+						changes.Add(new ElevationChange(p, current, new TerrainTile(ramp.Value, 0), map.Height[p], map.Height[p]));
+				}
+				else if (EditorElevation.IsRamp(rule, current.Type))
+				{
+					// Nothing is higher beside it any more, so turn the ramp back into flat ground
+					changes.Add(new ElevationChange(p, current, new TerrainTile(rule.Base, 0), map.Height[p], map.Height[p]));
+				}
+				else
+					misses++;
+			}
+
+			if (misses > 0 && changes.Count == 0)
+				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a low cell that has a neighbour exactly one step higher.");
+
+			return changes;
+		}
+
+		void Record(List<ElevationChange> changes)
+		{
 			if (stroke == null)
 			{
-				stroke = new HeightStrokeEditorAction(map, Mode, changes);
+				stroke = new ElevationStrokeEditorAction(map, Mode);
 				editorActionManager.Add(stroke);
 			}
-			else
-				stroke.Extend(changes);
+
+			stroke.Extend(changes);
 		}
 
 		void SetFootprint(CPos cell)
@@ -146,19 +213,38 @@ namespace OpenRA.Mods.Common.Widgets
 		}
 	}
 
-	sealed class HeightStrokeEditorAction : IEditorAction
+	readonly struct ElevationChange
+	{
+		public readonly CPos Cell;
+		public readonly TerrainTile OldTile;
+		public readonly TerrainTile NewTile;
+		public readonly byte OldHeight;
+		public readonly byte NewHeight;
+
+		public ElevationChange(CPos cell, TerrainTile oldTile, TerrainTile newTile, byte oldHeight, byte newHeight)
+		{
+			Cell = cell;
+			OldTile = oldTile;
+			NewTile = newTile;
+			OldHeight = oldHeight;
+			NewHeight = newHeight;
+		}
+	}
+
+	// One undo step for a whole stroke: every height and tile change, in order. A cell can appear more than once
+	// (its height changes, then a cliff tile is placed on it), so undo walks the list backwards.
+	sealed class ElevationStrokeEditorAction : IEditorAction
 	{
 		readonly Map map;
 		readonly BrushMode mode;
-		readonly List<(CPos Cell, byte Old, byte New)> changes;
+		readonly List<ElevationChange> changes = new();
 
-		public string Text => $"{mode} terrain height ({changes.Count} cells)";
+		public string Text => $"{mode} terrain ({changes.Count} changes)";
 
-		public HeightStrokeEditorAction(Map map, BrushMode mode, List<(CPos Cell, byte Old, byte New)> changes)
+		public ElevationStrokeEditorAction(Map map, BrushMode mode)
 		{
 			this.map = map;
 			this.mode = mode;
-			this.changes = new List<(CPos, byte, byte)>(changes);
 		}
 
 		public void Execute()
@@ -166,25 +252,34 @@ namespace OpenRA.Mods.Common.Widgets
 			Do();
 		}
 
-		// Called while the stroke continues; the new cells are applied immediately.
-		public void Extend(List<(CPos Cell, byte Old, byte New)> more)
+		// Called while the stroke continues; the new changes are applied immediately.
+		public void Extend(List<ElevationChange> more)
 		{
 			foreach (var c in more)
-				map.Height[c.Cell] = c.New;
+				Apply(c);
 
 			changes.AddRange(more);
+		}
+
+		void Apply(ElevationChange c)
+		{
+			map.Tiles[c.Cell] = c.NewTile;
+			map.Height[c.Cell] = c.NewHeight;
 		}
 
 		public void Do()
 		{
 			foreach (var c in changes)
-				map.Height[c.Cell] = c.New;
+				Apply(c);
 		}
 
 		public void Undo()
 		{
 			for (var i = changes.Count - 1; i >= 0; i--)
-				map.Height[changes[i].Cell] = changes[i].Old;
+			{
+				map.Tiles[changes[i].Cell] = changes[i].OldTile;
+				map.Height[changes[i].Cell] = changes[i].OldHeight;
+			}
 		}
 	}
 }

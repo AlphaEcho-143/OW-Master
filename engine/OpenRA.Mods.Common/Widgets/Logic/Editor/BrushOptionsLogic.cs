@@ -44,6 +44,16 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			SetupMode(widget, "MODE_RAISE", BrushMode.Raise);
 			SetupMode(widget, "MODE_LOWER", BrushMode.Lower);
 			SetupMode(widget, "MODE_LEVEL", BrushMode.Level);
+			SetupMode(widget, "MODE_PLATEAU", BrushMode.Plateau);
+			SetupMode(widget, "MODE_RAMP", BrushMode.Ramp);
+
+			widget.Get<LabelWidget>("LEVEL_VALUE").GetText = () => EditorBrushOptions.Level.ToString();
+			widget.Get<ButtonWidget>("LEVEL_DOWN").OnClick = () => EditorBrushOptions.ChangeLevel(-1);
+			widget.Get<ButtonWidget>("LEVEL_UP").OnClick = () => EditorBrushOptions.ChangeLevel(1);
+
+			var autoCliffs = widget.Get<ButtonWidget>("AUTO_CLIFFS");
+			autoCliffs.IsHighlighted = () => EditorBrushOptions.AutoCliffs;
+			autoCliffs.OnClick = () => EditorBrushOptions.AutoCliffs ^= true;
 		}
 
 		static void SetupShape(Widget widget, string id, BrushShape shape)

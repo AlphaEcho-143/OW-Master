@@ -16,18 +16,30 @@ namespace OpenRA.Mods.Common.Widgets
 {
 	public enum BrushShape { Square, Circle, Diamond }
 
-	public enum BrushMode { Terrain, Raise, Lower, Level }
+	public enum BrushMode { Terrain, Raise, Lower, Level, Plateau, Ramp }
 
 	/// <summary>Brush settings shared by the tile and height brushes and the editor's brush options panel.</summary>
 	public static class EditorBrushOptions
 	{
 		public const int MaxSize = 15;
+		public const int MaxLevel = 8;
 
 		public static int Size { get; private set; } = 1;
 		public static BrushShape Shape = BrushShape.Square;
 
 		/// <summary>When on, the tile brush swaps in edge tiles where terrains meet (needs EditorAutoTileRule entries).</summary>
 		public static bool AutoEdges = true;
+
+		/// <summary>When on, height changes get cliff wall tiles placed around them (needs an EditorElevationRule).</summary>
+		public static bool AutoCliffs = true;
+
+		/// <summary>The height, in steps, that the Plateau brush sets cells to.</summary>
+		public static int Level { get; private set; } = 1;
+
+		public static void ChangeLevel(int delta)
+		{
+			Level = (Level + delta).Clamp(0, MaxLevel);
+		}
 
 		public static void ChangeSize(int delta)
 		{

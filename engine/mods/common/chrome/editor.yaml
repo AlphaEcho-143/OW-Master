@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 588
+					Height: WINDOW_BOTTOM - 638
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -400,9 +400,9 @@ Container@EDITOR_WORLD_ROOT:
 				Background@BRUSH_BG:
 					Logic: BrushOptionsLogic
 					X: WINDOW_RIGHT - 320
-					Y: WINDOW_BOTTOM - 222
+					Y: WINDOW_BOTTOM - 272
 					Width: 310
-					Height: 130
+					Height: 180
 					Children:
 						Label@SIZE_LABEL:
 							X: 10
@@ -498,20 +498,70 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 22
 							Text: Level
 							Font: TinyBold
-						Label@EDGES_LABEL:
-							X: 10
+						Button@MODE_PLATEAU:
+							X: 66
 							Y: 92
+							Width: 54
+							Height: 22
+							Text: Plateau
+							Font: TinyBold
+						Button@MODE_RAMP:
+							X: 124
+							Y: 92
+							Width: 54
+							Height: 22
+							Text: Ramp
+							Font: TinyBold
+						Label@LEVEL_LABEL:
+							X: 10
+							Y: 120
 							Width: 52
 							Height: 22
-							Text: Edges:
+							Text: Height:
+							Align: Right
+							Font: TinyBold
+						Button@LEVEL_DOWN:
+							X: 66
+							Y: 120
+							Width: 26
+							Height: 22
+							Text: -
+							Font: TinyBold
+						Label@LEVEL_VALUE:
+							X: 96
+							Y: 120
+							Width: 40
+							Height: 22
+							Align: Center
+							Font: Bold
+						Button@LEVEL_UP:
+							X: 140
+							Y: 120
+							Width: 26
+							Height: 22
+							Text: +
+							Font: TinyBold
+						Label@AUTO_LABEL:
+							X: 10
+							Y: 148
+							Width: 52
+							Height: 22
+							Text: Auto:
 							Align: Right
 							Font: TinyBold
 						Button@AUTO_EDGES:
 							X: 66
-							Y: 92
-							Width: 110
+							Y: 148
+							Width: 100
 							Height: 22
-							Text: Auto edges
+							Text: Edges
+							Font: TinyBold
+						Button@AUTO_CLIFFS:
+							X: 170
+							Y: 148
+							Width: 100
+							Height: 22
+							Text: Cliffs
 							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false
