@@ -22,7 +22,7 @@ namespace OpenRA.Mods.Common.Widgets
 	public static class EditorBrushOptions
 	{
 		public const int MaxSize = 15;
-		public const int MaxLevel = 8;
+		public const int MaxLevel = 16;
 
 		public static int Size { get; private set; } = 1;
 		public static BrushShape Shape = BrushShape.Square;

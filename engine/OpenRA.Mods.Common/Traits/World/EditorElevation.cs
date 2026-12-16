@@ -18,8 +18,9 @@ namespace OpenRA.Mods.Common.Traits
 {
 	[TraitLocation(SystemActors.EditorWorld)]
 	[Desc("Describes the cliff and ramp templates the map editor's elevation tools place for one tileset. Attach to EditorWorld.",
-		"Cliff faces are not tiles: the CliffFaceRenderer world trait draws them from the cell heights. A cell that is higher than",
-		"any of its four neighbours gets the flat, impassable Rim tile, so the top edge of a cliff blocks movement on every side.",
+		"Cliff faces are not tiles: the CliffFaceRenderer world trait draws them from the cell heights. A cliff is a height difference",
+		"between neighbouring cells that is a multiple of CliffSteps; any other difference is smoothed into a slope of ramps.",
+		"A cell that is a cliff-height above any of its four neighbours gets the flat, impassable Rim tile.",
 		"Ramps are the 20 plain ramp tiles, the flat cell lifted by the ramp's corner heights.")]
 	public class EditorElevationRuleInfo : TraitInfo
 	{
@@ -34,6 +35,10 @@ namespace OpenRA.Mods.Common.Traits
 
 		[Desc("Template id of the first of the 20 ramp tiles (ramp type 1). Ramp type n is RampSet + n - 1.")]
 		public readonly ushort RampSet = 0;
+
+		[Desc("Cliffs come in multiples of this many height steps. A difference of one step between neighbouring cells is a slope,",
+			"and any other difference that isn't a multiple of this is smoothed into a stepped slope by the height brushes.")]
+		public readonly int CliffSteps = 5;
 
 		public override object Create(ActorInitializer init) { return new EditorElevationRule(this); }
 	}
@@ -62,6 +67,8 @@ namespace OpenRA.Mods.Common.Traits
 		{
 			new(-1, -1), new(0, -1), new(1, -1), new(-1, 0), new(1, 0), new(-1, 1), new(0, 1), new(1, 1),
 		};
+
+		static readonly (int X, int Y)[] Diagonals = { (-1, -1), (1, -1), (1, 1), (-1, 1) };
 
 		// Corner heights (top, right, bottom, left) in steps for ramp types 1-20, matching the engine's ramp table
 		static readonly int[][] RampCorners =
@@ -170,10 +177,11 @@ namespace OpenRA.Mods.Common.Traits
 		/// <summary>
 		/// Works out which cells around the changed ones need a different cliff or ramp tile, from the heights currently on
 		/// the map. Ramps the tools placed are re-fitted to the heights around them (and flattened if nothing is higher
-		/// beside them any more); ramps of other shapes are left alone. Cells that hold some other terrain are only
-		/// replaced where a cliff is needed.
+		/// beside them any more); ramps of other shapes are left alone. With autoRamps, plain and rim cells that have a
+		/// neighbour one step higher get a ramp too, so a smoothed hill is ramped without the Ramp brush. Cells that hold
+		/// some other terrain are only replaced where a cliff is needed.
 		/// </summary>
-		public static List<(CPos Cell, ushort Template)> CliffFixups(World world, IEnumerable<CPos> changed)
+		public static List<(CPos Cell, ushort Template)> CliffFixups(World world, IEnumerable<CPos> changed, bool autoRamps = false)
 		{
 			var map = world.Map;
 			var rule = ActiveRule(world);
@@ -200,10 +208,14 @@ namespace OpenRA.Mods.Common.Traits
 					continue;
 
 				var current = map.Tiles[c].Type;
-				if (!IsManagedRamp(rule, current))
+				var managed = IsManagedRamp(rule, current);
+				if (!managed && !(autoRamps && (current == rule.Base || current == rule.Rim)))
 					continue;
 
 				var fit = RampFor(world, rule, c);
+				if (fit == null && !managed)
+					continue;
+
 				var target = fit ?? rule.Base;
 				if (target != current)
 					pending[c] = target;
@@ -238,7 +250,7 @@ namespace OpenRA.Mods.Common.Traits
 				var dN = Drop(map, rule, TileAt, c, h, North);
 
 				ushort target;
-				if (dE > 0 || dS > 0 || dW > 0 || dN > 0)
+				if (dE >= 2 || dS >= 2 || dW >= 2 || dN >= 2)
 					target = rule.Rim;
 				else if (IsCliffTile(rule, current))
 					target = rule.Base;
@@ -253,6 +265,130 @@ namespace OpenRA.Mods.Common.Traits
 			foreach (var kv in pending)
 				if (map.Tiles[kv.Key].Type != kv.Value)
 					result.Add((kv.Key, kv.Value));
+
+			return result;
+		}
+
+		/// <summary>
+		/// Makes the heights around the changed cells follow the cliff rule: two neighbouring cells differ by nothing, by one
+		/// step (a slope), or by a multiple of the rule's CliffSteps (a cliff). Where they differ by anything else, the
+		/// lower cell is raised, which grows a stepped skirt of one-step slopes around the feature, and the new cells are
+		/// checked in turn. A cell that would sit in a one-cell valley, which no ramp shape can fit, is raised too, and so is
+		/// a cell on a diagonal slope: one whose diagonal neighbour is two steps higher with both cells between them one
+		/// step higher. Its corner would stop one step short of the corner the other three cells share, which shows as
+		/// a sliver of cliff face. Raising it until the ground is flat is what makes the slope close up cleanly.
+		/// Heights only ever go up, so this always ends. Returns the new heights of the cells that changed.
+		/// </summary>
+		public static List<(CPos Cell, byte Height)> SmoothHeights(World world, IEnumerable<CPos> changed)
+		{
+			var result = new List<(CPos, byte)>();
+			var map = world.Map;
+			var rule = ActiveRule(world);
+			if (rule == null || rule.CliffSteps < 2)
+				return result;
+
+			var step = rule.CliffSteps;
+			var max = (int)map.Grid.MaximumTerrainHeight;
+			var heights = new Dictionary<CPos, int>();
+			int HeightAt(CPos c) => heights.TryGetValue(c, out var v) ? v : map.Height[c];
+
+			var queue = new Queue<CPos>();
+			var queued = new HashSet<CPos>();
+			void Enqueue(CPos c)
+			{
+				if (map.Height.Contains(c) && queued.Add(c))
+					queue.Enqueue(c);
+			}
+
+			foreach (var c in changed)
+			{
+				Enqueue(c);
+				foreach (var r in Ring)
+					Enqueue(c + r);
+			}
+
+			bool Up(CPos origin, int h, int dx, int dy)
+			{
+				var n = new CPos(origin.X + dx, origin.Y + dy);
+				return map.Height.Contains(n) && HeightAt(n) == h + 1;
+			}
+
+			var budget = 200000;
+			while (queue.Count > 0 && budget-- > 0)
+			{
+				var c = queue.Dequeue();
+				queued.Remove(c);
+
+				var start = HeightAt(c);
+				var h = start;
+				var settled = false;
+				while (!settled)
+				{
+					settled = true;
+					foreach (var d in Neighbours)
+					{
+						var n = c + d;
+						if (!map.Height.Contains(n))
+							continue;
+
+						var diff = HeightAt(n) - h;
+						if (diff <= 1 || diff % step == 0)
+							continue;
+
+						// Keep the cliff part of the difference and smooth the rest, starting from this cell
+						var need = diff < step ? HeightAt(n) - 1 : HeightAt(n) - step * (diff / step);
+						if (need > h)
+						{
+							h = need;
+							settled = false;
+						}
+					}
+
+					// A cell with a higher neighbour on opposite sides has all four corners raised, which no ramp can do
+					if (settled && h < max)
+					{
+						var n0 = Up(c, h, 0, -1);
+						var e0 = Up(c, h, 1, 0);
+						var s0 = Up(c, h, 0, 1);
+						var w0 = Up(c, h, -1, 0);
+						var top = n0 || w0 || Up(c, h, -1, -1);
+						var right = n0 || e0 || Up(c, h, 1, -1);
+						var bottom = e0 || s0 || Up(c, h, 1, 1);
+						var left = s0 || w0 || Up(c, h, -1, 1);
+						if (top && right && bottom && left)
+						{
+							h++;
+							settled = false;
+						}
+					}
+
+					// A diagonal neighbour two steps up, with both cells between the two one step up, leaves this cell a step short
+					if (settled && h < max)
+					{
+						foreach (var (ox, oy) in Diagonals)
+						{
+							var diagonal = new CPos(c.X + ox, c.Y + oy);
+							if (map.Height.Contains(diagonal) && HeightAt(diagonal) == h + 2 && Up(c, h, ox, 0) && Up(c, h, 0, oy))
+							{
+								h++;
+								settled = false;
+								break;
+							}
+						}
+					}
+				}
+
+				if (h != start)
+				{
+					heights[c] = h;
+					foreach (var r in Ring)
+						Enqueue(c + r);
+				}
+			}
+
+			foreach (var kv in heights)
+				if (kv.Value != map.Height[kv.Key])
+					result.Add((kv.Key, (byte)kv.Value));
 
 			return result;
 		}

@@ -10,6 +10,10 @@
 	TerrainRenderer:
 	CliffFaceRenderer:
 		Tilesets: PLACEHOLDER
+		EastTexture: cliff-east.png
+		SouthTexture: cliff-south.png
+		TextureCells: 4
+		TextureSteps: 5
 	ResourceRenderer:
 		ResourceTypes:
 			Ore:
@@ -433,6 +437,7 @@ EditorWorld:
 		Base: 0
 		Rim: 8
 		RampSet: 100
+		CliffSteps: 5
 	EditorMarkerOverlay@START:
 		Actors: mpspawn
 		Label: Start

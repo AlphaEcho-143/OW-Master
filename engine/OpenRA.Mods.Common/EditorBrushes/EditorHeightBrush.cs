@@ -17,7 +17,9 @@ namespace OpenRA.Mods.Common.Widgets
 {
 	/// <summary>
 	/// Paints terrain height (raise, lower, level to the first click, or set a plateau to a chosen height),
-	/// and places ramps. Cliff walls are added around height changes when auto cliffs is on.
+	/// and places ramps. With auto cliffs on, height differences that are not a cliff (a multiple of the rule's CliffSteps)
+	/// are smoothed into ramped slopes, and the cells along a cliff get the impassable rim tile. The Ramp brush smooths
+	/// too, before it fits ramps: a cell a step too low on a diagonal slope is raised until the ground around it is flat.
 	/// </summary>
 	public sealed class EditorHeightBrush : IEditorBrush
 	{
@@ -116,20 +118,47 @@ namespace OpenRA.Mods.Common.Widgets
 			if (painted.Count == 0)
 				return;
 
+			var autoCliffs = EditorBrushOptions.AutoCliffs;
+			var affected = new List<CPos>(painted);
+
+			// The Ramp brush smooths before it fits ramps, so cells that are a step too low are raised first and then get their ramp
+			if (Mode == BrushMode.Ramp && autoCliffs)
+				SmoothHeights(painted, affected);
+
 			var changes = Mode == BrushMode.Ramp ? RampChanges(painted) : HeightChanges(painted);
 			if (changes.Count > 0)
 				Record(changes);
 
-			// Cliffs are worked out from the heights as they are now, after the changes above were applied
-			if (EditorBrushOptions.AutoCliffs && (changes.Count > 0 || Mode == BrushMode.Ramp))
+			// Cliffs and slopes are worked out from the heights as they are now, after the changes above were applied
+			if (autoCliffs && (changes.Count > 0 || Mode == BrushMode.Ramp))
 			{
+				// A height that is neither a slope nor a cliff is smoothed: the lower cells are raised in a stepped skirt
+				if (Mode != BrushMode.Ramp)
+					SmoothHeights(painted, affected);
+
 				var cliffs = new List<ElevationChange>();
-				foreach (var (c, t) in EditorElevation.CliffFixups(world, painted))
+				foreach (var (c, t) in EditorElevation.CliffFixups(world, affected, true))
 					cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, 0), map.Height[c], map.Height[c]));
 
 				if (cliffs.Count > 0)
 					Record(cliffs);
 			}
+		}
+
+		// Raises the cells around the painted ones until the heights follow the cliff rule, and adds them to affected
+		void SmoothHeights(List<CPos> painted, List<CPos> affected)
+		{
+			var smoothing = new List<ElevationChange>();
+			foreach (var (c, h) in EditorElevation.SmoothHeights(world, painted))
+				smoothing.Add(new ElevationChange(c, map.Tiles[c], map.Tiles[c], map.Height[c], h));
+
+			if (smoothing.Count == 0)
+				return;
+
+			Log.Write("debug", $"Editor {Mode} brush: smoothing raised {smoothing.Count} cells");
+			Record(smoothing);
+			foreach (var sc in smoothing)
+				affected.Add(sc.Cell);
 		}
 
 		List<ElevationChange> HeightChanges(List<CPos> painted)
