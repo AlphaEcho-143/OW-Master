@@ -84,6 +84,16 @@ LEGACY_RAMP_DROP_COUNT = 160
 RAMP_FIRST_ID = 100
 RAMP_COLOR = "grass"
 
+# Ramps in the other walkable terrains: (colour key, terrain type, first template id). The elevation tools keep the
+# terrain of a cell when they ramp it, and painting a terrain over a ramp swaps in that terrain's ramp of the same shape.
+# world.yaml lists the same ids under RampVariants, keyed by the plain terrain's template id. Water, rock, cliff and rim have none.
+RAMP_VARIANTS = [
+    ("dirt", "Clear", 120),
+    ("sand", "Clear", 140),
+    ("rough", "Rough", 160),
+    ("pavement", "Road", 180),
+]
+
 # Corner heights (tl, tr, br, bl) in height steps for ramp types 1-20, from OpenRA's MapGrid ramp table
 RAMPS = [
     (0, 1, 1, 0), (0, 0, 1, 1), (1, 0, 0, 1), (1, 1, 0, 0),
@@ -194,7 +204,7 @@ def edge_tile(base, other, mask):
     return render(pts, fill)
 
 
-def ramp_tile(heights):
+def ramp_tile(heights, color_key=RAMP_COLOR):
     tl, tr, br, bl = heights
     pts = [(0, -STEP - STEP * tl), (TILE_W // 2, -STEP * tr), (0, STEP - STEP * br), (-TILE_W // 2, -STEP * bl)]
     ys = [q[1] for q in pts]
@@ -238,7 +248,7 @@ def ramp_tile(heights):
                 return best
         return flat_z(x, y)
 
-    return render_layers([(pts, checker(shade(COLORS[RAMP_COLOR], f)), surface_z)])
+    return render_layers([(pts, checker(shade(COLORS[color_key], f)), surface_z)])
 
 
 def main():
@@ -263,6 +273,12 @@ def main():
     for i, heights in enumerate(RAMPS):
         add(ramp_tile(heights), id=RAMP_FIRST_ID + i, category="Placeholder Ramps", terrain="Clear",
             color=shade(COLORS[RAMP_COLOR], 0.9), name="Ramp %d" % (i + 1), ramp=i + 1)
+
+    # Ramps in the other terrains, hidden from the picker (empty category): the tools and the paint brush place them
+    for ckey, terrain, first in RAMP_VARIANTS:
+        for i, heights in enumerate(RAMPS):
+            add(ramp_tile(heights, ckey), id=first + i, category="", terrain=terrain,
+                color=shade(COLORS[ckey], 0.9), name="%s ramp %d" % (ckey.capitalize(), i + 1), ramp=i + 1)
 
     # Hidden aliases for maps made with the old tiles: same frame as the rim (a flat impassable tile), or as the
     # plain ramp of that type

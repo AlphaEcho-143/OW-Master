@@ -18,8 +18,9 @@ namespace OpenRA.Mods.Common.Widgets
 	/// <summary>
 	/// Paints terrain height (raise, lower, level to the first click, or set a plateau to a chosen height),
 	/// and places ramps. With auto cliffs on, height differences that are not a cliff (a multiple of the rule's CliffSteps)
-	/// are smoothed into ramped slopes, and the cells along a cliff get the impassable rim tile. The Ramp brush smooths
+	/// are smoothed into ramped slopes, and the cells along a cliff get the impassable rim tile. The Smoother brush smooths
 	/// too, before it fits ramps: a cell a step too low on a diagonal slope is raised until the ground around it is flat.
+	/// The Ramp tool is a line: drag from one point to another and the ground between them is stepped and ramped to join them.
 	/// </summary>
 	public sealed class EditorHeightBrush : IEditorBrush
 	{
@@ -38,6 +39,9 @@ namespace OpenRA.Mods.Common.Widgets
 		bool painting;
 		CPos? lastCell;
 		byte targetHeight;
+
+		// Where the Ramp tool's drag began, while it is being dragged
+		CPos? rampStart;
 
 		public EditorHeightBrush(EditorViewportControllerWidget editorWidget, BrushMode mode, WorldRenderer wr)
 		{
@@ -60,13 +64,24 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			var cell = worldRenderer.Viewport.ViewToWorld(mi.Location);
-			if (mi.Event == MouseInputEvent.Move || mi.Event == MouseInputEvent.Down)
+
+			// While a ramp is being dragged the footprint shows the whole corridor instead of the cells under the cursor
+			if ((mi.Event == MouseInputEvent.Move || mi.Event == MouseInputEvent.Down) && rampStart == null)
 				SetFootprint(cell);
 
 			if (mi.Button == MouseButton.Right)
 			{
 				if (mi.Event == MouseInputEvent.Up)
 				{
+					// Right-click during a ramp drag only cancels the drag
+					if (rampStart != null)
+					{
+						rampStart = null;
+						SetFootprint(cell);
+						editorWidget.SetTooltip(null);
+						return true;
+					}
+
 					editorWidget.ClearBrush();
 					return true;
 				}
@@ -76,6 +91,9 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if (mi.Button != MouseButton.Left)
 				return false;
+
+			if (Mode == BrushMode.Ramp)
+				return HandleRampInput(mi, cell);
 
 			if (mi.Event == MouseInputEvent.Down)
 			{
@@ -121,19 +139,19 @@ namespace OpenRA.Mods.Common.Widgets
 			var autoCliffs = EditorBrushOptions.AutoCliffs;
 			var affected = new List<CPos>(painted);
 
-			// The Ramp brush smooths before it fits ramps, so cells that are a step too low are raised first and then get their ramp
-			if (Mode == BrushMode.Ramp && autoCliffs)
+			// The Smoother smooths before it fits ramps, so cells that are a step too low are raised first and then get their ramp
+			if (Mode == BrushMode.Smooth && autoCliffs)
 				SmoothHeights(painted, affected);
 
-			var changes = Mode == BrushMode.Ramp ? RampChanges(painted) : HeightChanges(painted);
+			var changes = Mode == BrushMode.Smooth ? RampChanges(painted) : HeightChanges(painted);
 			if (changes.Count > 0)
 				Record(changes);
 
 			// Cliffs and slopes are worked out from the heights as they are now, after the changes above were applied
-			if (autoCliffs && (changes.Count > 0 || Mode == BrushMode.Ramp))
+			if (autoCliffs && (changes.Count > 0 || Mode == BrushMode.Smooth))
 			{
 				// A height that is neither a slope nor a cliff is smoothed: the lower cells are raised in a stepped skirt
-				if (Mode != BrushMode.Ramp)
+				if (Mode != BrushMode.Smooth)
 					SmoothHeights(painted, affected);
 
 				var cliffs = new List<ElevationChange>();
@@ -213,7 +231,7 @@ namespace OpenRA.Mods.Common.Widgets
 			{
 				var current = map.Tiles[p];
 				var ramp = EditorElevation.RampFor(world, rule, p);
-				Log.Write("debug", $"Editor ramp brush: cell {p} height {map.Height[p]} tile {current.Type} -> " +
+				Log.Write("debug", $"Editor smoother brush: cell {p} height {map.Height[p]} tile {current.Type} -> " +
 					(ramp != null ? $"ramp {ramp.Value}" : "no ramp fits"));
 				if (ramp != null)
 				{
@@ -222,8 +240,8 @@ namespace OpenRA.Mods.Common.Widgets
 				}
 				else if (EditorElevation.IsRamp(rule, current.Type))
 				{
-					// Nothing is higher beside it any more, so turn the ramp back into flat ground
-					changes.Add(new ElevationChange(p, current, new TerrainTile(rule.Base, 0), map.Height[p], map.Height[p]));
+					// Nothing is higher beside it any more, so turn the ramp back into flat ground of its own terrain
+					changes.Add(new ElevationChange(p, current, new TerrainTile(EditorElevation.PlainTerrain(rule, current.Type), 0), map.Height[p], map.Height[p]));
 				}
 				else
 					misses++;
@@ -233,6 +251,95 @@ namespace OpenRA.Mods.Common.Widgets
 				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a cell with a neighbour exactly one step higher.");
 
 			return changes;
+		}
+
+		bool HandleRampInput(MouseInput mi, CPos cell)
+		{
+			if (mi.Event == MouseInputEvent.Down)
+			{
+				stroke = null;
+				if (map.Height.Contains(cell))
+				{
+					rampStart = cell;
+					UpdateRamp(cell);
+				}
+			}
+			else if (mi.Event == MouseInputEvent.Move)
+			{
+				if (rampStart != null)
+					UpdateRamp(cell);
+			}
+			else if (mi.Event == MouseInputEvent.Up)
+			{
+				if (rampStart != null)
+					FinishRamp(cell);
+			}
+
+			return true;
+		}
+
+		// The cells along the line from a to b, and every cell the brush covers while following it
+		(List<CPos> Centre, List<CPos> Corridor) RampLine(CPos a, CPos b)
+		{
+			var centre = new List<CPos>(EditorBrushOptions.CellsOnLine(a, b));
+			var corridor = new List<CPos>();
+			var seen = new HashSet<CPos>();
+			foreach (var c in centre)
+				foreach (var p in EditorBrushOptions.CellsAround(c))
+					if (map.Height.Contains(p) && seen.Add(p))
+						corridor.Add(p);
+
+			return (centre, corridor);
+		}
+
+		void UpdateRamp(CPos cell)
+		{
+			var (centre, corridor) = RampLine(rampStart.Value, cell);
+			if (selectionLayer != null)
+				selectionLayer.BrushFootprint = corridor;
+
+			var plan = EditorElevation.PlanRamp(world, centre, corridor);
+			editorWidget.SetTooltip(plan.Problem ?? $"Ramp: {plan.Rise} steps up, {plan.Heights.Count} cells raised");
+		}
+
+		void FinishRamp(CPos cell)
+		{
+			var start = rampStart.Value;
+			rampStart = null;
+			SetFootprint(cell);
+
+			var (centre, corridor) = RampLine(start, cell);
+			var plan = EditorElevation.PlanRamp(world, centre, corridor);
+			if (plan.Problem != null)
+			{
+				editorWidget.SetTooltip(plan.Problem);
+				return;
+			}
+
+			editorWidget.SetTooltip(null);
+
+			// One undo step: the new heights, then the ramps and rim cells that follow from them. Nothing else is smoothed,
+			// because raising the cells beside a ramp would spread along the whole cliff it climbs.
+			stroke = null;
+			var affected = new List<CPos>();
+			var changes = new List<ElevationChange>();
+			foreach (var (c, h) in plan.Heights)
+			{
+				changes.Add(new ElevationChange(c, map.Tiles[c], map.Tiles[c], map.Height[c], h));
+				affected.Add(c);
+			}
+
+			Record(changes);
+
+			var cliffs = new List<ElevationChange>();
+			foreach (var (c, t) in EditorElevation.CliffFixups(world, affected, true))
+				cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, 0), map.Height[c], map.Height[c]));
+
+			if (cliffs.Count > 0)
+				Record(cliffs);
+
+			Log.Write("debug", $"Editor ramp tool: {start} to {cell}, {plan.Rise} steps, {plan.Heights.Count} cells raised, {cliffs.Count} tiles changed");
+			stroke = null;
 		}
 
 		void Record(List<ElevationChange> changes)
@@ -256,6 +363,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public void Dispose()
 		{
+			rampStart = null;
 			if (selectionLayer != null)
 				selectionLayer.BrushFootprint = null;
 		}

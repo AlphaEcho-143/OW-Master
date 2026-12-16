@@ -40,6 +40,11 @@ namespace OpenRA.Mods.Common.Traits
 			"and any other difference that isn't a multiple of this is smoothed into a stepped slope by the height brushes.")]
 		public readonly int CliffSteps = 5;
 
+		[Desc("Ramp tiles for the other terrains: the template id of a plain terrain tile, and the id of the first of its 20 ramp tiles (ramp type 1).",
+			"The elevation tools keep the terrain of the cell they put a ramp on, and painting a terrain over a ramp swaps in that terrain's ramp of the same shape.",
+			"Terrains that are not listed here use the grass ramps (RampSet).")]
+		public readonly Dictionary<ushort, ushort> RampVariants = new();
+
 		public override object Create(ActorInitializer init) { return new EditorElevationRule(this); }
 	}
 
@@ -99,18 +104,55 @@ namespace OpenRA.Mods.Common.Traits
 
 		public static bool IsRamp(EditorElevationRuleInfo rule, ushort template)
 		{
-			return template >= rule.RampSet && template < rule.RampSet + RampTypes;
+			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
+				return true;
+
+			foreach (var first in rule.RampVariants.Values)
+				if (template >= first && template < first + RampTypes)
+					return true;
+
+			return false;
 		}
 
-		// The ramp type (1 to 20) of a ramp tile
+		// The ramp type (1 to 20) of a ramp tile, in whichever terrain it is
 		static int RampType(EditorElevationRuleInfo rule, ushort template)
 		{
-			return template - rule.RampSet + 1;
+			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
+				return template - rule.RampSet + 1;
+
+			foreach (var first in rule.RampVariants.Values)
+				if (template >= first && template < first + RampTypes)
+					return template - first + 1;
+
+			return 0;
 		}
 
-		static ushort RampTile(EditorElevationRuleInfo rule, int type)
+		// The ramp of a type in a terrain, given the template id of that terrain's plain tile. Terrains without ramps of their own use grass ramps.
+		static ushort RampTile(EditorElevationRuleInfo rule, int type, ushort terrain)
 		{
+			if (terrain != rule.Base && rule.RampVariants.TryGetValue(terrain, out var first))
+				return (ushort)(first + type - 1);
+
 			return (ushort)(rule.RampSet + type - 1);
+		}
+
+		// The plain terrain template a tile belongs to: the terrain a ramp is made of, the grass the rim stands for, or the tile itself
+		public static ushort PlainTerrain(EditorElevationRuleInfo rule, ushort template)
+		{
+			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
+				return rule.Base;
+
+			foreach (var kv in rule.RampVariants)
+				if (template >= kv.Value && template < kv.Value + RampTypes)
+					return kv.Key;
+
+			return template == rule.Rim ? rule.Base : template;
+		}
+
+		// Tiles the tools may turn into a ramp: plain ground that has a ramp of its own, and the rim
+		static bool CanBecomeRamp(EditorElevationRuleInfo rule, ushort template)
+		{
+			return template == rule.Base || template == rule.Rim || rule.RampVariants.ContainsKey(template);
 		}
 
 		public static bool IsCliffTile(EditorElevationRuleInfo rule, ushort template)
@@ -178,8 +220,9 @@ namespace OpenRA.Mods.Common.Traits
 		/// Works out which cells around the changed ones need a different cliff or ramp tile, from the heights currently on
 		/// the map. Ramps the tools placed are re-fitted to the heights around them (and flattened if nothing is higher
 		/// beside them any more); ramps of other shapes are left alone. With autoRamps, plain and rim cells that have a
-		/// neighbour one step higher get a ramp too, so a smoothed hill is ramped without the Ramp brush. Cells that hold
-		/// some other terrain are only replaced where a cliff is needed.
+		/// neighbour one step higher get a ramp too, so a smoothed hill is ramped without the Smoother. A ramp is made in
+		/// the terrain of the cell it goes on where the rule has ramps for that terrain. Cells that hold some other
+		/// terrain are only replaced where a cliff is needed.
 		/// </summary>
 		public static List<(CPos Cell, ushort Template)> CliffFixups(World world, IEnumerable<CPos> changed, bool autoRamps = false)
 		{
@@ -209,14 +252,15 @@ namespace OpenRA.Mods.Common.Traits
 
 				var current = map.Tiles[c].Type;
 				var managed = IsManagedRamp(rule, current);
-				if (!managed && !(autoRamps && (current == rule.Base || current == rule.Rim)))
+				if (!managed && !(autoRamps && CanBecomeRamp(rule, current)))
 					continue;
 
 				var fit = RampFor(world, rule, c);
 				if (fit == null && !managed)
 					continue;
 
-				var target = fit ?? rule.Base;
+				// A ramp that is no longer needed goes back to the plain ground it was made of
+				var target = fit ?? PlainTerrain(rule, current);
 				if (target != current)
 					pending[c] = target;
 			}
@@ -444,7 +488,132 @@ namespace OpenRA.Mods.Common.Traits
 			var left = s0 || w0 || Up(-1, 1);
 
 			var key = (top ? 1 : 0) | (right ? 2 : 0) | (bottom ? 4 : 0) | (left ? 8 : 0);
-			return RampByCorners.TryGetValue(key, out var type) ? RampTile(rule, type) : null;
+			return RampByCorners.TryGetValue(key, out var type) ? RampTile(rule, type, PlainTerrain(rule, map.Tiles[cell].Type)) : null;
+		}
+
+		/// <summary>
+		/// Returns a function that says which tile a painted terrain becomes on a cell that holds a ramp: the ramp of the same
+		/// shape in the painted terrain, so painting dirt over a grass ramp gives a dirt ramp. The function returns null where
+		/// the painted tile should simply go down as it is. The function itself is null if the tileset has no ramp variants.
+		/// </summary>
+		public static Func<ushort, ushort, ushort?> RampRepainter(World world)
+		{
+			var rule = ActiveRule(world);
+			if (rule == null || rule.RampVariants.Count == 0)
+				return null;
+
+			// Edge variants count as the terrain they belong to, so painting an edge tile gives that terrain's ramp
+			var terrainOf = EditorAutoTiler.TerrainResolver(world, true);
+			return (current, painted) =>
+			{
+				if (!IsRamp(rule, current) || IsRamp(rule, painted))
+					return null;
+
+				var terrain = terrainOf(painted);
+				if (terrain != rule.Base && !rule.RampVariants.ContainsKey(terrain))
+					return null;
+
+				return RampTile(rule, RampType(rule, current), terrain);
+			};
+		}
+
+		/// <summary>What the Ramp tool worked out for a drag from one cell to another.</summary>
+		public sealed class RampPlan
+		{
+			/// <summary>The cells to raise and the height each gets. Empty if there is a problem.</summary>
+			public readonly List<(CPos Cell, byte Height)> Heights = new();
+
+			/// <summary>How many steps the ramp climbs.</summary>
+			public int Rise;
+
+			/// <summary>Why no ramp can be built, or null.</summary>
+			public string Problem;
+		}
+
+		/// <summary>
+		/// Plans a ramp between the two ends of a line. centre is the cells along the line, from where the drag started to where
+		/// it ended, and corridor is every cell the ramp may occupy (the line swept by the brush). The ramp climbs one step per
+		/// cell from the low end, and ends where the ground first reaches the height of the high end, so a ramp onto a plateau
+		/// stops at its edge, and the cliff either side of it stays. It only ever raises cells, and it touches nothing outside
+		/// the corridor: the ramp has walls at its sides instead of smoothing into the land around it. How far a step is is
+		/// measured so that no two neighbouring cells, diagonals included, differ by more than a step, which any direction allows.
+		/// </summary>
+		public static RampPlan PlanRamp(World world, IReadOnlyList<CPos> centre, IEnumerable<CPos> corridor)
+		{
+			var plan = new RampPlan();
+			var map = world.Map;
+			if (centre.Count < 2)
+			{
+				plan.Problem = "Drag from one point to another to build a ramp between them.";
+				return plan;
+			}
+
+			var first = centre[0];
+			var last = centre[centre.Count - 1];
+			if (!map.Height.Contains(first) || !map.Height.Contains(last))
+			{
+				plan.Problem = "Both ends of a ramp have to be on the map.";
+				return plan;
+			}
+
+			int hFirst = map.Height[first];
+			int hLast = map.Height[last];
+			if (hFirst == hLast)
+			{
+				plan.Problem = "Both ends are at the same height, so there is nothing to ramp.";
+				return plan;
+			}
+
+			var ascending = hFirst < hLast;
+			var low = ascending ? first : last;
+			var high = ascending ? last : first;
+			var hLow = Math.Min(hFirst, hLast);
+			var hHigh = Math.Max(hFirst, hLast);
+			var rise = hHigh - hLow;
+			plan.Rise = rise;
+
+			var dx = high.X - low.X;
+			var dy = high.Y - low.Y;
+			var norm = Math.Abs(dx) + Math.Abs(dy);
+			double Along(CPos c) => ((c.X - low.X) * dx + (c.Y - low.Y) * dy) / (double)norm;
+
+			// Walk up from the low end to where the ground first reaches the height of the high end: the ramp ends there
+			var meet = Along(high);
+			for (var i = 0; i < centre.Count; i++)
+			{
+				var c = ascending ? centre[i] : centre[centre.Count - 1 - i];
+				if (map.Height.Contains(c) && map.Height[c] >= hHigh)
+				{
+					meet = Along(c);
+					break;
+				}
+			}
+
+			if (meet + 0.5 < rise)
+			{
+				plan.Problem = $"Too short: a rise of {rise} steps needs {rise} cells of run, and the high ground starts {Math.Round(meet)} cells from the low end. Start further back.";
+				return plan;
+			}
+
+			foreach (var c in corridor)
+			{
+				if (!map.Height.Contains(c))
+					continue;
+
+				var p = (int)Math.Floor(hHigh - (meet - Along(c)) + 0.5);
+				if (p <= hLow || p >= hHigh)
+					continue;
+
+				if (p > map.Height[c])
+					plan.Heights.Add((c, (byte)p));
+			}
+
+			if (plan.Heights.Count == 0)
+				plan.Problem = rise == 1
+					? "A rise of one step needs no ramp: the Smoother makes one-step slopes."
+					: "Nothing to build: the ground along that line is already as high as the ramp would be.";
+
+			return plan;
 		}
 	}
 }

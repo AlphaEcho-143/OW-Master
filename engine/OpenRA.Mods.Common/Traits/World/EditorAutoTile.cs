@@ -61,27 +61,42 @@ namespace OpenRA.Mods.Common.Traits
 		}
 
 		// Template id -> the plain template of its terrain
-		static Dictionary<ushort, ushort> BuildFamily(EditorAutoTileRuleInfo[] rules)
+		static Dictionary<ushort, ushort> BuildFamily(EditorAutoTileRuleInfo[] rules, EditorElevationRuleInfo elevation, bool edges)
 		{
 			var family = new Dictionary<ushort, ushort>();
 			foreach (var r in rules)
 			{
 				family.TryAdd(r.Base, r.Base);
-				for (var m = 1; m < 16; m++)
-					family.TryAdd((ushort)(r.EdgeSet + m), r.Base);
+				if (edges)
+					for (var m = 1; m < 16; m++)
+						family.TryAdd((ushort)(r.EdgeSet + m), r.Base);
 			}
 
 			// Terrains that only ever appear as an Other still need to be recognised as neighbours
 			foreach (var r in rules)
 				family.TryAdd(r.Other, r.Other);
 
+			// A ramp is the terrain it is made of: a fill flows across it and its neighbours get edges against it
+			if (elevation != null)
+			{
+				for (var t = 0; t < 20; t++)
+				{
+					family.TryAdd((ushort)(elevation.RampSet + t), elevation.Base);
+					foreach (var kv in elevation.RampVariants)
+						family.TryAdd((ushort)(kv.Value + t), kv.Key);
+				}
+			}
+
 			return family;
 		}
 
-		/// <summary>Maps a template id to the plain template of its terrain, so edge variants compare equal to their base.</summary>
-		public static Func<ushort, ushort> TerrainResolver(World world)
+		/// <summary>
+		/// Maps a template id to the plain template of its terrain, so edge variants compare equal to their base.
+		/// Ramps count as the terrain they are made of. With edges off, edge variants stay distinct.
+		/// </summary>
+		public static Func<ushort, ushort> TerrainResolver(World world, bool edges = true)
 		{
-			var family = BuildFamily(ActiveRules(world));
+			var family = BuildFamily(ActiveRules(world), EditorElevation.ActiveRule(world), edges);
 			return t => family.TryGetValue(t, out var terrain) ? terrain : t;
 		}
 
@@ -98,7 +113,8 @@ namespace OpenRA.Mods.Common.Traits
 			if (rules.Length == 0)
 				return result;
 
-			var family = BuildFamily(rules);
+			var elevation = EditorElevation.ActiveRule(world);
+			var family = BuildFamily(rules, elevation, true);
 
 			var candidates = new HashSet<CPos>();
 			foreach (var c in changed)
@@ -114,6 +130,11 @@ namespace OpenRA.Mods.Common.Traits
 					continue;
 
 				var current = map.Tiles[c].Type;
+
+				// Ramps keep their shape: they are never swapped for an edge tile
+				if (elevation != null && EditorElevation.IsRamp(elevation, current))
+					continue;
+
 				if (!family.TryGetValue(current, out var terrain))
 					continue;
 

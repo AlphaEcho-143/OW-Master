@@ -45,6 +45,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			SetupMode(widget, "MODE_LOWER", BrushMode.Lower);
 			SetupMode(widget, "MODE_LEVEL", BrushMode.Level);
 			SetupMode(widget, "MODE_PLATEAU", BrushMode.Plateau);
+			SetupMode(widget, "MODE_SMOOTH", BrushMode.Smooth);
 			SetupMode(widget, "MODE_RAMP", BrushMode.Ramp);
 
 			widget.Get<LabelWidget>("LEVEL_VALUE").GetText = () => EditorBrushOptions.Level.ToString();

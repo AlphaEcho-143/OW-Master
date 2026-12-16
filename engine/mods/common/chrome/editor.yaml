@@ -505,8 +505,15 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 22
 							Text: Plateau
 							Font: TinyBold
-						Button@MODE_RAMP:
+						Button@MODE_SMOOTH:
 							X: 124
+							Y: 92
+							Width: 54
+							Height: 22
+							Text: Smoother
+							Font: TinyBold
+						Button@MODE_RAMP:
+							X: 182
 							Y: 92
 							Width: 54
 							Height: 22

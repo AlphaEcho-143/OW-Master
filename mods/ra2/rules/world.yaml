@@ -438,6 +438,11 @@ EditorWorld:
 		Rim: 8
 		RampSet: 100
 		CliffSteps: 5
+		RampVariants:
+			1: 120
+			2: 140
+			3: 160
+			5: 180
 	EditorMarkerOverlay@START:
 		Actors: mpspawn
 		Label: Start

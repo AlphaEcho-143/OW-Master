@@ -16,7 +16,7 @@ namespace OpenRA.Mods.Common.Widgets
 {
 	public enum BrushShape { Square, Circle, Diamond }
 
-	public enum BrushMode { Terrain, Raise, Lower, Level, Plateau, Ramp }
+	public enum BrushMode { Terrain, Raise, Lower, Level, Plateau, Smooth, Ramp }
 
 	/// <summary>Brush settings shared by the tile and height brushes and the editor's brush options panel.</summary>
 	public static class EditorBrushOptions

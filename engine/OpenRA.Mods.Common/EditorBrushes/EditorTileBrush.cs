@@ -32,6 +32,9 @@ namespace OpenRA.Mods.Common.Widgets
 
 		readonly EditorSelectionLayer selectionLayer;
 
+		// Which ramp a terrain painted over a ramp becomes, or null if the tileset has no ramp variants
+		readonly System.Func<ushort, ushort, ushort?> repaint;
+
 		// Everything painted between pressing and releasing the button is one undo step.
 		PaintStrokeEditorAction stroke;
 		bool painting;
@@ -49,6 +52,7 @@ namespace OpenRA.Mods.Common.Widgets
 			editorActionManager = world.WorldActor.Trait<EditorActionManager>();
 			editorCursor = world.WorldActor.Trait<EditorCursorLayer>();
 			selectionLayer = world.WorldActor.TraitOrDefault<EditorSelectionLayer>();
+			repaint = EditorElevation.RampRepainter(world);
 
 			Template = id;
 			worldRenderer = wr;
@@ -150,8 +154,8 @@ namespace OpenRA.Mods.Common.Widgets
 					if (!map.Tiles.Contains(p))
 						continue;
 
-					// While dragging, skip cells that already hold this template
-					if (isMoving && map.Tiles[p].Type == Template)
+					// While dragging, skip cells that already hold what this brush would put there
+					if (isMoving && map.Tiles[p].Type == (repaint?.Invoke(map.Tiles[p].Type, Template) ?? Template))
 						continue;
 
 					if (seen.Add(p))
@@ -163,8 +167,8 @@ namespace OpenRA.Mods.Common.Widgets
 				return;
 
 			AddToStroke(cells.Count == 1
-				? new PaintTileEditorAction(Template, map, cells[0])
-				: new PaintTileAreaEditorAction(Template, map, cells), cells.Count);
+				? new PaintTileEditorAction(Template, map, cells[0], repaint)
+				: new PaintTileAreaEditorAction(Template, map, cells, repaint), cells.Count);
 
 			// Edge tiles are part of the same undo step as the stroke that caused them
 			if (EditorBrushOptions.AutoEdges)
@@ -202,7 +206,7 @@ namespace OpenRA.Mods.Common.Widgets
 			var replace = mapTiles[cell];
 
 			// With auto edges on, a plain tile and its edge variants are the same terrain, so a fill flows across them
-			System.Func<ushort, ushort> terrainOf = EditorBrushOptions.AutoEdges ? EditorAutoTiler.TerrainResolver(world) : t => t;
+			var terrainOf = EditorAutoTiler.TerrainResolver(world, EditorBrushOptions.AutoEdges);
 			if (terrainOf(replace.Type) == terrainOf(Template))
 				return;
 
@@ -210,7 +214,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (EditorBrushOptions.AutoEdges)
 				fixups = painted => EditorAutoTiler.Fixups(world, painted);
 
-			editorActionManager.Add(new FloodFillEditorAction(Template, map, cell, terrainOf, fixups));
+			editorActionManager.Add(new FloodFillEditorAction(Template, map, cell, terrainOf, fixups, repaint));
 		}
 
 		bool PlacementOverlapsSameTemplate(TerrainTemplateInfo template, CPos cell)
@@ -257,12 +261,14 @@ namespace OpenRA.Mods.Common.Widgets
 
 		readonly Queue<UndoTile> undoTiles = new();
 		readonly TerrainTemplateInfo terrainTemplate;
+		readonly System.Func<ushort, ushort, ushort?> repaint;
 
-		public PaintTileEditorAction(ushort template, Map map, CPos cell)
+		public PaintTileEditorAction(ushort template, Map map, CPos cell, System.Func<ushort, ushort, ushort?> repaint = null)
 		{
 			this.template = template;
 			this.map = map;
 			this.cell = cell;
+			this.repaint = repaint;
 
 			var terrainInfo = (ITemplatedTerrainInfo)map.Rules.TerrainInfo;
 			terrainTemplate = terrainInfo.Templates[template];
@@ -294,7 +300,12 @@ namespace OpenRA.Mods.Common.Widgets
 
 						undoTiles.Enqueue(new UndoTile(c, mapTiles[c], mapHeight[c]));
 
-						mapTiles[c] = new TerrainTile(template, index);
+						// Painting a terrain over a ramp keeps the ramp, in the colour of that terrain
+						var placed = template;
+						if (repaint != null && terrainTemplate.Size.X == 1 && terrainTemplate.Size.Y == 1)
+							placed = repaint(mapTiles[c].Type, template) ?? template;
+
+						mapTiles[c] = new TerrainTile(placed, index);
 						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}
@@ -361,10 +372,10 @@ namespace OpenRA.Mods.Common.Widgets
 
 		readonly List<PaintTileEditorAction> actions = new();
 
-		public PaintTileAreaEditorAction(ushort template, Map map, List<CPos> cells)
+		public PaintTileAreaEditorAction(ushort template, Map map, List<CPos> cells, System.Func<ushort, ushort, ushort?> repaint = null)
 		{
 			foreach (var c in cells)
-				actions.Add(new PaintTileEditorAction(template, map, c));
+				actions.Add(new PaintTileEditorAction(template, map, c, repaint));
 
 			Text = $"Painted {cells.Count} tiles (template {template})";
 		}
@@ -399,6 +410,7 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly CPos cell;
 		readonly System.Func<ushort, ushort> terrainOf;
 		readonly System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups;
+		readonly System.Func<ushort, ushort, ushort?> repaint;
 
 		// A stack, because a cell can be recorded twice (filled, then given an edge tile) and must be restored in reverse
 		readonly Stack<UndoTile> undoTiles = new();
@@ -406,13 +418,14 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly TerrainTemplateInfo terrainTemplate;
 
 		public FloodFillEditorAction(ushort template, Map map, CPos cell, System.Func<ushort, ushort> terrainOf,
-			System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups)
+			System.Func<IEnumerable<CPos>, List<(CPos Cell, ushort Template)>> fixups, System.Func<ushort, ushort, ushort?> repaint = null)
 		{
 			this.template = template;
 			this.map = map;
 			this.cell = cell;
 			this.terrainOf = terrainOf;
 			this.fixups = fixups;
+			this.repaint = repaint;
 
 			var terrainInfo = (ITemplatedTerrainInfo)map.Rules.TerrainInfo;
 			terrainTemplate = terrainInfo.Templates[template];
@@ -546,7 +559,12 @@ namespace OpenRA.Mods.Common.Widgets
 						undoTiles.Push(new UndoTile(c, mapTiles[c], mapHeight[c]));
 						painted.Add(c);
 
-						mapTiles[c] = new TerrainTile(template, index);
+						// A ramp keeps its shape and takes the colour of the terrain being filled in
+						var placed = template;
+						if (repaint != null && terrainTemplate.Size.X == 1 && terrainTemplate.Size.Y == 1)
+							placed = repaint(mapTiles[c].Type, template) ?? template;
+
+						mapTiles[c] = new TerrainTile(placed, index);
 						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}
