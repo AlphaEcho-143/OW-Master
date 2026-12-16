@@ -8,6 +8,8 @@
 	ScreenMap:
 	TerrainGeometryOverlay:
 	TerrainRenderer:
+	CliffFaceRenderer:
+		Tilesets: PLACEHOLDER
 	ResourceRenderer:
 		ResourceTypes:
 			Ore:
@@ -430,11 +432,7 @@ EditorWorld:
 		Tileset: PLACEHOLDER
 		Base: 0
 		Rim: 8
-		WallSet: 200
-		MaxDiff: 8
 		RampSet: 100
-		RampDropSet: 300
-		MaxRampDrop: 2
 	EditorMarkerOverlay@START:
 		Actors: mpspawn
 		Label: Start

@@ -18,9 +18,9 @@ namespace OpenRA.Mods.Common.Traits
 {
 	[TraitLocation(SystemActors.EditorWorld)]
 	[Desc("Describes the cliff and ramp templates the map editor's elevation tools place for one tileset. Attach to EditorWorld.",
-		"A cell that is higher than its x+1 neighbour by dE steps and than its y+1 neighbour by dS steps gets the tile",
-		"WallSet + dE * (MaxDiff + 1) + dS, which draws the two cliff faces the camera can see. A cell that is only higher",
-		"than its x-1 or y-1 neighbour gets the impassable Rim tile, so the cliff blocks movement on the high side too.")]
+		"Cliff faces are not tiles: the CliffFaceRenderer world trait draws them from the cell heights. A cell that is higher than",
+		"any of its four neighbours gets the flat, impassable Rim tile, so the top edge of a cliff blocks movement on every side.",
+		"Ramps are the 20 plain ramp tiles, the flat cell lifted by the ramp's corner heights.")]
 	public class EditorElevationRuleInfo : TraitInfo
 	{
 		[Desc("Only applies to maps using this tileset id. Leave empty to apply to every tileset.")]
@@ -29,24 +29,11 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Template id of the plain, flat tile used where there is no cliff.")]
 		public readonly ushort Base = 0;
 
-		[Desc("Template id of the flat impassable tile used on the hidden side of a cliff.")]
+		[Desc("Template id of the flat impassable tile used on the high cells along a cliff.")]
 		public readonly ushort Rim = 0;
-
-		[Desc("Template id of the first cliff wall tile (the one for dE = 0, dS = 1).")]
-		public readonly ushort WallSet = 0;
-
-		[Desc("Tallest cliff, in height steps, that the wall set can draw.")]
-		public readonly int MaxDiff = 8;
 
 		[Desc("Template id of the first of the 20 ramp tiles (ramp type 1). Ramp type n is RampSet + n - 1.")]
 		public readonly ushort RampSet = 0;
-
-		[Desc("Template id of the first ramp tile that also has cliff faces for a lower cell to the east and/or south, or 0 if the tileset has none. " +
-			"Ramp type n with a drop of dE cells to the east and dS cells to the south is RampDropSet + (dE * (MaxRampDrop + 1) + dS - 1) * 20 + n - 1.")]
-		public readonly ushort RampDropSet = 0;
-
-		[Desc("Largest drop, in height steps, that the RampDropSet tiles cover on each side.")]
-		public readonly int MaxRampDrop = 2;
 
 		public override object Create(ActorInitializer init) { return new EditorElevationRule(this); }
 	}
@@ -105,39 +92,23 @@ namespace OpenRA.Mods.Common.Traits
 
 		public static bool IsRamp(EditorElevationRuleInfo rule, ushort template)
 		{
-			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
-				return true;
-
-			return rule.RampDropSet != 0 && template >= rule.RampDropSet && template < rule.RampDropSet + DropVariants(rule) * RampTypes;
+			return template >= rule.RampSet && template < rule.RampSet + RampTypes;
 		}
 
-		static int DropVariants(EditorElevationRuleInfo rule)
-		{
-			var span = rule.MaxRampDrop + 1;
-			return span * span - 1;
-		}
-
-		// The ramp type (1 to 20) of a ramp tile, whether or not it has cliff faces
+		// The ramp type (1 to 20) of a ramp tile
 		static int RampType(EditorElevationRuleInfo rule, ushort template)
 		{
-			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
-				return template - rule.RampSet + 1;
-
-			return (template - rule.RampDropSet) % RampTypes + 1;
+			return template - rule.RampSet + 1;
 		}
 
-		static ushort RampTile(EditorElevationRuleInfo rule, int type, int dE, int dS)
+		static ushort RampTile(EditorElevationRuleInfo rule, int type)
 		{
-			if (dE == 0 && dS == 0)
-				return (ushort)(rule.RampSet + type - 1);
-
-			return (ushort)(rule.RampDropSet + (dE * (rule.MaxRampDrop + 1) + dS - 1) * RampTypes + type - 1);
+			return (ushort)(rule.RampSet + type - 1);
 		}
 
 		public static bool IsCliffTile(EditorElevationRuleInfo rule, ushort template)
 		{
-			var span = rule.MaxDiff + 1;
-			return template == rule.Rim || (template >= rule.WallSet && template < rule.WallSet + span * span);
+			return template == rule.Rim;
 		}
 
 		// The drop from a cell to its neighbour in a direction. A ramp only counts as the way through the cliff if it
@@ -251,7 +222,6 @@ namespace OpenRA.Mods.Common.Traits
 				foreach (var n in Neighbours)
 					cells.Add(c + n);
 
-			var span = rule.MaxDiff + 1;
 			foreach (var c in cells)
 			{
 				if (!map.Tiles.Contains(c))
@@ -268,9 +238,7 @@ namespace OpenRA.Mods.Common.Traits
 				var dN = Drop(map, rule, TileAt, c, h, North);
 
 				ushort target;
-				if (dE > 0 || dS > 0)
-					target = (ushort)(rule.WallSet + Math.Min(dE, rule.MaxDiff) * span + Math.Min(dS, rule.MaxDiff));
-				else if (dW > 0 || dN > 0)
+				if (dE > 0 || dS > 0 || dW > 0 || dN > 0)
 					target = rule.Rim;
 				else if (IsCliffTile(rule, current))
 					target = rule.Base;
@@ -311,10 +279,9 @@ namespace OpenRA.Mods.Common.Traits
 		}
 
 		/// <summary>
-		/// The ramp tile that joins this cell to the neighbours exactly one step higher than it, or null if no ramp shape fits
-		/// (or the cell is more than MaxRampDrop higher than its east or south neighbour, or the tileset has no ramps with cliff faces).
-		/// Where the cell is higher than its east or south neighbour, a ramp variant that has its own cliff faces is used.
-		/// A neighbour raises the two corners of this cell that it touches.
+		/// The ramp tile that joins this cell to the neighbours exactly one step higher than it, or null if no ramp shape fits.
+		/// A neighbour raises the two corners of this cell that it touches. A ramp above a lower cell to its east or south is
+		/// fine: the CliffFaceRenderer draws the face below it.
 		/// </summary>
 		public static ushort? RampFor(World world, EditorElevationRuleInfo rule, CPos cell)
 		{
@@ -323,14 +290,6 @@ namespace OpenRA.Mods.Common.Traits
 				return null;
 
 			var h = map.Height[cell];
-
-			// A plain ramp tile has no cliff face, so above a lower cell on a side the camera sees it needs a variant that has one
-			var east = cell + East;
-			var south = cell + South;
-			var dE = map.Height.Contains(east) ? Math.Max(0, h - map.Height[east]) : 0;
-			var dS = map.Height.Contains(south) ? Math.Max(0, h - map.Height[south]) : 0;
-			if ((dE > 0 || dS > 0) && (rule.RampDropSet == 0 || dE > rule.MaxRampDrop || dS > rule.MaxRampDrop))
-				return null;
 
 			bool Up(int dx, int dy)
 			{
@@ -349,7 +308,7 @@ namespace OpenRA.Mods.Common.Traits
 			var left = s0 || w0 || Up(-1, 1);
 
 			var key = (top ? 1 : 0) | (right ? 2 : 0) | (bottom ? 4 : 0) | (left ? 8 : 0);
-			return RampByCorners.TryGetValue(key, out var type) ? RampTile(rule, type, dE, dS) : null;
+			return RampByCorners.TryGetValue(key, out var type) ? RampTile(rule, type) : null;
 		}
 	}
 }
