@@ -268,13 +268,8 @@ def ramp_tile(heights, de=0, ds=0):
             return base
         return fill
 
-    # Side of the slope, on the two sides the camera can see (down-right and down-left)
-    if tr > 0 or br > 0:
-        layers.append(([(TILE_W // 2, -STEP * tr), (0, STEP - STEP * br), (0, STEP), (TILE_W // 2, 0)],
-                       lambda x, y: slope_r))
-    if br > 0 or bl > 0:
-        layers.append(([(0, STEP - STEP * br), (-TILE_W // 2, -STEP * bl), (-TILE_W // 2, 0), (0, STEP)],
-                       lambda x, y: slope_l))
+    # No side faces on the slope itself: in a run of ramps they would be drawn over the neighbouring tile, and where the
+    # run ends the ground behind shows through, which reads as the side of the slope.
 
     # Real cliff faces: where the cell beside the ramp is dE / dS steps lower, the face runs down to it
     if de > 0:
