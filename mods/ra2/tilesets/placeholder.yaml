@@ -3,9 +3,9 @@ General:
 	Id: PLACEHOLDER
 	Extensions: .png
 	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
-	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Ramps, Placeholder Cliffs
+	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Ramps, Placeholder Cliffs, Placeholder Ramp Drops
 	SheetSize: 1024
-	EnableDepth: false
+	EnableDepth: true
 
 Terrain:
 	TerrainType@Clear:
@@ -71,1749 +71,4508 @@ Templates:
 		Categories: Placeholder Base
 		Id: 0
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 0
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@1:
 		Categories: Placeholder Base
 		Id: 1
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 1
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@2:
 		Categories: Placeholder Base
 		Id: 2
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 2
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: CDB873
 				MaxColor: E2CB80
 	Template@3:
 		Categories: Placeholder Base
 		Id: 3
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 3
 		Size: 1, 1
 		Tiles:
 			0: Rough
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 46682D
 				MaxColor: 4D7332
 	Template@4:
 		Categories: Placeholder Base
 		Id: 4
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 4
 		Size: 1, 1
 		Tiles:
 			0: Water
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 2C69AB
 				MaxColor: 3174BE
 	Template@5:
 		Categories: Placeholder Base
 		Id: 5
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 5
 		Size: 1, 1
 		Tiles:
 			0: Road
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 838383
 				MaxColor: 909090
 	Template@6:
 		Categories: Placeholder Base
 		Id: 6
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 6
 		Size: 1, 1
 		Tiles:
 			0: Impassable
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 646464
 				MaxColor: 6F6F6F
 	Template@7:
 		Categories: Placeholder Base
 		Id: 7
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 7
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@8:
 		Categories: Placeholder Base
 		Id: 8
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 8
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 528A34
 				MaxColor: 5B9939
 	Template@16:
 		Categories: Placeholder Grass-Dirt
 		Id: 16
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 9
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@17:
 		Categories: Placeholder Grass-Dirt
 		Id: 17
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 10
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@18:
 		Categories: Placeholder Grass-Dirt
 		Id: 18
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 11
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@19:
 		Categories: Placeholder Grass-Dirt
 		Id: 19
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 12
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@20:
 		Categories: Placeholder Grass-Dirt
 		Id: 20
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 13
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@21:
 		Categories: Placeholder Grass-Dirt
 		Id: 21
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 14
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@22:
 		Categories: Placeholder Grass-Dirt
 		Id: 22
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 15
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@23:
 		Categories: Placeholder Grass-Dirt
 		Id: 23
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 16
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@24:
 		Categories: Placeholder Grass-Dirt
 		Id: 24
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 17
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@25:
 		Categories: Placeholder Grass-Dirt
 		Id: 25
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 18
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@26:
 		Categories: Placeholder Grass-Dirt
 		Id: 26
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 19
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@27:
 		Categories: Placeholder Grass-Dirt
 		Id: 27
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 20
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@28:
 		Categories: Placeholder Grass-Dirt
 		Id: 28
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 21
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@29:
 		Categories: Placeholder Grass-Dirt
 		Id: 29
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 22
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@30:
 		Categories: Placeholder Grass-Dirt
 		Id: 30
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 23
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@31:
 		Categories: Placeholder Grass-Dirt
 		Id: 31
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 24
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@32:
 		Categories: Placeholder Grass-Sand
 		Id: 32
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 25
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@33:
 		Categories: Placeholder Grass-Sand
 		Id: 33
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 26
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@34:
 		Categories: Placeholder Grass-Sand
 		Id: 34
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 27
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@35:
 		Categories: Placeholder Grass-Sand
 		Id: 35
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 28
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@36:
 		Categories: Placeholder Grass-Sand
 		Id: 36
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 29
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@37:
 		Categories: Placeholder Grass-Sand
 		Id: 37
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 30
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@38:
 		Categories: Placeholder Grass-Sand
 		Id: 38
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 31
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@39:
 		Categories: Placeholder Grass-Sand
 		Id: 39
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 32
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@40:
 		Categories: Placeholder Grass-Sand
 		Id: 40
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 33
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@41:
 		Categories: Placeholder Grass-Sand
 		Id: 41
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 34
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@42:
 		Categories: Placeholder Grass-Sand
 		Id: 42
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 35
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@43:
 		Categories: Placeholder Grass-Sand
 		Id: 43
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 36
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@44:
 		Categories: Placeholder Grass-Sand
 		Id: 44
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 37
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@45:
 		Categories: Placeholder Grass-Sand
 		Id: 45
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 38
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@46:
 		Categories: Placeholder Grass-Sand
 		Id: 46
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 39
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@47:
 		Categories: Placeholder Grass-Sand
 		Id: 47
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 40
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@48:
 		Categories: Placeholder Grass-Water
 		Id: 48
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 41
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@49:
 		Categories: Placeholder Grass-Water
 		Id: 49
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 42
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@50:
 		Categories: Placeholder Grass-Water
 		Id: 50
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 43
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@51:
 		Categories: Placeholder Grass-Water
 		Id: 51
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 44
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@52:
 		Categories: Placeholder Grass-Water
 		Id: 52
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 45
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@53:
 		Categories: Placeholder Grass-Water
 		Id: 53
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 46
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@54:
 		Categories: Placeholder Grass-Water
 		Id: 54
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 47
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@55:
 		Categories: Placeholder Grass-Water
 		Id: 55
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 48
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@56:
 		Categories: Placeholder Grass-Water
 		Id: 56
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 49
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@57:
 		Categories: Placeholder Grass-Water
 		Id: 57
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 50
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@58:
 		Categories: Placeholder Grass-Water
 		Id: 58
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 51
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@59:
 		Categories: Placeholder Grass-Water
 		Id: 59
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 52
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@60:
 		Categories: Placeholder Grass-Water
 		Id: 60
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 53
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@61:
 		Categories: Placeholder Grass-Water
 		Id: 61
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 54
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@62:
 		Categories: Placeholder Grass-Water
 		Id: 62
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 55
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@63:
 		Categories: Placeholder Grass-Water
 		Id: 63
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 56
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 579237
 				MaxColor: 60A13C
 	Template@64:
 		Categories: Placeholder Dirt-Sand
 		Id: 64
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 57
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@65:
 		Categories: Placeholder Dirt-Sand
 		Id: 65
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 58
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@66:
 		Categories: Placeholder Dirt-Sand
 		Id: 66
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 59
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@67:
 		Categories: Placeholder Dirt-Sand
 		Id: 67
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 60
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@68:
 		Categories: Placeholder Dirt-Sand
 		Id: 68
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 61
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@69:
 		Categories: Placeholder Dirt-Sand
 		Id: 69
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 62
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@70:
 		Categories: Placeholder Dirt-Sand
 		Id: 70
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 63
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@71:
 		Categories: Placeholder Dirt-Sand
 		Id: 71
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 64
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@72:
 		Categories: Placeholder Dirt-Sand
 		Id: 72
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 65
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@73:
 		Categories: Placeholder Dirt-Sand
 		Id: 73
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 66
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@74:
 		Categories: Placeholder Dirt-Sand
 		Id: 74
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 67
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@75:
 		Categories: Placeholder Dirt-Sand
 		Id: 75
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 68
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@76:
 		Categories: Placeholder Dirt-Sand
 		Id: 76
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 69
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@77:
 		Categories: Placeholder Dirt-Sand
 		Id: 77
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 70
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@78:
 		Categories: Placeholder Dirt-Sand
 		Id: 78
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 71
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@79:
 		Categories: Placeholder Dirt-Sand
 		Id: 79
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 72
 		Size: 1, 1
 		Tiles:
 			0: Clear
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 84653A
 				MaxColor: 917041
 	Template@100:
 		Categories: Placeholder Ramps
 		Id: 100
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 73
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@101:
 		Categories: Placeholder Ramps
 		Id: 101
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 74
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@102:
 		Categories: Placeholder Ramps
 		Id: 102
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 75
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@103:
 		Categories: Placeholder Ramps
 		Id: 103
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 76
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@104:
 		Categories: Placeholder Ramps
 		Id: 104
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 77
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@105:
 		Categories: Placeholder Ramps
 		Id: 105
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 78
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@106:
 		Categories: Placeholder Ramps
 		Id: 106
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 79
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@107:
 		Categories: Placeholder Ramps
 		Id: 107
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 80
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@108:
 		Categories: Placeholder Ramps
 		Id: 108
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 81
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@109:
 		Categories: Placeholder Ramps
 		Id: 109
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 82
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@110:
 		Categories: Placeholder Ramps
 		Id: 110
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 83
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@111:
 		Categories: Placeholder Ramps
 		Id: 111
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 84
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@112:
 		Categories: Placeholder Ramps
 		Id: 112
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 85
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@113:
 		Categories: Placeholder Ramps
 		Id: 113
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 86
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@114:
 		Categories: Placeholder Ramps
 		Id: 114
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 87
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@115:
 		Categories: Placeholder Ramps
 		Id: 115
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 88
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@116:
 		Categories: Placeholder Ramps
 		Id: 116
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 89
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@117:
 		Categories: Placeholder Ramps
 		Id: 117
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 90
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@118:
 		Categories: Placeholder Ramps
 		Id: 118
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 91
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@119:
 		Categories: Placeholder Ramps
 		Id: 119
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 92
 		Size: 1, 1
 		Tiles:
 			0: Clear
 				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 4D8331
 				MaxColor: 569036
 	Template@201:
 		Categories: Placeholder Cliffs
 		Id: 201
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 93
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@202:
 		Categories: Placeholder Cliffs
 		Id: 202
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 94
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@203:
 		Categories: Placeholder Cliffs
 		Id: 203
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 95
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@204:
 		Categories: Placeholder Cliffs
 		Id: 204
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 96
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@205:
 		Categories: Placeholder Cliffs
 		Id: 205
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 97
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@206:
 		Categories: Placeholder Cliffs
 		Id: 206
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 98
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@207:
 		Categories: Placeholder Cliffs
 		Id: 207
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 99
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@208:
 		Categories: Placeholder Cliffs
 		Id: 208
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 100
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@209:
 		Categories: Placeholder Cliffs
 		Id: 209
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 101
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@210:
 		Categories: Placeholder Cliffs
 		Id: 210
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 102
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@211:
 		Categories: Placeholder Cliffs
 		Id: 211
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 103
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@212:
 		Categories: Placeholder Cliffs
 		Id: 212
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 104
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@213:
 		Categories: Placeholder Cliffs
 		Id: 213
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 105
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@214:
 		Categories: Placeholder Cliffs
 		Id: 214
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 106
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@215:
 		Categories: Placeholder Cliffs
 		Id: 215
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 107
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@216:
 		Categories: Placeholder Cliffs
 		Id: 216
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 108
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@217:
 		Categories: Placeholder Cliffs
 		Id: 217
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 109
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@218:
 		Categories: Placeholder Cliffs
 		Id: 218
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 110
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@219:
 		Categories: Placeholder Cliffs
 		Id: 219
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 111
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@220:
 		Categories: Placeholder Cliffs
 		Id: 220
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 112
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@221:
 		Categories: Placeholder Cliffs
 		Id: 221
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 113
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@222:
 		Categories: Placeholder Cliffs
 		Id: 222
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 114
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@223:
 		Categories: Placeholder Cliffs
 		Id: 223
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 115
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@224:
 		Categories: Placeholder Cliffs
 		Id: 224
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 116
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@225:
 		Categories: Placeholder Cliffs
 		Id: 225
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 117
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@226:
 		Categories: Placeholder Cliffs
 		Id: 226
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 118
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@227:
 		Categories: Placeholder Cliffs
 		Id: 227
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 119
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@228:
 		Categories: Placeholder Cliffs
 		Id: 228
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 120
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@229:
 		Categories: Placeholder Cliffs
 		Id: 229
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 121
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@230:
 		Categories: Placeholder Cliffs
 		Id: 230
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 122
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@231:
 		Categories: Placeholder Cliffs
 		Id: 231
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 123
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@232:
 		Categories: Placeholder Cliffs
 		Id: 232
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 124
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@233:
 		Categories: Placeholder Cliffs
 		Id: 233
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 125
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@234:
 		Categories: Placeholder Cliffs
 		Id: 234
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 126
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@235:
 		Categories: Placeholder Cliffs
 		Id: 235
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 127
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@236:
 		Categories: Placeholder Cliffs
 		Id: 236
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 128
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@237:
 		Categories: Placeholder Cliffs
 		Id: 237
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 129
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@238:
 		Categories: Placeholder Cliffs
 		Id: 238
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 130
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@239:
 		Categories: Placeholder Cliffs
 		Id: 239
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 131
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@240:
 		Categories: Placeholder Cliffs
 		Id: 240
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 132
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@241:
 		Categories: Placeholder Cliffs
 		Id: 241
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 133
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@242:
 		Categories: Placeholder Cliffs
 		Id: 242
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 134
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@243:
 		Categories: Placeholder Cliffs
 		Id: 243
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 135
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@244:
 		Categories: Placeholder Cliffs
 		Id: 244
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 136
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@245:
 		Categories: Placeholder Cliffs
 		Id: 245
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 137
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@246:
 		Categories: Placeholder Cliffs
 		Id: 246
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 138
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@247:
 		Categories: Placeholder Cliffs
 		Id: 247
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 139
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@248:
 		Categories: Placeholder Cliffs
 		Id: 248
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 140
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@249:
 		Categories: Placeholder Cliffs
 		Id: 249
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 141
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@250:
 		Categories: Placeholder Cliffs
 		Id: 250
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 142
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@251:
 		Categories: Placeholder Cliffs
 		Id: 251
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 143
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@252:
 		Categories: Placeholder Cliffs
 		Id: 252
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 144
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@253:
 		Categories: Placeholder Cliffs
 		Id: 253
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 145
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@254:
 		Categories: Placeholder Cliffs
 		Id: 254
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 146
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@255:
 		Categories: Placeholder Cliffs
 		Id: 255
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 147
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@256:
 		Categories: Placeholder Cliffs
 		Id: 256
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 148
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@257:
 		Categories: Placeholder Cliffs
 		Id: 257
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 149
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@258:
 		Categories: Placeholder Cliffs
 		Id: 258
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 150
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@259:
 		Categories: Placeholder Cliffs
 		Id: 259
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 151
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@260:
 		Categories: Placeholder Cliffs
 		Id: 260
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 152
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@261:
 		Categories: Placeholder Cliffs
 		Id: 261
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 153
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@262:
 		Categories: Placeholder Cliffs
 		Id: 262
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 154
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@263:
 		Categories: Placeholder Cliffs
 		Id: 263
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 155
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@264:
 		Categories: Placeholder Cliffs
 		Id: 264
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 156
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@265:
 		Categories: Placeholder Cliffs
 		Id: 265
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 157
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@266:
 		Categories: Placeholder Cliffs
 		Id: 266
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 158
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@267:
 		Categories: Placeholder Cliffs
 		Id: 267
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 159
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@268:
 		Categories: Placeholder Cliffs
 		Id: 268
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 160
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@269:
 		Categories: Placeholder Cliffs
 		Id: 269
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 161
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@270:
 		Categories: Placeholder Cliffs
 		Id: 270
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 162
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@271:
 		Categories: Placeholder Cliffs
 		Id: 271
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 163
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@272:
 		Categories: Placeholder Cliffs
 		Id: 272
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 164
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@273:
 		Categories: Placeholder Cliffs
 		Id: 273
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 165
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@274:
 		Categories: Placeholder Cliffs
 		Id: 274
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 166
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@275:
 		Categories: Placeholder Cliffs
 		Id: 275
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 167
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@276:
 		Categories: Placeholder Cliffs
 		Id: 276
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 168
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@277:
 		Categories: Placeholder Cliffs
 		Id: 277
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 169
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@278:
 		Categories: Placeholder Cliffs
 		Id: 278
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 170
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@279:
 		Categories: Placeholder Cliffs
 		Id: 279
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 171
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
 	Template@280:
 		Categories: Placeholder Cliffs
 		Id: 280
 		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
 		Frames: 172
 		Size: 1, 1
 		Tiles:
 			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
 				MinColor: 554435
 				MaxColor: 5E4B3A
+	Template@300:
+		Categories: Placeholder Ramp Drops
+		Id: 300
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@301:
+		Categories: Placeholder Ramp Drops
+		Id: 301
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@302:
+		Categories: Placeholder Ramp Drops
+		Id: 302
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@303:
+		Categories: Placeholder Ramp Drops
+		Id: 303
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@304:
+		Categories: Placeholder Ramp Drops
+		Id: 304
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@305:
+		Categories: Placeholder Ramp Drops
+		Id: 305
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@306:
+		Categories: Placeholder Ramp Drops
+		Id: 306
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@307:
+		Categories: Placeholder Ramp Drops
+		Id: 307
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@308:
+		Categories: Placeholder Ramp Drops
+		Id: 308
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@309:
+		Categories: Placeholder Ramp Drops
+		Id: 309
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@310:
+		Categories: Placeholder Ramp Drops
+		Id: 310
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@311:
+		Categories: Placeholder Ramp Drops
+		Id: 311
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@312:
+		Categories: Placeholder Ramp Drops
+		Id: 312
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@313:
+		Categories: Placeholder Ramp Drops
+		Id: 313
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@314:
+		Categories: Placeholder Ramp Drops
+		Id: 314
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@315:
+		Categories: Placeholder Ramp Drops
+		Id: 315
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@316:
+		Categories: Placeholder Ramp Drops
+		Id: 316
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@317:
+		Categories: Placeholder Ramp Drops
+		Id: 317
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@318:
+		Categories: Placeholder Ramp Drops
+		Id: 318
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@319:
+		Categories: Placeholder Ramp Drops
+		Id: 319
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 192
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@320:
+		Categories: Placeholder Ramp Drops
+		Id: 320
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 193
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@321:
+		Categories: Placeholder Ramp Drops
+		Id: 321
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 194
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@322:
+		Categories: Placeholder Ramp Drops
+		Id: 322
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 195
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@323:
+		Categories: Placeholder Ramp Drops
+		Id: 323
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 196
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@324:
+		Categories: Placeholder Ramp Drops
+		Id: 324
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 197
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@325:
+		Categories: Placeholder Ramp Drops
+		Id: 325
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 198
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@326:
+		Categories: Placeholder Ramp Drops
+		Id: 326
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 199
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@327:
+		Categories: Placeholder Ramp Drops
+		Id: 327
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 200
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@328:
+		Categories: Placeholder Ramp Drops
+		Id: 328
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 201
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@329:
+		Categories: Placeholder Ramp Drops
+		Id: 329
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 202
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@330:
+		Categories: Placeholder Ramp Drops
+		Id: 330
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 203
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@331:
+		Categories: Placeholder Ramp Drops
+		Id: 331
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 204
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@332:
+		Categories: Placeholder Ramp Drops
+		Id: 332
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 205
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@333:
+		Categories: Placeholder Ramp Drops
+		Id: 333
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 206
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@334:
+		Categories: Placeholder Ramp Drops
+		Id: 334
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 207
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@335:
+		Categories: Placeholder Ramp Drops
+		Id: 335
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 208
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@336:
+		Categories: Placeholder Ramp Drops
+		Id: 336
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 209
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@337:
+		Categories: Placeholder Ramp Drops
+		Id: 337
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 210
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@338:
+		Categories: Placeholder Ramp Drops
+		Id: 338
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 211
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@339:
+		Categories: Placeholder Ramp Drops
+		Id: 339
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 212
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@340:
+		Categories: Placeholder Ramp Drops
+		Id: 340
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 213
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@341:
+		Categories: Placeholder Ramp Drops
+		Id: 341
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 214
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@342:
+		Categories: Placeholder Ramp Drops
+		Id: 342
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 215
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@343:
+		Categories: Placeholder Ramp Drops
+		Id: 343
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 216
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@344:
+		Categories: Placeholder Ramp Drops
+		Id: 344
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 217
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@345:
+		Categories: Placeholder Ramp Drops
+		Id: 345
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 218
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@346:
+		Categories: Placeholder Ramp Drops
+		Id: 346
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 219
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@347:
+		Categories: Placeholder Ramp Drops
+		Id: 347
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 220
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@348:
+		Categories: Placeholder Ramp Drops
+		Id: 348
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 221
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@349:
+		Categories: Placeholder Ramp Drops
+		Id: 349
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 222
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@350:
+		Categories: Placeholder Ramp Drops
+		Id: 350
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 223
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@351:
+		Categories: Placeholder Ramp Drops
+		Id: 351
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 224
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@352:
+		Categories: Placeholder Ramp Drops
+		Id: 352
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 225
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@353:
+		Categories: Placeholder Ramp Drops
+		Id: 353
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 226
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@354:
+		Categories: Placeholder Ramp Drops
+		Id: 354
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 227
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@355:
+		Categories: Placeholder Ramp Drops
+		Id: 355
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 228
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@356:
+		Categories: Placeholder Ramp Drops
+		Id: 356
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 229
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@357:
+		Categories: Placeholder Ramp Drops
+		Id: 357
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 230
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@358:
+		Categories: Placeholder Ramp Drops
+		Id: 358
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 231
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@359:
+		Categories: Placeholder Ramp Drops
+		Id: 359
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 232
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@360:
+		Categories: Placeholder Ramp Drops
+		Id: 360
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 233
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@361:
+		Categories: Placeholder Ramp Drops
+		Id: 361
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 234
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@362:
+		Categories: Placeholder Ramp Drops
+		Id: 362
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 235
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@363:
+		Categories: Placeholder Ramp Drops
+		Id: 363
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 236
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@364:
+		Categories: Placeholder Ramp Drops
+		Id: 364
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 237
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@365:
+		Categories: Placeholder Ramp Drops
+		Id: 365
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 238
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@366:
+		Categories: Placeholder Ramp Drops
+		Id: 366
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 239
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@367:
+		Categories: Placeholder Ramp Drops
+		Id: 367
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 240
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@368:
+		Categories: Placeholder Ramp Drops
+		Id: 368
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 241
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@369:
+		Categories: Placeholder Ramp Drops
+		Id: 369
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 242
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@370:
+		Categories: Placeholder Ramp Drops
+		Id: 370
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 243
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@371:
+		Categories: Placeholder Ramp Drops
+		Id: 371
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 244
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@372:
+		Categories: Placeholder Ramp Drops
+		Id: 372
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 245
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@373:
+		Categories: Placeholder Ramp Drops
+		Id: 373
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 246
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@374:
+		Categories: Placeholder Ramp Drops
+		Id: 374
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 247
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@375:
+		Categories: Placeholder Ramp Drops
+		Id: 375
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 248
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@376:
+		Categories: Placeholder Ramp Drops
+		Id: 376
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 249
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@377:
+		Categories: Placeholder Ramp Drops
+		Id: 377
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 250
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@378:
+		Categories: Placeholder Ramp Drops
+		Id: 378
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 251
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@379:
+		Categories: Placeholder Ramp Drops
+		Id: 379
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 252
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@380:
+		Categories: Placeholder Ramp Drops
+		Id: 380
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 253
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@381:
+		Categories: Placeholder Ramp Drops
+		Id: 381
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 254
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@382:
+		Categories: Placeholder Ramp Drops
+		Id: 382
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 255
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@383:
+		Categories: Placeholder Ramp Drops
+		Id: 383
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 256
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@384:
+		Categories: Placeholder Ramp Drops
+		Id: 384
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 257
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@385:
+		Categories: Placeholder Ramp Drops
+		Id: 385
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 258
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@386:
+		Categories: Placeholder Ramp Drops
+		Id: 386
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 259
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@387:
+		Categories: Placeholder Ramp Drops
+		Id: 387
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 260
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@388:
+		Categories: Placeholder Ramp Drops
+		Id: 388
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 261
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@389:
+		Categories: Placeholder Ramp Drops
+		Id: 389
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 262
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@390:
+		Categories: Placeholder Ramp Drops
+		Id: 390
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 263
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@391:
+		Categories: Placeholder Ramp Drops
+		Id: 391
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 264
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@392:
+		Categories: Placeholder Ramp Drops
+		Id: 392
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 265
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@393:
+		Categories: Placeholder Ramp Drops
+		Id: 393
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 266
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@394:
+		Categories: Placeholder Ramp Drops
+		Id: 394
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 267
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@395:
+		Categories: Placeholder Ramp Drops
+		Id: 395
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 268
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@396:
+		Categories: Placeholder Ramp Drops
+		Id: 396
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 269
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@397:
+		Categories: Placeholder Ramp Drops
+		Id: 397
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 270
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@398:
+		Categories: Placeholder Ramp Drops
+		Id: 398
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 271
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@399:
+		Categories: Placeholder Ramp Drops
+		Id: 399
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 272
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@400:
+		Categories: Placeholder Ramp Drops
+		Id: 400
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 273
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@401:
+		Categories: Placeholder Ramp Drops
+		Id: 401
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 274
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@402:
+		Categories: Placeholder Ramp Drops
+		Id: 402
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 275
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@403:
+		Categories: Placeholder Ramp Drops
+		Id: 403
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 276
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@404:
+		Categories: Placeholder Ramp Drops
+		Id: 404
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 277
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@405:
+		Categories: Placeholder Ramp Drops
+		Id: 405
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 278
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@406:
+		Categories: Placeholder Ramp Drops
+		Id: 406
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 279
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@407:
+		Categories: Placeholder Ramp Drops
+		Id: 407
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 280
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@408:
+		Categories: Placeholder Ramp Drops
+		Id: 408
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 281
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@409:
+		Categories: Placeholder Ramp Drops
+		Id: 409
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 282
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@410:
+		Categories: Placeholder Ramp Drops
+		Id: 410
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 283
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@411:
+		Categories: Placeholder Ramp Drops
+		Id: 411
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 284
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@412:
+		Categories: Placeholder Ramp Drops
+		Id: 412
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 285
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@413:
+		Categories: Placeholder Ramp Drops
+		Id: 413
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 286
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@414:
+		Categories: Placeholder Ramp Drops
+		Id: 414
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 287
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@415:
+		Categories: Placeholder Ramp Drops
+		Id: 415
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 288
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@416:
+		Categories: Placeholder Ramp Drops
+		Id: 416
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 289
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@417:
+		Categories: Placeholder Ramp Drops
+		Id: 417
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 290
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@418:
+		Categories: Placeholder Ramp Drops
+		Id: 418
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 291
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@419:
+		Categories: Placeholder Ramp Drops
+		Id: 419
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 292
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@420:
+		Categories: Placeholder Ramp Drops
+		Id: 420
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 293
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@421:
+		Categories: Placeholder Ramp Drops
+		Id: 421
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 294
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@422:
+		Categories: Placeholder Ramp Drops
+		Id: 422
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 295
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@423:
+		Categories: Placeholder Ramp Drops
+		Id: 423
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 296
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@424:
+		Categories: Placeholder Ramp Drops
+		Id: 424
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 297
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@425:
+		Categories: Placeholder Ramp Drops
+		Id: 425
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 298
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@426:
+		Categories: Placeholder Ramp Drops
+		Id: 426
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 299
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@427:
+		Categories: Placeholder Ramp Drops
+		Id: 427
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 300
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@428:
+		Categories: Placeholder Ramp Drops
+		Id: 428
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 301
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@429:
+		Categories: Placeholder Ramp Drops
+		Id: 429
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 302
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@430:
+		Categories: Placeholder Ramp Drops
+		Id: 430
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 303
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@431:
+		Categories: Placeholder Ramp Drops
+		Id: 431
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 304
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@432:
+		Categories: Placeholder Ramp Drops
+		Id: 432
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 305
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@433:
+		Categories: Placeholder Ramp Drops
+		Id: 433
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 306
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@434:
+		Categories: Placeholder Ramp Drops
+		Id: 434
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 307
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@435:
+		Categories: Placeholder Ramp Drops
+		Id: 435
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 308
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@436:
+		Categories: Placeholder Ramp Drops
+		Id: 436
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 309
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@437:
+		Categories: Placeholder Ramp Drops
+		Id: 437
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 310
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@438:
+		Categories: Placeholder Ramp Drops
+		Id: 438
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 311
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@439:
+		Categories: Placeholder Ramp Drops
+		Id: 439
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 312
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@440:
+		Categories: Placeholder Ramp Drops
+		Id: 440
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 313
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@441:
+		Categories: Placeholder Ramp Drops
+		Id: 441
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 314
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@442:
+		Categories: Placeholder Ramp Drops
+		Id: 442
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 315
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@443:
+		Categories: Placeholder Ramp Drops
+		Id: 443
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 316
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@444:
+		Categories: Placeholder Ramp Drops
+		Id: 444
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 317
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@445:
+		Categories: Placeholder Ramp Drops
+		Id: 445
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 318
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@446:
+		Categories: Placeholder Ramp Drops
+		Id: 446
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 319
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@447:
+		Categories: Placeholder Ramp Drops
+		Id: 447
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 320
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@448:
+		Categories: Placeholder Ramp Drops
+		Id: 448
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 321
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@449:
+		Categories: Placeholder Ramp Drops
+		Id: 449
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 322
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@450:
+		Categories: Placeholder Ramp Drops
+		Id: 450
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 323
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@451:
+		Categories: Placeholder Ramp Drops
+		Id: 451
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 324
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@452:
+		Categories: Placeholder Ramp Drops
+		Id: 452
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 325
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@453:
+		Categories: Placeholder Ramp Drops
+		Id: 453
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 326
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@454:
+		Categories: Placeholder Ramp Drops
+		Id: 454
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 327
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@455:
+		Categories: Placeholder Ramp Drops
+		Id: 455
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 328
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@456:
+		Categories: Placeholder Ramp Drops
+		Id: 456
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 329
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@457:
+		Categories: Placeholder Ramp Drops
+		Id: 457
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 330
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@458:
+		Categories: Placeholder Ramp Drops
+		Id: 458
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 331
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036
+	Template@459:
+		Categories: Placeholder Ramp Drops
+		Id: 459
+		Images: placeholder-tiles.png
+		DepthImages: placeholder-depth.png
+		Frames: 332
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D8331
+				MaxColor: 569036

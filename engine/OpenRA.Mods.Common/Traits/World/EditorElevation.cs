@@ -41,6 +41,13 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Template id of the first of the 20 ramp tiles (ramp type 1). Ramp type n is RampSet + n - 1.")]
 		public readonly ushort RampSet = 0;
 
+		[Desc("Template id of the first ramp tile that also has cliff faces for a lower cell to the east and/or south, or 0 if the tileset has none. " +
+			"Ramp type n with a drop of dE cells to the east and dS cells to the south is RampDropSet + (dE * (MaxRampDrop + 1) + dS - 1) * 20 + n - 1.")]
+		public readonly ushort RampDropSet = 0;
+
+		[Desc("Largest drop, in height steps, that the RampDropSet tiles cover on each side.")]
+		public readonly int MaxRampDrop = 2;
+
 		public override object Create(ActorInitializer init) { return new EditorElevationRule(this); }
 	}
 
@@ -98,7 +105,33 @@ namespace OpenRA.Mods.Common.Traits
 
 		public static bool IsRamp(EditorElevationRuleInfo rule, ushort template)
 		{
-			return template >= rule.RampSet && template < rule.RampSet + RampTypes;
+			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
+				return true;
+
+			return rule.RampDropSet != 0 && template >= rule.RampDropSet && template < rule.RampDropSet + DropVariants(rule) * RampTypes;
+		}
+
+		static int DropVariants(EditorElevationRuleInfo rule)
+		{
+			var span = rule.MaxRampDrop + 1;
+			return span * span - 1;
+		}
+
+		// The ramp type (1 to 20) of a ramp tile, whether or not it has cliff faces
+		static int RampType(EditorElevationRuleInfo rule, ushort template)
+		{
+			if (template >= rule.RampSet && template < rule.RampSet + RampTypes)
+				return template - rule.RampSet + 1;
+
+			return (template - rule.RampDropSet) % RampTypes + 1;
+		}
+
+		static ushort RampTile(EditorElevationRuleInfo rule, int type, int dE, int dS)
+		{
+			if (dE == 0 && dS == 0)
+				return (ushort)(rule.RampSet + type - 1);
+
+			return (ushort)(rule.RampDropSet + (dE * (rule.MaxRampDrop + 1) + dS - 1) * RampTypes + type - 1);
 		}
 
 		public static bool IsCliffTile(EditorElevationRuleInfo rule, ushort template)
@@ -142,7 +175,7 @@ namespace OpenRA.Mods.Common.Traits
 					b = 3;
 				}
 
-				var corners = RampCorners[t - rule.RampSet];
+				var corners = RampCorners[RampType(rule, t) - 1];
 				if (corners[a] >= drop && corners[b] >= drop)
 					return 0;
 			}
@@ -155,7 +188,7 @@ namespace OpenRA.Mods.Common.Traits
 			if (!IsRamp(rule, template))
 				return false;
 
-			var type = template - rule.RampSet + 1;
+			var type = RampType(rule, template);
 			foreach (var v in RampByCorners.Values)
 				if (v == type)
 					return true;
@@ -257,8 +290,30 @@ namespace OpenRA.Mods.Common.Traits
 		}
 
 		/// <summary>
+		/// For a cell on top of a cliff, the lower neighbour exactly one step down that a ramp could go on (south and east
+		/// first, since those are the faces the camera sees), or null if there isn't one.
+		/// </summary>
+		public static CPos? RampCellBeyond(World world, EditorElevationRuleInfo rule, CPos cell)
+		{
+			var map = world.Map;
+			if (!map.Height.Contains(cell))
+				return null;
+
+			var h = map.Height[cell];
+			foreach (var dir in new[] { South, East, West, North })
+			{
+				var n = cell + dir;
+				if (map.Height.Contains(n) && map.Height[n] + 1 == h && RampFor(world, rule, n) != null)
+					return n;
+			}
+
+			return null;
+		}
+
+		/// <summary>
 		/// The ramp tile that joins this cell to the neighbours exactly one step higher than it, or null if no ramp shape fits
-		/// (or the cell is higher than its east or south neighbour, where the ramp would leave a hole under it).
+		/// (or the cell is more than MaxRampDrop higher than its east or south neighbour, or the tileset has no ramps with cliff faces).
+		/// Where the cell is higher than its east or south neighbour, a ramp variant that has its own cliff faces is used.
 		/// A neighbour raises the two corners of this cell that it touches.
 		/// </summary>
 		public static ushort? RampFor(World world, EditorElevationRuleInfo rule, CPos cell)
@@ -269,10 +324,12 @@ namespace OpenRA.Mods.Common.Traits
 
 			var h = map.Height[cell];
 
-			// A ramp tile has no cliff face of its own, so it can't sit above a lower cell on a side the camera sees
+			// A plain ramp tile has no cliff face, so above a lower cell on a side the camera sees it needs a variant that has one
 			var east = cell + East;
 			var south = cell + South;
-			if ((map.Height.Contains(east) && map.Height[east] < h) || (map.Height.Contains(south) && map.Height[south] < h))
+			var dE = map.Height.Contains(east) ? Math.Max(0, h - map.Height[east]) : 0;
+			var dS = map.Height.Contains(south) ? Math.Max(0, h - map.Height[south]) : 0;
+			if ((dE > 0 || dS > 0) && (rule.RampDropSet == 0 || dE > rule.MaxRampDrop || dS > rule.MaxRampDrop))
 				return null;
 
 			bool Up(int dx, int dy)
@@ -292,7 +349,7 @@ namespace OpenRA.Mods.Common.Traits
 			var left = s0 || w0 || Up(-1, 1);
 
 			var key = (top ? 1 : 0) | (right ? 2 : 0) | (bottom ? 4 : 0) | (left ? 8 : 0);
-			return RampByCorners.TryGetValue(key, out var type) ? (ushort)(rule.RampSet + type - 1) : null;
+			return RampByCorners.TryGetValue(key, out var type) ? RampTile(rule, type, dE, dS) : null;
 		}
 	}
 }

@@ -162,11 +162,30 @@ namespace OpenRA.Mods.Common.Widgets
 				return changes;
 			}
 
+			// Painting on the cliff itself (its top edge or its wall) puts the ramp on the low cell just beyond it
+			var targets = new List<CPos>();
+			var seen = new HashSet<CPos>();
+			foreach (var painted0 in painted)
+			{
+				var cell = painted0;
+				if (EditorElevation.RampFor(world, rule, cell) == null && !EditorElevation.IsRamp(rule, map.Tiles[cell].Type))
+				{
+					var beyond = EditorElevation.RampCellBeyond(world, rule, cell);
+					if (beyond != null)
+						cell = beyond.Value;
+				}
+
+				if (seen.Add(cell))
+					targets.Add(cell);
+			}
+
 			var misses = 0;
-			foreach (var p in painted)
+			foreach (var p in targets)
 			{
 				var current = map.Tiles[p];
 				var ramp = EditorElevation.RampFor(world, rule, p);
+				Log.Write("debug", $"Editor ramp brush: cell {p} height {map.Height[p]} tile {current.Type} -> " +
+					(ramp != null ? $"ramp {ramp.Value}" : "no ramp fits"));
 				if (ramp != null)
 				{
 					if (current.Type != ramp.Value)
@@ -182,7 +201,7 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			if (misses > 0 && changes.Count == 0)
-				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a cell with a neighbour exactly one step higher and no lower cell to its east or south.");
+				editorWidget.SetTooltip("No ramp fits there: a ramp goes on a cell with a neighbour exactly one step higher, and the cell can be at most two steps above its east and south neighbours.");
 
 			return changes;
 		}
