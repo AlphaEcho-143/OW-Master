@@ -117,19 +117,34 @@ namespace OpenRA.Mods.Common.Widgets
 				rotation = (rotation + 1) & 3;
 		}
 
-		static CVec Turn(CVec v, int quarterTurns)
+		// The mirror toggles (see EditorSymmetry) flip the paste; mirroring is applied first, then the clockwise quarter turns.
+		(int X, int Y) Transform(int x, int y)
 		{
-			// One clockwise quarter turn in cell space: east (1,0) becomes south (0,1).
-			for (var i = 0; i < (quarterTurns & 3); i++)
-				v = new CVec(-v.Y, v.X);
+			// Mirror X flips the screen left to right (the cell axes swap), Mirror Y flips it top to bottom.
+			if (EditorSymmetry.MirrorX)
+				(x, y) = (y, x);
 
-			return v;
+			if (EditorSymmetry.MirrorY)
+				(x, y) = (-y, -x);
+
+			// One clockwise quarter turn in cell space: east (1,0) becomes south (0,1).
+			for (var i = 0; i < (rotation & 3); i++)
+			{
+				var t = x;
+				x = -y;
+				y = t;
+			}
+
+			return (x, y);
 		}
+
+		bool Transformed => rotation != 0 || EditorSymmetry.Active;
 
 		/// <summary>Maps a source cell to where it lands when the selection is pasted with its anchor (the second corner) at <paramref name="anchor"/>.</summary>
 		CPos MapCell(CPos cell, CPos anchor)
 		{
-			return anchor + Turn(cell - end, rotation);
+			var (x, y) = Transform(cell.X - end.X, cell.Y - end.Y);
+			return new CPos(anchor.X + x, anchor.Y + y);
 		}
 
 		void Copy(CellRegion source, CPos anchor)
@@ -164,7 +179,7 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			var dest = new CellRegion(map.Grid.Type, MapCell(source.TopLeft, anchor), MapCell(source.BottomRight, anchor));
-			if (rotation != 0 && tiles.Count > 0)
+			if (Transformed && tiles.Count > 0)
 				dest = CellRegion.BoundingRegion(map.Grid.Type, tiles.Keys);
 
 			var action = new CopyPasteEditorAction(copyFilters, map, tiles, previews, editorLayer, dest);
@@ -181,9 +196,9 @@ namespace OpenRA.Mods.Common.Widgets
 			var location = locationInit.Value;
 			var newLocation = MapCell(location, anchor);
 
-			if (rotation != 0)
+			if (Transformed)
 			{
-				// Rotate about the middle of the actor's footprint so that buildings stay on their own cells.
+				// Transform about the middle of the actor's footprint so that buildings stay on their own cells.
 				var cells = preview.Footprint.Keys.ToList();
 				if (cells.Count > 1)
 				{
@@ -195,14 +210,7 @@ namespace OpenRA.Mods.Common.Widgets
 					// Work in half cells to keep the centre exact for even sizes.
 					var cx2 = minX + maxX;
 					var cy2 = minY + maxY;
-					var rel2x = cx2 - 2 * end.X;
-					var rel2y = cy2 - 2 * end.Y;
-					for (var i = 0; i < rotation; i++)
-					{
-						var t = rel2x;
-						rel2x = -rel2y;
-						rel2y = t;
-					}
+					var (rel2x, rel2y) = Transform(cx2 - 2 * end.X, cy2 - 2 * end.Y);
 
 					var newCx2 = 2 * anchor.X + rel2x;
 					var newCy2 = 2 * anchor.Y + rel2y;
@@ -220,8 +228,16 @@ namespace OpenRA.Mods.Common.Widgets
 				var facing = copy.GetOrDefault<FacingInit>();
 				if (facing != null)
 				{
+					var angle = facing.Value.Angle;
+					if (EditorSymmetry.MirrorX)
+						angle = 768 - angle;
+
+					if (EditorSymmetry.MirrorY)
+						angle = 256 - angle;
+
+					angle += 256 * rotation;
 					copy.RemoveAll<FacingInit>();
-					copy.Add(new FacingInit(facing.Value + new WAngle(256 * rotation)));
+					copy.Add(new FacingInit(new WAngle(angle)));
 				}
 			}
 

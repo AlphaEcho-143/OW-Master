@@ -914,8 +914,28 @@ Container@EDITOR_WORLD_ROOT:
 			TooltipContainer: TOOLTIP_CONTAINER
 			Font: Bold
 			Key: EditorRotatePaste
-		Button@LIGHTING_BUTTON:
+		Button@MIRROR_X_BUTTON:
 			X: 710
+			Width: 80
+			Height: 25
+			Text: Mirror X
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Mirror X (left-right): paints and pastes are mirrored across the map's middle
+			TooltipContainer: TOOLTIP_CONTAINER
+			Font: Bold
+			Key: EditorMirrorPasteX
+		Button@MIRROR_Y_BUTTON:
+			X: 800
+			Width: 80
+			Height: 25
+			Text: Mirror Y
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Mirror Y (top-bottom): paints and pastes are mirrored across the map's middle
+			TooltipContainer: TOOLTIP_CONTAINER
+			Font: Bold
+			Key: EditorMirrorPasteY
+		Button@LIGHTING_BUTTON:
+			X: 890
 			Width: 80
 			Height: 25
 			Text: Lighting
@@ -924,14 +944,14 @@ Container@EDITOR_WORLD_ROOT:
 			TooltipContainer: TOOLTIP_CONTAINER
 			Font: Bold
 		Label@COORDINATE_LABEL:
-			X: 800
+			X: 980
 			Width: 50
 			Height: 25
 			Align: Left
 			Font: Bold
 			Contrast: true
 		Label@CASH_LABEL:
-			X: 915
+			X: 1095
 			Width: 50
 			Height: 25
 			Align: Left

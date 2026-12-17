@@ -25,6 +25,16 @@ EditorRotatePaste: Q
 	Types: Editor
 	Contexts: Editor
 
+EditorMirrorPasteX: F
+	Description: Mirror Paste X
+	Types: Editor
+	Contexts: Editor
+
+EditorMirrorPasteY: G
+	Description: Mirror Paste Y
+	Types: Editor
+	Contexts: Editor
+
 EditorQuickSave: S Ctrl
 	Description: Save Map
 	Types: Editor

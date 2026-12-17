@@ -26,12 +26,14 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		readonly Map map;
 		readonly GlobalLightingPaletteEffect lighting;
+		readonly TerrainLighting terrainLighting;
 
 		[ObjectCreator.UseCtor]
 		public MapLightingLogic(Widget widget, World world)
 		{
 			map = world.Map;
 			lighting = world.WorldActor.TraitOrDefault<GlobalLightingPaletteEffect>();
+			terrainLighting = world.WorldActor.TraitOrDefault<TerrainLighting>();
 
 			var button = widget.GetOrNull<ButtonWidget>("LIGHTING_BUTTON");
 			var panel = widget.GetOrNull<BackgroundWidget>("LIGHTING_PANEL");
@@ -134,6 +136,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		void SaveToMap()
 		{
+			// Tiles that carry their own colour are tinted rather than palette-lit, so they need a refresh.
+			terrainLighting?.RefreshGlobalLighting();
+
 			var values = new (string Key, float Value)[]
 			{
 				("Ambient", lighting.Ambient),

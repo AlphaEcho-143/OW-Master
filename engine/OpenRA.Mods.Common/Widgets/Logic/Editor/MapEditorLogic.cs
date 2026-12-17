@@ -45,6 +45,20 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				};
 			}
 
+			var mirrorXButton = widget.GetOrNull<ButtonWidget>("MIRROR_X_BUTTON");
+			if (mirrorXButton != null)
+			{
+				mirrorXButton.IsHighlighted = () => EditorSymmetry.MirrorX;
+				mirrorXButton.OnClick = () => EditorSymmetry.MirrorX ^= true;
+			}
+
+			var mirrorYButton = widget.GetOrNull<ButtonWidget>("MIRROR_Y_BUTTON");
+			if (mirrorYButton != null)
+			{
+				mirrorYButton.IsHighlighted = () => EditorSymmetry.MirrorY;
+				mirrorYButton.OnClick = () => EditorSymmetry.MirrorY ^= true;
+			}
+
 			var copyFilterDropdown = widget.Get<DropDownButtonWidget>("COPYFILTER_BUTTON");
 			copyFilterDropdown.OnMouseDown = _ =>
 			{

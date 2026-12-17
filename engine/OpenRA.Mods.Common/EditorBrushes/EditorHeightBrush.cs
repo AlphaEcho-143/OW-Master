@@ -10,6 +10,7 @@
 #endregion
 
 using System.Collections.Generic;
+using System.Linq;
 using OpenRA.Graphics;
 using OpenRA.Mods.Common.Traits;
 
@@ -135,6 +136,15 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if (painted.Count == 0)
 				return;
+
+			// The mirrored cells are painted too (the brush's own cells keep their place at the front of the list)
+			if (EditorSymmetry.Active)
+			{
+				foreach (var c in new List<CPos>(painted))
+					foreach (var m in EditorSymmetry.Images(map, c))
+						if (map.Height.Contains(m) && touched.Add(m))
+							painted.Add(m);
+			}
 
 			var autoCliffs = EditorBrushOptions.AutoCliffs;
 			var affected = new List<CPos>(painted);
@@ -297,7 +307,7 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			var (centre, corridor) = RampLine(rampStart.Value, cell);
 			if (selectionLayer != null)
-				selectionLayer.BrushFootprint = corridor;
+				selectionLayer.BrushFootprint = EditorSymmetry.WithMirrors(map, corridor);
 
 			var plan = EditorElevation.PlanRamp(world, centre, corridor);
 			editorWidget.SetTooltip(plan.Problem ?? $"Ramp: {plan.Rise} steps up, {plan.Heights.Count} cells raised");
@@ -309,8 +319,7 @@ namespace OpenRA.Mods.Common.Widgets
 			rampStart = null;
 			SetFootprint(cell);
 
-			var (centre, corridor) = RampLine(start, cell);
-			var plan = EditorElevation.PlanRamp(world, centre, corridor);
+			var plan = EditorElevation.PlanRamp(world, RampLine(start, cell).Centre, RampLine(start, cell).Corridor);
 			if (plan.Problem != null)
 			{
 				editorWidget.SetTooltip(plan.Problem);
@@ -319,9 +328,27 @@ namespace OpenRA.Mods.Common.Widgets
 
 			editorWidget.SetTooltip(null);
 
-			// One undo step: the new heights, then the ramps and rim cells that follow from them. Nothing else is smoothed,
-			// because raising the cells beside a ramp would spread along the whole cliff it climbs.
+			// One undo step for the ramp and its mirrored copies
 			stroke = null;
+			BuildRamp(start, cell);
+			foreach (var (mx, my) in EditorSymmetry.Variants())
+				BuildRamp(EditorSymmetry.Mirror(map, start, mx, my), EditorSymmetry.Mirror(map, cell, mx, my));
+
+			stroke = null;
+		}
+
+		void BuildRamp(CPos start, CPos cell)
+		{
+			if (!map.Height.Contains(start) || !map.Height.Contains(cell))
+				return;
+
+			var (centre, corridor) = RampLine(start, cell);
+			var plan = EditorElevation.PlanRamp(world, centre, corridor);
+			if (plan.Problem != null)
+				return;
+
+			// The new heights, then the ramps and rim cells that follow from them. Nothing else is smoothed,
+			// because raising the cells beside a ramp would spread along the whole cliff it climbs.
 			var affected = new List<CPos>();
 			var changes = new List<ElevationChange>();
 			foreach (var (c, h) in plan.Heights)
@@ -340,7 +367,6 @@ namespace OpenRA.Mods.Common.Widgets
 				Record(cliffs);
 
 			Log.Write("debug", $"Editor ramp tool: {start} to {cell}, {plan.Rise} steps, {plan.Heights.Count} cells raised, {cliffs.Count} tiles changed");
-			stroke = null;
 		}
 
 		void Record(List<ElevationChange> changes)
@@ -357,7 +383,7 @@ namespace OpenRA.Mods.Common.Widgets
 		void SetFootprint(CPos cell)
 		{
 			if (selectionLayer != null)
-				selectionLayer.BrushFootprint = new List<CPos>(EditorBrushOptions.CellsAround(cell));
+				selectionLayer.BrushFootprint = EditorSymmetry.WithMirrors(map, EditorBrushOptions.CellsAround(cell).ToList());
 		}
 
 		public void Tick() { }

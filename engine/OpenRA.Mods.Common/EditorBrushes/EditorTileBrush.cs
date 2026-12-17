@@ -73,7 +73,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if ((mi.Event == MouseInputEvent.Move || mi.Event == MouseInputEvent.Down) && IsSingleCellTemplate()
 				&& selectionLayer != null && editorCursor.CurrentToken == cursorToken)
-				selectionLayer.BrushFootprint = new List<CPos>(EditorBrushOptions.CellsAround(worldRenderer.Viewport.ViewToWorld(mi.Location)));
+				selectionLayer.BrushFootprint = EditorSymmetry.WithMirrors(world.Map, EditorBrushOptions.CellsAround(worldRenderer.Viewport.ViewToWorld(mi.Location)).ToList());
 
 			// Exclusively uses left and right mouse buttons, but nothing else
 			if (mi.Button != MouseButton.Left && mi.Button != MouseButton.Right)
@@ -121,6 +121,9 @@ namespace OpenRA.Mods.Common.Widgets
 			if (mi.Modifiers.HasModifier(Modifiers.Shift))
 			{
 				FloodFillWithBrush(cell);
+				foreach (var image in EditorSymmetry.Images(world.Map, cell))
+					FloodFillWithBrush(image);
+
 				painting = false;
 			}
 			else if (IsSingleCellTemplate())
@@ -166,6 +169,9 @@ namespace OpenRA.Mods.Common.Widgets
 			if (cells.Count == 0)
 				return;
 
+			if (EditorSymmetry.Active)
+				cells = EditorSymmetry.WithMirrors(map, cells);
+
 			AddToStroke(cells.Count == 1
 				? new PaintTileEditorAction(Template, map, cells[0], repaint)
 				: new PaintTileAreaEditorAction(Template, map, cells, repaint), cells.Count);
@@ -194,6 +200,21 @@ namespace OpenRA.Mods.Common.Widgets
 				return;
 
 			AddToStroke(new PaintTileEditorAction(Template, world.Map, cell), 1);
+
+			// A template mirrors to the mirrored footprint; the artwork itself is not flipped
+			if (EditorSymmetry.Active)
+			{
+				var far = cell + new CVec(template.Size.X - 1, template.Size.Y - 1);
+				var placed = new HashSet<CPos> { cell };
+				foreach (var (mx, my) in EditorSymmetry.Variants())
+				{
+					var a = EditorSymmetry.Mirror(world.Map, cell, mx, my);
+					var b = EditorSymmetry.Mirror(world.Map, far, mx, my);
+					var origin = new CPos(System.Math.Min(a.X, b.X), System.Math.Min(a.Y, b.Y));
+					if (placed.Add(origin))
+						AddToStroke(new PaintTileEditorAction(Template, world.Map, origin), 1);
+				}
+			}
 		}
 
 		void FloodFillWithBrush(CPos cell)
