@@ -46,6 +46,16 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("How many height steps tall each texture is. Cliffs are a multiple of this tall, so each is whole copies of the texture.")]
 		public readonly int TextureSteps = 5;
 
+		[Desc("Alternate textures, used for the faces below cells whose tile is one of AltTemplates, so a map can mix two looks of cliff. " +
+			"Both must be set and loadable, or the alternate faces use the normal textures. Same shape as EastTexture and SouthTexture.")]
+		public readonly string AltEastTexture = "";
+
+		[Desc("Alternate texture for the face below the down-left edge of a cell.")]
+		public readonly string AltSouthTexture = "";
+
+		[Desc("Template ids of the tiles that make the faces below their cell use the alternate textures (the editor's alternate rim tile).")]
+		public readonly ushort[] AltTemplates = Array.Empty<ushort>();
+
 		[Desc("Colour of the face below the down-right edge of a cell, at the top of each height step. Used if the texture can't be loaded.")]
 		public readonly Color EastColor = Color.FromArgb(124, 94, 66);
 
@@ -77,16 +87,22 @@ namespace OpenRA.Mods.RA2.Traits
 
 			// Which slice of the texture this face takes, so neighbouring faces along one wall are neighbouring slices
 			public int Slice;
+
+			// Whether the cell above the face asks for the alternate textures
+			public bool Alt;
 		}
 
 		readonly CliffFaceRendererInfo info;
 		readonly Map map;
 		readonly bool enabled;
 		readonly List<Face> faces = new();
-		readonly Dictionary<(bool East, int Slice, int Rows), Sprite> sliceCache = new();
+		readonly Dictionary<(bool East, bool Alt, int Slice, int Rows), Sprite> sliceCache = new();
+		readonly HashSet<ushort> altTemplates;
 		readonly SheetBuilder sheetBuilder;
 		readonly Sprite eastTexture;
 		readonly Sprite southTexture;
+		readonly Sprite altEastTexture;
+		readonly Sprite altSouthTexture;
 		readonly int textureCells;
 		bool dirty = true;
 		bool disposed;
@@ -98,6 +114,7 @@ namespace OpenRA.Mods.RA2.Traits
 			enabled = map.Grid.Type == MapGridType.RectangularIsometric &&
 				(info.Tilesets.Length == 0 || info.Tilesets.Contains(map.Tileset, StringComparer.OrdinalIgnoreCase));
 			textureCells = Math.Max(1, info.TextureCells);
+			altTemplates = new HashSet<ushort>(info.AltTemplates);
 
 			if (!enabled)
 				return;
@@ -112,6 +129,15 @@ namespace OpenRA.Mods.RA2.Traits
 					sheetBuilder = new SheetBuilder(SheetType.BGRA);
 					eastTexture = sheetBuilder.Add(east);
 					southTexture = sheetBuilder.Add(south);
+
+					// The alternate pair is optional, and only used if both pictures load
+					var altEast = LoadTexture(info.AltEastTexture);
+					var altSouth = LoadTexture(info.AltSouthTexture);
+					if (altEast != null && altSouth != null)
+					{
+						altEastTexture = sheetBuilder.Add(altEast);
+						altSouthTexture = sheetBuilder.Add(altSouth);
+					}
 				}
 				catch (Exception e)
 				{
@@ -120,6 +146,8 @@ namespace OpenRA.Mods.RA2.Traits
 					sheetBuilder = null;
 					eastTexture = null;
 					southTexture = null;
+					altEastTexture = null;
+					altSouthTexture = null;
 				}
 			}
 		}
@@ -154,6 +182,10 @@ namespace OpenRA.Mods.RA2.Traits
 
 			map.Height.CellEntryChanged += OnCellChanged;
 			map.Ramp.CellEntryChanged += OnCellChanged;
+
+			// The alternate rim tile changes how the faces under it are drawn
+			if (altTemplates.Count > 0)
+				map.Tiles.CellEntryChanged += OnCellChanged;
 		}
 
 		void OnCellChanged(CPos cell)
@@ -168,6 +200,9 @@ namespace OpenRA.Mods.RA2.Traits
 
 			map.Height.CellEntryChanged -= OnCellChanged;
 			map.Ramp.CellEntryChanged -= OnCellChanged;
+			if (altTemplates.Count > 0)
+				map.Tiles.CellEntryChanged -= OnCellChanged;
+
 			sheetBuilder?.Dispose();
 			disposed = true;
 		}
@@ -191,6 +226,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 				var ramp = map.Grid.Ramps[map.Ramp[cell]];
 				var centre = map.CenterOfCell(cell);
+				var alt = altEastTexture != null && altTemplates.Contains(map.Tiles[cell].Type);
 
 				// East: the cell's right and bottom corners against the top and left corners of the cell at x+1
 				var east = cell + new CVec(1, 0);
@@ -199,7 +235,11 @@ namespace OpenRA.Mods.RA2.Traits
 					var dropA = Math.Max(0, CornerZ(cell, 1) - CornerZ(east, 0));
 					var dropB = Math.Max(0, CornerZ(cell, 2) - CornerZ(east, 3));
 					if (dropA > 0 || dropB > 0)
-						faces.Add(MakeFace(centre, ramp, 1, 2, dropA, dropB, true, Mod(-cell.Y, textureCells)));
+					{
+						var face = MakeFace(centre, ramp, 1, 2, dropA, dropB, true, Mod(-cell.Y, textureCells));
+						face.Alt = alt;
+						faces.Add(face);
+					}
 				}
 
 				// South: the cell's left and bottom corners against the top and right corners of the cell at y+1
@@ -209,7 +249,11 @@ namespace OpenRA.Mods.RA2.Traits
 					var dropA = Math.Max(0, CornerZ(cell, 3) - CornerZ(south, 0));
 					var dropB = Math.Max(0, CornerZ(cell, 2) - CornerZ(south, 1));
 					if (dropA > 0 || dropB > 0)
-						faces.Add(MakeFace(centre, ramp, 3, 2, dropA, dropB, false, Mod(cell.X, textureCells)));
+					{
+						var face = MakeFace(centre, ramp, 3, 2, dropA, dropB, false, Mod(cell.X, textureCells));
+						face.Alt = alt;
+						faces.Add(face);
+					}
 				}
 			}
 		}
@@ -310,7 +354,7 @@ namespace OpenRA.Mods.RA2.Traits
 			var spriteRenderer = Game.Renderer.WorldSpriteRenderer;
 			var section = Math.Max(1, info.TextureSteps) * Step;
 			var sections = (Math.Max(face.DropA, face.DropB) + section - 1) / section;
-			var textureRows = (face.East ? eastTexture : southTexture).Bounds.Height;
+			var textureRows = FaceTexture(face.East, face.Alt).Bounds.Height;
 
 			for (var k = 0; k < sections; k++)
 			{
@@ -337,18 +381,26 @@ namespace OpenRA.Mods.RA2.Traits
 
 				var reach = Math.Max(toA - fromA, toB - fromB);
 				var rows = reach >= section ? textureRows : Math.Max(1, (int)Math.Ceiling((double)reach / section * textureRows));
-				var sprite = FaceSprite(face.East, face.Slice, rows);
+				var sprite = FaceSprite(face.East, face.Alt, face.Slice, rows);
 				spriteRenderer.DrawSprite(sprite, null, tl, tr, br, bl, float3.Ones, 1f);
 			}
 		}
 
-		Sprite FaceSprite(bool east, int slice, int rows)
+		Sprite FaceTexture(bool east, bool alt)
 		{
-			var key = (east, slice, rows);
+			if (alt && altEastTexture != null)
+				return east ? altEastTexture : altSouthTexture;
+
+			return east ? eastTexture : southTexture;
+		}
+
+		Sprite FaceSprite(bool east, bool alt, int slice, int rows)
+		{
+			var key = (east, alt, slice, rows);
 			if (sliceCache.TryGetValue(key, out var sprite))
 				return sprite;
 
-			var full = east ? eastTexture : southTexture;
+			var full = FaceTexture(east, alt);
 			var width = Math.Max(1, full.Bounds.Width / textureCells);
 			var bounds = new Rectangle(full.Bounds.X + slice * width, full.Bounds.Y, width, Math.Min(rows, full.Bounds.Height));
 			sprite = new Sprite(full.Sheet, bounds, full.Channel);

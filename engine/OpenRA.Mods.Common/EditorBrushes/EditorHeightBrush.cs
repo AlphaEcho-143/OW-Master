@@ -156,7 +156,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 				var cliffs = new List<ElevationChange>();
 				foreach (var (c, t) in EditorElevation.CliffFixups(world, affected, true))
-					cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, 0), map.Height[c], map.Height[c]));
+					cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, EditorElevation.VariantIndex(map, t, c)), map.Height[c], map.Height[c]));
 
 				if (cliffs.Count > 0)
 					Record(cliffs);
@@ -236,12 +236,13 @@ namespace OpenRA.Mods.Common.Widgets
 				if (ramp != null)
 				{
 					if (current.Type != ramp.Value)
-						changes.Add(new ElevationChange(p, current, new TerrainTile(ramp.Value, 0), map.Height[p], map.Height[p]));
+						changes.Add(new ElevationChange(p, current, new TerrainTile(ramp.Value, EditorElevation.VariantIndex(map, ramp.Value, p)), map.Height[p], map.Height[p]));
 				}
 				else if (EditorElevation.IsRamp(rule, current.Type))
 				{
 					// Nothing is higher beside it any more, so turn the ramp back into flat ground of its own terrain
-					changes.Add(new ElevationChange(p, current, new TerrainTile(EditorElevation.PlainTerrain(rule, current.Type), 0), map.Height[p], map.Height[p]));
+					var plain = EditorElevation.PlainTerrain(rule, current.Type);
+					changes.Add(new ElevationChange(p, current, new TerrainTile(plain, EditorElevation.VariantIndex(map, plain, p)), map.Height[p], map.Height[p]));
 				}
 				else
 					misses++;
@@ -333,7 +334,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var cliffs = new List<ElevationChange>();
 			foreach (var (c, t) in EditorElevation.CliffFixups(world, affected, true))
-				cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, 0), map.Height[c], map.Height[c]));
+				cliffs.Add(new ElevationChange(c, map.Tiles[c], new TerrainTile(t, EditorElevation.VariantIndex(map, t, c)), map.Height[c], map.Height[c]));
 
 			if (cliffs.Count > 0)
 				Record(cliffs);

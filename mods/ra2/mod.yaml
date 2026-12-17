@@ -203,6 +203,8 @@ TileSets:
 	ra2|tilesets/snow.yaml
 	ra2|tilesets/urban.yaml
 	ra2|tilesets/placeholder.yaml
+	ra2|tilesets/scorched.yaml
+	ra2|tilesets/ashen.yaml
 
 MapGrid:
 	Type: RectangularIsometric
@@ -295,6 +297,8 @@ SpriteSequenceFormat: TilesetSpecificSpriteSequence
 	TilesetExtensions:
 		TEMPERATE: .tem
 		PLACEHOLDER: .tem
+		SCORCHED: .tem
+		ASHEN: .tem
 		SNOW: .sno
 		URBAN: .urb
 	TilesetCodes:
@@ -302,6 +306,8 @@ SpriteSequenceFormat: TilesetSpecificSpriteSequence
 		SNOW: a
 		TEMPERATE: t
 		PLACEHOLDER: t
+		SCORCHED: t
+		ASHEN: t
 		URBAN: u
 	TilesetSuffixes:
 		SNOW: a

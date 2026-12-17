@@ -12,6 +12,27 @@
 		Tilesets: PLACEHOLDER
 		EastTexture: cliff-east.png
 		SouthTexture: cliff-south.png
+		AltEastTexture: cliff-alt-east.png
+		AltSouthTexture: cliff-alt-south.png
+		AltTemplates: 9
+		TextureCells: 4
+		TextureSteps: 5
+	CliffFaceRenderer@SCORCHED:
+		Tilesets: SCORCHED
+		EastTexture: scorched-cliff-east.png
+		SouthTexture: scorched-cliff-south.png
+		AltEastTexture: scorched-cliff-alt-east.png
+		AltSouthTexture: scorched-cliff-alt-south.png
+		AltTemplates: 9
+		TextureCells: 4
+		TextureSteps: 5
+	CliffFaceRenderer@ASHEN:
+		Tilesets: ASHEN
+		EastTexture: ashen-cliff-east.png
+		SouthTexture: ashen-cliff-south.png
+		AltEastTexture: ashen-cliff-alt-east.png
+		AltSouthTexture: ashen-cliff-alt-south.png
+		AltTemplates: 9
 		TextureCells: 4
 		TextureSteps: 5
 	ResourceRenderer:
@@ -432,10 +453,150 @@ EditorWorld:
 		Base: 1
 		Other: 2
 		EdgeSet: 64
+	EditorAutoTileRule@DIRTWATER:
+		Tileset: PLACEHOLDER
+		Base: 1
+		Other: 4
+		EdgeSet: 80
+	EditorAutoTileRule@SANDWATER:
+		Tileset: PLACEHOLDER
+		Base: 2
+		Other: 4
+		EdgeSet: 460
+	EditorAutoTileRule@CONCRETEGRASS:
+		Tileset: PLACEHOLDER
+		Base: 5
+		Other: 0
+		EdgeSet: 480
+	EditorAutoTileRule@CONCRETEDIRT:
+		Tileset: PLACEHOLDER
+		Base: 5
+		Other: 1
+		EdgeSet: 500
+	EditorAutoTileRule@CONCRETESAND:
+		Tileset: PLACEHOLDER
+		Base: 5
+		Other: 2
+		EdgeSet: 520
 	EditorElevationRule@PLACEHOLDER:
 		Tileset: PLACEHOLDER
 		Base: 0
 		Rim: 8
+		AltRim: 9
+		RampSet: 100
+		CliffSteps: 5
+		RampVariants:
+			1: 120
+			2: 140
+			3: 160
+			5: 180
+	EditorAutoTileRule@GRASSDIRT-SCORCHED:
+		Tileset: SCORCHED
+		Base: 0
+		Other: 1
+		EdgeSet: 16
+	EditorAutoTileRule@GRASSSAND-SCORCHED:
+		Tileset: SCORCHED
+		Base: 0
+		Other: 2
+		EdgeSet: 32
+	EditorAutoTileRule@GRASSWATER-SCORCHED:
+		Tileset: SCORCHED
+		Base: 0
+		Other: 4
+		EdgeSet: 48
+	EditorAutoTileRule@DIRTSAND-SCORCHED:
+		Tileset: SCORCHED
+		Base: 1
+		Other: 2
+		EdgeSet: 64
+	EditorAutoTileRule@DIRTWATER-SCORCHED:
+		Tileset: SCORCHED
+		Base: 1
+		Other: 4
+		EdgeSet: 80
+	EditorAutoTileRule@SANDWATER-SCORCHED:
+		Tileset: SCORCHED
+		Base: 2
+		Other: 4
+		EdgeSet: 460
+	EditorAutoTileRule@CONCRETEGRASS-SCORCHED:
+		Tileset: SCORCHED
+		Base: 5
+		Other: 0
+		EdgeSet: 480
+	EditorAutoTileRule@CONCRETEDIRT-SCORCHED:
+		Tileset: SCORCHED
+		Base: 5
+		Other: 1
+		EdgeSet: 500
+	EditorAutoTileRule@CONCRETESAND-SCORCHED:
+		Tileset: SCORCHED
+		Base: 5
+		Other: 2
+		EdgeSet: 520
+	EditorElevationRule@SCORCHED:
+		Tileset: SCORCHED
+		Base: 0
+		Rim: 8
+		AltRim: 9
+		RampSet: 100
+		CliffSteps: 5
+		RampVariants:
+			1: 120
+			2: 140
+			3: 160
+			5: 180
+	EditorAutoTileRule@GRASSDIRT-ASHEN:
+		Tileset: ASHEN
+		Base: 0
+		Other: 1
+		EdgeSet: 16
+	EditorAutoTileRule@GRASSSAND-ASHEN:
+		Tileset: ASHEN
+		Base: 0
+		Other: 2
+		EdgeSet: 32
+	EditorAutoTileRule@GRASSWATER-ASHEN:
+		Tileset: ASHEN
+		Base: 0
+		Other: 4
+		EdgeSet: 48
+	EditorAutoTileRule@DIRTSAND-ASHEN:
+		Tileset: ASHEN
+		Base: 1
+		Other: 2
+		EdgeSet: 64
+	EditorAutoTileRule@DIRTWATER-ASHEN:
+		Tileset: ASHEN
+		Base: 1
+		Other: 4
+		EdgeSet: 80
+	EditorAutoTileRule@SANDWATER-ASHEN:
+		Tileset: ASHEN
+		Base: 2
+		Other: 4
+		EdgeSet: 460
+	EditorAutoTileRule@CONCRETEGRASS-ASHEN:
+		Tileset: ASHEN
+		Base: 5
+		Other: 0
+		EdgeSet: 480
+	EditorAutoTileRule@CONCRETEDIRT-ASHEN:
+		Tileset: ASHEN
+		Base: 5
+		Other: 1
+		EdgeSet: 500
+	EditorAutoTileRule@CONCRETESAND-ASHEN:
+		Tileset: ASHEN
+		Base: 5
+		Other: 2
+		EdgeSet: 520
+	EditorElevationRule@ASHEN:
+		Tileset: ASHEN
+		Base: 0
+		Rim: 8
+		AltRim: 9
 		RampSet: 100
 		CliffSteps: 5
 		RampVariants:

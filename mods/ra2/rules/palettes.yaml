@@ -9,6 +9,16 @@
 		Tileset: PLACEHOLDER
 		Filename: isotem.pal
 		ShadowIndex: 1
+	PaletteFromFile@terrain-temperate-scorched:
+		Name: terrain
+		Tileset: SCORCHED
+		Filename: isotem.pal
+		ShadowIndex: 1
+	PaletteFromFile@terrain-temperate-ashen:
+		Name: terrain
+		Tileset: ASHEN
+		Filename: isotem.pal
+		ShadowIndex: 1
 	PaletteFromFile@terrain-snow:
 		Name: terrain
 		Tileset: SNOW
@@ -37,6 +47,16 @@
 		Tileset: PLACEHOLDER
 		Filename: unittem.pal
 		ShadowIndex: 1
+	PaletteFromFile@playertem-scorched:
+		Name: player
+		Tileset: SCORCHED
+		Filename: unittem.pal
+		ShadowIndex: 1
+	PaletteFromFile@playertem-ashen:
+		Name: player
+		Tileset: ASHEN
+		Filename: unittem.pal
+		ShadowIndex: 1
 	PaletteFromFile@temperatecity:
 		Name: city
 		Tileset: TEMPERATE
@@ -45,6 +65,16 @@
 	PaletteFromFile@temperatecity-placeholder:
 		Name: city
 		Tileset: PLACEHOLDER
+		Filename: citytem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperatecity-scorched:
+		Name: city
+		Tileset: SCORCHED
+		Filename: citytem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperatecity-ashen:
+		Name: city
+		Tileset: ASHEN
 		Filename: citytem.pal
 		ShadowIndex: 1
 	PaletteFromFile@snowcity:
@@ -65,6 +95,16 @@
 	PaletteFromFile@temperateliberty-placeholder:
 		Name: liberty
 		Tileset: PLACEHOLDER
+		Filename: libtem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperateliberty-scorched:
+		Name: liberty
+		Tileset: SCORCHED
+		Filename: libtem.pal
+		ShadowIndex: 1
+	PaletteFromFile@temperateliberty-ashen:
+		Name: liberty
+		Tileset: ASHEN
 		Filename: libtem.pal
 		ShadowIndex: 1
 	PaletteFromFile@snowliberty:

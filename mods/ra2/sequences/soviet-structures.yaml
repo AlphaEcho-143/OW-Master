@@ -21,6 +21,8 @@ nacnst:
 		TilesetFilenames:
 			TEMPERATE: ntcnstmk.shp
 			PLACEHOLDER: ntcnstmk.shp
+			SCORCHED: ntcnstmk.shp
+			ASHEN: ntcnstmk.shp
 			SNOW: nacnstmk.shp
 			URBAN: nucnstmk.shp
 		Length: 31
@@ -115,6 +117,8 @@ napowr:
 		TilesetFilenames:
 			TEMPERATE: ntpowrmk.shp
 			PLACEHOLDER: ntpowrmk.shp
+			SCORCHED: ntpowrmk.shp
+			ASHEN: ntpowrmk.shp
 			SNOW: napowrmk.shp
 			URBAN: nupowrmk.shp
 		Length: 26
@@ -145,6 +149,8 @@ nahand:
 		TilesetFilenames:
 			TEMPERATE: nthandmk.shp
 			PLACEHOLDER: nthandmk.shp
+			SCORCHED: nthandmk.shp
+			ASHEN: nthandmk.shp
 			SNOW: nahandmk.shp
 			URBAN: nuhandmk.shp
 	icon:
@@ -167,6 +173,8 @@ narefn:
 		TilesetFilenames:
 			TEMPERATE: ntrefnmk.shp
 			PLACEHOLDER: ntrefnmk.shp
+			SCORCHED: ntrefnmk.shp
+			ASHEN: ntrefnmk.shp
 			SNOW: narefnmk.shp
 			URBAN: nurefnmk.shp
 		Length: 26
@@ -237,6 +245,8 @@ naradr:
 		TilesetFilenames:
 			TEMPERATE: ntradrmk.shp
 			PLACEHOLDER: ntradrmk.shp
+			SCORCHED: ntradrmk.shp
+			ASHEN: ntradrmk.shp
 			SNOW: naradrmk.shp
 			URBAN: nuradrmk.shp
 		Length: 30
@@ -338,6 +348,8 @@ naweap:
 		TilesetFilenames:
 			TEMPERATE: ntweapmk.shp
 			PLACEHOLDER: ntweapmk.shp
+			SCORCHED: ntweapmk.shp
+			ASHEN: ntweapmk.shp
 			SNOW: naweapmk.shp
 			URBAN: nuweapmk.shp
 	icon:
@@ -406,6 +418,8 @@ nayard:
 		TilesetFilenames:
 			TEMPERATE: ntyardmk.shp
 			PLACEHOLDER: ntyardmk.shp
+			SCORCHED: ntyardmk.shp
+			ASHEN: ntyardmk.shp
 			SNOW: nayardmk.shp
 			URBAN: nuyardmk.shp
 	repair:
@@ -477,6 +491,8 @@ nadept:
 		TilesetFilenames:
 			TEMPERATE: ntdeptmk.shp
 			PLACEHOLDER: ntdeptmk.shp
+			SCORCHED: ntdeptmk.shp
+			ASHEN: ntdeptmk.shp
 			SNOW: nadeptmk.shp
 			URBAN: nudeptmk.shp
 	repair:
@@ -540,6 +556,8 @@ nanrct:
 		TilesetFilenames:
 			TEMPERATE: ntnrctmk.shp
 			PLACEHOLDER: ntnrctmk.shp
+			SCORCHED: ntnrctmk.shp
+			ASHEN: ntnrctmk.shp
 			SNOW: nanrctmk.shp
 			URBAN: nunrctmk.shp
 	icon:
@@ -568,6 +586,8 @@ natech:
 		TilesetFilenames:
 			TEMPERATE: nttechmk.shp
 			PLACEHOLDER: nttechmk.shp
+			SCORCHED: nttechmk.shp
+			ASHEN: nttechmk.shp
 			SNOW: natechmk.shp
 			URBAN: nutechmk.shp
 	icon:
@@ -603,6 +623,8 @@ naclon:
 		TilesetFilenames:
 			TEMPERATE: ntclonmk.shp
 			PLACEHOLDER: ntclonmk.shp
+			SCORCHED: ntclonmk.shp
+			ASHEN: ntclonmk.shp
 			SNOW: naclonmk.shp
 			URBAN: nuclonmk.shp
 	icon:
@@ -646,6 +668,8 @@ napsis:
 		TilesetFilenames:
 			TEMPERATE: ntpsismk.shp
 			PLACEHOLDER: ntpsismk.shp
+			SCORCHED: ntpsismk.shp
+			ASHEN: ntpsismk.shp
 			SNOW: napsismk.shp
 			URBAN: nupsismk.shp
 		Length: 24
@@ -684,6 +708,8 @@ namisl:
 		TilesetFilenames:
 			TEMPERATE: ntmislmk.shp
 			PLACEHOLDER: ntmislmk.shp
+			SCORCHED: ntmislmk.shp
+			ASHEN: ntmislmk.shp
 			SNOW: namislmk.shp
 			URBAN: numislmk.shp
 		Length: 26
@@ -726,6 +752,8 @@ nairon:
 		TilesetFilenames:
 			TEMPERATE: ntironmk.shp
 			PLACEHOLDER: ntironmk.shp
+			SCORCHED: ntironmk.shp
+			ASHEN: ntironmk.shp
 			SNOW: naironmk.shp
 			URBAN: nuironmk.shp
 	icon:
@@ -737,6 +765,8 @@ nawall:
 		TilesetFilenames:
 			TEMPERATE: ntwall.shp
 			PLACEHOLDER: ntwall.shp
+			SCORCHED: ntwall.shp
+			ASHEN: ntwall.shp
 			SNOW: nawall.shp
 			URBAN: nuwall.shp
 	icon:
@@ -769,6 +799,8 @@ nalasr:
 		TilesetFilenames:
 			TEMPERATE: ntlasrmk.shp
 			PLACEHOLDER: ntlasrmk.shp
+			SCORCHED: ntlasrmk.shp
+			ASHEN: ntlasrmk.shp
 			SNOW: nalasrmk.shp
 			URBAN: nulasrmk.shp
 		Length: 12
@@ -834,6 +866,8 @@ tesla:
 		TilesetFilenames:
 			TEMPERATE: nttslamk.shp
 			PLACEHOLDER: nttslamk.shp
+			SCORCHED: nttslamk.shp
+			ASHEN: nttslamk.shp
 			SNOW: natslamk.shp
 			URBAN: nutslamk.shp
 	icon:
@@ -866,6 +900,8 @@ naflak:
 		TilesetFilenames:
 			TEMPERATE: ntflakmk.shp
 			PLACEHOLDER: ntflakmk.shp
+			SCORCHED: ntflakmk.shp
+			ASHEN: ntflakmk.shp
 			SNOW: naflakmk.shp
 			URBAN: nuflakmk.shp
 		Length: 9

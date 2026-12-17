@@ -305,7 +305,8 @@ namespace OpenRA.Mods.Common.Widgets
 						if (repaint != null && terrainTemplate.Size.X == 1 && terrainTemplate.Size.Y == 1)
 							placed = repaint(mapTiles[c].Type, template) ?? template;
 
-						mapTiles[c] = new TerrainTile(placed, index);
+						// The tile index belongs to the painted template: a swapped-in ramp has its own single picture
+						mapTiles[c] = new TerrainTile(placed, placed == template ? index : (byte)0);
 						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}
@@ -534,7 +535,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var edge = ((ITemplatedTerrainInfo)map.Rules.TerrainInfo).Templates[edgeTemplate];
 			undoTiles.Push(new UndoTile(c, mapTiles[c], mapHeight[c]));
-			mapTiles[c] = new TerrainTile(edgeTemplate, 0);
+			mapTiles[c] = new TerrainTile(edgeTemplate, EditorElevation.VariantIndex(map, edgeTemplate, c));
 			mapHeight[c] = (byte)(mapHeight[c] + edge[0].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 		}
 
@@ -564,7 +565,8 @@ namespace OpenRA.Mods.Common.Widgets
 						if (repaint != null && terrainTemplate.Size.X == 1 && terrainTemplate.Size.Y == 1)
 							placed = repaint(mapTiles[c].Type, template) ?? template;
 
-						mapTiles[c] = new TerrainTile(placed, index);
+						// The tile index belongs to the painted template: a swapped-in ramp has its own single picture
+						mapTiles[c] = new TerrainTile(placed, placed == template ? index : (byte)0);
 						mapHeight[c] = (byte)(baseHeight + terrainTemplate[index].Height).Clamp(0, map.Grid.MaximumTerrainHeight);
 					}
 				}

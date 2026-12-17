@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using OpenRA.Mods.Common.Terrain;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits
@@ -32,6 +33,10 @@ namespace OpenRA.Mods.Common.Traits
 
 		[Desc("Template id of the flat impassable tile used on the high cells along a cliff.")]
 		public readonly ushort Rim = 0;
+
+		[Desc("Template id of an alternate rim tile. It works exactly like Rim, but the CliffFaceRenderer draws the cliff faces below it with its",
+			"alternate textures, so painting this tile over a rim cell changes how the cliff under it looks. 65535 means the tileset has none.")]
+		public readonly ushort AltRim = ushort.MaxValue;
 
 		[Desc("Template id of the first of the 20 ramp tiles (ramp type 1). Ramp type n is RampSet + n - 1.")]
 		public readonly ushort RampSet = 0;
@@ -146,18 +151,37 @@ namespace OpenRA.Mods.Common.Traits
 				if (template >= kv.Value && template < kv.Value + RampTypes)
 					return kv.Key;
 
-			return template == rule.Rim ? rule.Base : template;
+			return template == rule.Rim || template == rule.AltRim ? rule.Base : template;
 		}
 
 		// Tiles the tools may turn into a ramp: plain ground that has a ramp of its own, and the rim
 		static bool CanBecomeRamp(EditorElevationRuleInfo rule, ushort template)
 		{
-			return template == rule.Base || template == rule.Rim || rule.RampVariants.ContainsKey(template);
+			return template == rule.Base || template == rule.Rim || template == rule.AltRim || rule.RampVariants.ContainsKey(template);
 		}
 
 		public static bool IsCliffTile(EditorElevationRuleInfo rule, ushort template)
 		{
-			return template == rule.Rim;
+			return template == rule.Rim || template == rule.AltRim;
+		}
+
+		/// <summary>
+		/// The tile variant to give a cell that is set to a template by the tools: a template with several interchangeable
+		/// pictures (PickAny) gets one picked from the cell position, so repainted ground is not all the same picture. Any
+		/// other template has only variant 0.
+		/// </summary>
+		public static byte VariantIndex(Map map, ushort template, CPos cell)
+		{
+			if (map.Rules.TerrainInfo is ITemplatedTerrainInfo info && info.Templates.TryGetValue(template, out var t) && t.PickAny && t.TilesCount > 1)
+			{
+				unchecked
+				{
+					var hash = (cell.X * 73856093) ^ (cell.Y * 19349663);
+					return (byte)((hash & 0x7fffffff) % t.TilesCount);
+				}
+			}
+
+			return 0;
 		}
 
 		// The drop from a cell to its neighbour in a direction. A ramp only counts as the way through the cliff if it
@@ -295,7 +319,7 @@ namespace OpenRA.Mods.Common.Traits
 
 				ushort target;
 				if (dE >= 2 || dS >= 2 || dW >= 2 || dN >= 2)
-					target = rule.Rim;
+					target = current == rule.AltRim ? current : rule.Rim;
 				else if (IsCliffTile(rule, current))
 					target = rule.Base;
 				else

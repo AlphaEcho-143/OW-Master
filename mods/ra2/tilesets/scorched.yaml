@@ -1,0 +1,6764 @@
+General:
+	Name: Scorched
+	Id: SCORCHED
+	Extensions: .png
+	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
+	EditorTemplateOrder: Scorched Base, Scorched Grass-Dirt, Scorched Grass-Sand, Scorched Grass-Water, Scorched Dirt-Sand, Scorched Dirt-Water, Scorched Sand-Water, Scorched Concrete-Grass, Scorched Concrete-Dirt, Scorched Concrete-Sand, Scorched Ramps
+	SheetSize: 2048
+	EnableDepth: true
+
+Terrain:
+	TerrainType@Clear:
+		Type: Clear
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Road:
+		Type: Road
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Bridge:
+		Type: Bridge
+		Color: 403C34
+		TargetTypes: Ground
+	TerrainType@Rail:
+		Type: Rail
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Impassable:
+		Type: Impassable
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Water:
+		Type: Water
+		Color: 745537
+		TargetTypes: Water
+	TerrainType@DirtRoad:
+		Type: DirtRoad
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Rough:
+		Type: Rough
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Cliff:
+		Type: Cliff
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Ore:
+		Type: Ore
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 948060
+		TargetTypes: Ground
+	TerrainType@Gems:
+		Type: Gems
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+	TerrainType@Cycorpses:
+		Type: Cycorpses
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+
+
+Templates:
+	Template@0:
+		Categories: Scorched Base
+		Id: 0
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 0
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@1:
+		Categories: Scorched Base
+		Id: 1
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 1
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 836439
+				MaxColor: 906F40
+	Template@2:
+		Categories: Scorched Base
+		Id: 2
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 2
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: CCB772
+				MaxColor: E1CA7F
+	Template@3:
+		Categories: Scorched Base
+		Id: 3
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 3
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 45672C
+				MaxColor: 4C7231
+	Template@4:
+		Categories: Scorched Base
+		Id: 4
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 4
+		Size: 1, 1
+		Tiles:
+			0: Water
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2B68AB
+				MaxColor: 3073BD
+	Template@5:
+		Categories: Scorched Base
+		Id: 5
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 5
+		Size: 1, 1
+		Tiles:
+			0: Road
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@6:
+		Categories: Scorched Base
+		Id: 6
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 6
+		Size: 1, 1
+		Tiles:
+			0: Impassable
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 636363
+				MaxColor: 6E6E6E
+	Template@7:
+		Categories: Scorched Base
+		Id: 7
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 7
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 544334
+				MaxColor: 5D4A39
+	Template@8:
+		Categories: Scorched Base
+		Id: 8
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@9:
+		Categories: Scorched Base
+		Id: 9
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 9
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8D7138
+				MaxColor: 9C7C3D
+	Template@16:
+		Categories: Scorched Grass-Dirt
+		Id: 16
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 10
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@17:
+		Categories: Scorched Grass-Dirt
+		Id: 17
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 11
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F8837
+				MaxColor: 69973C
+	Template@18:
+		Categories: Scorched Grass-Dirt
+		Id: 18
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 12
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F8837
+				MaxColor: 69973C
+	Template@19:
+		Categories: Scorched Grass-Dirt
+		Id: 19
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 13
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 658237
+				MaxColor: 708F3C
+	Template@20:
+		Categories: Scorched Grass-Dirt
+		Id: 20
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 14
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F8837
+				MaxColor: 69973C
+	Template@21:
+		Categories: Scorched Grass-Dirt
+		Id: 21
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 15
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 668137
+				MaxColor: 718E3C
+	Template@22:
+		Categories: Scorched Grass-Dirt
+		Id: 22
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 16
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 658237
+				MaxColor: 708F3C
+	Template@23:
+		Categories: Scorched Grass-Dirt
+		Id: 23
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 17
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C7B38
+				MaxColor: 77883D
+	Template@24:
+		Categories: Scorched Grass-Dirt
+		Id: 24
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 18
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E8937
+				MaxColor: 67983C
+	Template@25:
+		Categories: Scorched Grass-Dirt
+		Id: 25
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 19
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 658237
+				MaxColor: 708F3C
+	Template@26:
+		Categories: Scorched Grass-Dirt
+		Id: 26
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 20
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 678038
+				MaxColor: 728D3D
+	Template@27:
+		Categories: Scorched Grass-Dirt
+		Id: 27
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 21
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C7B38
+				MaxColor: 77883D
+	Template@28:
+		Categories: Scorched Grass-Dirt
+		Id: 28
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 22
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 658237
+				MaxColor: 708F3C
+	Template@29:
+		Categories: Scorched Grass-Dirt
+		Id: 29
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 23
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C7B38
+				MaxColor: 77883D
+	Template@30:
+		Categories: Scorched Grass-Dirt
+		Id: 30
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 24
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C7B38
+				MaxColor: 77883D
+	Template@31:
+		Categories: Scorched Grass-Dirt
+		Id: 31
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 25
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727538
+				MaxColor: 7E823D
+	Template@32:
+		Categories: Scorched Grass-Sand
+		Id: 32
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@33:
+		Categories: Scorched Grass-Sand
+		Id: 33
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 27
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C9841
+				MaxColor: 77A848
+	Template@34:
+		Categories: Scorched Grass-Sand
+		Id: 34
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 28
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6D9842
+				MaxColor: 78A949
+	Template@35:
+		Categories: Scorched Grass-Sand
+		Id: 35
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 29
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7F9E4B
+				MaxColor: 8CAF52
+	Template@36:
+		Categories: Scorched Grass-Sand
+		Id: 36
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 30
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C9841
+				MaxColor: 77A848
+	Template@37:
+		Categories: Scorched Grass-Sand
+		Id: 37
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 31
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 829F4C
+				MaxColor: 8FB054
+	Template@38:
+		Categories: Scorched Grass-Sand
+		Id: 38
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 32
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7F9E4B
+				MaxColor: 8CAF52
+	Template@39:
+		Categories: Scorched Grass-Sand
+		Id: 39
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 33
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 90A453
+				MaxColor: 9FB55C
+	Template@40:
+		Categories: Scorched Grass-Sand
+		Id: 40
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 34
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6B9841
+				MaxColor: 76A848
+	Template@41:
+		Categories: Scorched Grass-Sand
+		Id: 41
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 35
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7D9D4A
+				MaxColor: 8AAE51
+	Template@42:
+		Categories: Scorched Grass-Sand
+		Id: 42
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 36
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 839F4C
+				MaxColor: 90B055
+	Template@43:
+		Categories: Scorched Grass-Sand
+		Id: 43
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 37
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 90A453
+				MaxColor: 9FB55C
+	Template@44:
+		Categories: Scorched Grass-Sand
+		Id: 44
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 38
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7D9D4A
+				MaxColor: 8AAE51
+	Template@45:
+		Categories: Scorched Grass-Sand
+		Id: 45
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 39
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8FA353
+				MaxColor: 9EB45C
+	Template@46:
+		Categories: Scorched Grass-Sand
+		Id: 46
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 40
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 90A453
+				MaxColor: 9FB55C
+	Template@47:
+		Categories: Scorched Grass-Sand
+		Id: 47
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 41
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9DA85B
+				MaxColor: AEB964
+	Template@48:
+		Categories: Scorched Grass-Water
+		Id: 48
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 42
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@49:
+		Categories: Scorched Grass-Water
+		Id: 49
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 43
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E894C
+				MaxColor: 579854
+	Template@50:
+		Categories: Scorched Grass-Water
+		Id: 50
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 44
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D894C
+				MaxColor: 569855
+	Template@51:
+		Categories: Scorched Grass-Water
+		Id: 51
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 45
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48835E
+				MaxColor: 4F9067
+	Template@52:
+		Categories: Scorched Grass-Water
+		Id: 52
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 46
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E894C
+				MaxColor: 579854
+	Template@53:
+		Categories: Scorched Grass-Water
+		Id: 53
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 47
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 468260
+				MaxColor: 4D8F6B
+	Template@54:
+		Categories: Scorched Grass-Water
+		Id: 54
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 48
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48835E
+				MaxColor: 4F9067
+	Template@55:
+		Categories: Scorched Grass-Water
+		Id: 55
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 49
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 417D6F
+				MaxColor: 488A7A
+	Template@56:
+		Categories: Scorched Grass-Water
+		Id: 56
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 50
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E894B
+				MaxColor: 579852
+	Template@57:
+		Categories: Scorched Grass-Water
+		Id: 57
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 51
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48845D
+				MaxColor: 4F9166
+	Template@58:
+		Categories: Scorched Grass-Water
+		Id: 58
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 52
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 468261
+				MaxColor: 4D8F6C
+	Template@59:
+		Categories: Scorched Grass-Water
+		Id: 59
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 53
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 417D6F
+				MaxColor: 488A7A
+	Template@60:
+		Categories: Scorched Grass-Water
+		Id: 60
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 54
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48845D
+				MaxColor: 4F9166
+	Template@61:
+		Categories: Scorched Grass-Water
+		Id: 61
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 55
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 417D6E
+				MaxColor: 488A79
+	Template@62:
+		Categories: Scorched Grass-Water
+		Id: 62
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 56
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 417D6F
+				MaxColor: 488A7A
+	Template@63:
+		Categories: Scorched Grass-Water
+		Id: 63
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 57
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C787D
+				MaxColor: 43858A
+	Template@64:
+		Categories: Scorched Dirt-Sand
+		Id: 64
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 58
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 836439
+				MaxColor: 906F40
+	Template@65:
+		Categories: Scorched Dirt-Sand
+		Id: 65
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 59
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 907344
+				MaxColor: 9F804B
+	Template@66:
+		Categories: Scorched Dirt-Sand
+		Id: 66
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 60
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 917445
+				MaxColor: A0814C
+	Template@67:
+		Categories: Scorched Dirt-Sand
+		Id: 67
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 61
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9B814D
+				MaxColor: AC8E56
+	Template@68:
+		Categories: Scorched Dirt-Sand
+		Id: 68
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 62
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 907344
+				MaxColor: 9F804B
+	Template@69:
+		Categories: Scorched Dirt-Sand
+		Id: 69
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 63
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9D834E
+				MaxColor: AE9057
+	Template@70:
+		Categories: Scorched Dirt-Sand
+		Id: 70
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 64
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9B814D
+				MaxColor: AC8E56
+	Template@71:
+		Categories: Scorched Dirt-Sand
+		Id: 71
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 65
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A78D56
+				MaxColor: B89C5F
+	Template@72:
+		Categories: Scorched Dirt-Sand
+		Id: 72
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 66
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 907344
+				MaxColor: 9F804B
+	Template@73:
+		Categories: Scorched Dirt-Sand
+		Id: 73
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 67
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9A804C
+				MaxColor: AB8D55
+	Template@74:
+		Categories: Scorched Dirt-Sand
+		Id: 74
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 68
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9E844F
+				MaxColor: AF9158
+	Template@75:
+		Categories: Scorched Dirt-Sand
+		Id: 75
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 69
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A78D56
+				MaxColor: B89C5F
+	Template@76:
+		Categories: Scorched Dirt-Sand
+		Id: 76
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 70
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9A804C
+				MaxColor: AB8D55
+	Template@77:
+		Categories: Scorched Dirt-Sand
+		Id: 77
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 71
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A68C55
+				MaxColor: B79B5E
+	Template@78:
+		Categories: Scorched Dirt-Sand
+		Id: 78
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 72
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A78D56
+				MaxColor: B89C5F
+	Template@79:
+		Categories: Scorched Dirt-Sand
+		Id: 79
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 73
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AF975C
+				MaxColor: C2A665
+	Template@80:
+		Categories: Scorched Dirt-Water
+		Id: 80
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 74
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 836439
+				MaxColor: 906F40
+	Template@81:
+		Categories: Scorched Dirt-Water
+		Id: 81
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 75
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 72654E
+				MaxColor: 7F7057
+	Template@82:
+		Categories: Scorched Dirt-Water
+		Id: 82
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 76
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 72654F
+				MaxColor: 7E7058
+	Template@83:
+		Categories: Scorched Dirt-Water
+		Id: 83
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 77
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 646560
+				MaxColor: 6F706B
+	Template@84:
+		Categories: Scorched Dirt-Water
+		Id: 84
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 78
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 72654E
+				MaxColor: 7F7057
+	Template@85:
+		Categories: Scorched Dirt-Water
+		Id: 85
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 79
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 626563
+				MaxColor: 6D706E
+	Template@86:
+		Categories: Scorched Dirt-Water
+		Id: 86
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 80
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 646560
+				MaxColor: 6F706B
+	Template@87:
+		Categories: Scorched Dirt-Water
+		Id: 87
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 81
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 586672
+				MaxColor: 61717E
+	Template@88:
+		Categories: Scorched Dirt-Water
+		Id: 88
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 82
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 72654D
+				MaxColor: 7F7056
+	Template@89:
+		Categories: Scorched Dirt-Water
+		Id: 89
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 83
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 66655F
+				MaxColor: 717069
+	Template@90:
+		Categories: Scorched Dirt-Water
+		Id: 90
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 84
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 616664
+				MaxColor: 6C716F
+	Template@91:
+		Categories: Scorched Dirt-Water
+		Id: 91
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 85
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 586672
+				MaxColor: 61717E
+	Template@92:
+		Categories: Scorched Dirt-Water
+		Id: 92
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 86
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 66655F
+				MaxColor: 717069
+	Template@93:
+		Categories: Scorched Dirt-Water
+		Id: 93
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 87
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 596670
+				MaxColor: 62717B
+	Template@94:
+		Categories: Scorched Dirt-Water
+		Id: 94
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 88
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 586672
+				MaxColor: 61717E
+	Template@95:
+		Categories: Scorched Dirt-Water
+		Id: 95
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 89
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D667E
+				MaxColor: 56718B
+	Template@460:
+		Categories: Scorched Sand-Water
+		Id: 460
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 90
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: CCB772
+				MaxColor: E1CA7F
+	Template@461:
+		Categories: Scorched Sand-Water
+		Id: 461
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 91
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AEA97D
+				MaxColor: C1BA8A
+	Template@462:
+		Categories: Scorched Sand-Water
+		Id: 462
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 92
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: ACA87E
+				MaxColor: BFB98B
+	Template@463:
+		Categories: Scorched Sand-Water
+		Id: 463
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 93
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 959B85
+				MaxColor: A4AC94
+	Template@464:
+		Categories: Scorched Sand-Water
+		Id: 464
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 94
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AEA97D
+				MaxColor: C1BA8A
+	Template@465:
+		Categories: Scorched Sand-Water
+		Id: 465
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 95
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 919A87
+				MaxColor: A0AB96
+	Template@466:
+		Categories: Scorched Sand-Water
+		Id: 466
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 96
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 959B85
+				MaxColor: A4AC94
+	Template@467:
+		Categories: Scorched Sand-Water
+		Id: 467
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 97
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7D908E
+				MaxColor: 8A9F9D
+	Template@468:
+		Categories: Scorched Sand-Water
+		Id: 468
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 98
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AFA97D
+				MaxColor: C2BA8A
+	Template@469:
+		Categories: Scorched Sand-Water
+		Id: 469
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 99
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 979D85
+				MaxColor: A6AE94
+	Template@470:
+		Categories: Scorched Sand-Water
+		Id: 470
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 100
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8F9987
+				MaxColor: 9EAA96
+	Template@471:
+		Categories: Scorched Sand-Water
+		Id: 471
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 101
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7D908E
+				MaxColor: 8A9F9D
+	Template@472:
+		Categories: Scorched Sand-Water
+		Id: 472
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 102
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 979D85
+				MaxColor: A6AE94
+	Template@473:
+		Categories: Scorched Sand-Water
+		Id: 473
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 103
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7F918D
+				MaxColor: 8CA09C
+	Template@474:
+		Categories: Scorched Sand-Water
+		Id: 474
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 104
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7D908E
+				MaxColor: 8A9F9D
+	Template@475:
+		Categories: Scorched Sand-Water
+		Id: 475
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 105
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6A8795
+				MaxColor: 7596A4
+	Template@480:
+		Categories: Scorched Concrete-Grass
+		Id: 480
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 106
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@481:
+		Categories: Scorched Concrete-Grass
+		Id: 481
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 107
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7A8573
+				MaxColor: 879380
+	Template@482:
+		Categories: Scorched Concrete-Grass
+		Id: 482
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 108
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 798572
+				MaxColor: 86937F
+	Template@483:
+		Categories: Scorched Concrete-Grass
+		Id: 483
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 109
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 728767
+				MaxColor: 7F9672
+	Template@484:
+		Categories: Scorched Concrete-Grass
+		Id: 484
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 110
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7A8573
+				MaxColor: 879380
+	Template@485:
+		Categories: Scorched Concrete-Grass
+		Id: 485
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 111
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 728766
+				MaxColor: 7E9671
+	Template@486:
+		Categories: Scorched Concrete-Grass
+		Id: 486
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 112
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 728767
+				MaxColor: 7F9672
+	Template@487:
+		Categories: Scorched Concrete-Grass
+		Id: 487
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 113
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C895D
+				MaxColor: 779866
+	Template@488:
+		Categories: Scorched Concrete-Grass
+		Id: 488
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 114
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7A8574
+				MaxColor: 879381
+	Template@489:
+		Categories: Scorched Concrete-Grass
+		Id: 489
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 115
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 738669
+				MaxColor: 809574
+	Template@490:
+		Categories: Scorched Concrete-Grass
+		Id: 490
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 116
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 728765
+				MaxColor: 7E9670
+	Template@491:
+		Categories: Scorched Concrete-Grass
+		Id: 491
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 117
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C895D
+				MaxColor: 779866
+	Template@492:
+		Categories: Scorched Concrete-Grass
+		Id: 492
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 118
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 738669
+				MaxColor: 809574
+	Template@493:
+		Categories: Scorched Concrete-Grass
+		Id: 493
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 119
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6D895D
+				MaxColor: 789866
+	Template@494:
+		Categories: Scorched Concrete-Grass
+		Id: 494
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 120
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6C895D
+				MaxColor: 779866
+	Template@495:
+		Categories: Scorched Concrete-Grass
+		Id: 495
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 121
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 678B53
+				MaxColor: 729A5C
+	Template@500:
+		Categories: Scorched Concrete-Dirt
+		Id: 500
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 122
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@501:
+		Categories: Scorched Concrete-Dirt
+		Id: 501
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 123
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827C74
+				MaxColor: 8F8981
+	Template@502:
+		Categories: Scorched Concrete-Dirt
+		Id: 502
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 124
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827C73
+				MaxColor: 8F8980
+	Template@503:
+		Categories: Scorched Concrete-Dirt
+		Id: 503
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 125
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827769
+				MaxColor: 8F8474
+	Template@504:
+		Categories: Scorched Concrete-Dirt
+		Id: 504
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 126
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827C74
+				MaxColor: 8F8981
+	Template@505:
+		Categories: Scorched Concrete-Dirt
+		Id: 505
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 127
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827767
+				MaxColor: 8F8472
+	Template@506:
+		Categories: Scorched Concrete-Dirt
+		Id: 506
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 128
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827769
+				MaxColor: 8F8474
+	Template@507:
+		Categories: Scorched Concrete-Dirt
+		Id: 507
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 129
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82735F
+				MaxColor: 8F8069
+	Template@508:
+		Categories: Scorched Concrete-Dirt
+		Id: 508
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 130
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827C74
+				MaxColor: 8F8981
+	Template@509:
+		Categories: Scorched Concrete-Dirt
+		Id: 509
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 131
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82786A
+				MaxColor: 8F8575
+	Template@510:
+		Categories: Scorched Concrete-Dirt
+		Id: 510
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 132
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 827666
+				MaxColor: 8F8371
+	Template@511:
+		Categories: Scorched Concrete-Dirt
+		Id: 511
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 133
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82735F
+				MaxColor: 8F8069
+	Template@512:
+		Categories: Scorched Concrete-Dirt
+		Id: 512
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 134
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82786A
+				MaxColor: 8F8575
+	Template@513:
+		Categories: Scorched Concrete-Dirt
+		Id: 513
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 135
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82735F
+				MaxColor: 8F8069
+	Template@514:
+		Categories: Scorched Concrete-Dirt
+		Id: 514
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 136
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 82735F
+				MaxColor: 8F8069
+	Template@515:
+		Categories: Scorched Concrete-Dirt
+		Id: 515
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 137
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 837056
+				MaxColor: 907B5F
+	Template@520:
+		Categories: Scorched Concrete-Sand
+		Id: 520
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 138
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@521:
+		Categories: Scorched Concrete-Sand
+		Id: 521
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 139
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8F8B7F
+				MaxColor: 9E9A8C
+	Template@522:
+		Categories: Scorched Concrete-Sand
+		Id: 522
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 140
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 908C7F
+				MaxColor: 9F9B8C
+	Template@523:
+		Categories: Scorched Concrete-Sand
+		Id: 523
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 141
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9B947C
+				MaxColor: ACA389
+	Template@524:
+		Categories: Scorched Concrete-Sand
+		Id: 524
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 142
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8F8B7F
+				MaxColor: 9E9A8C
+	Template@525:
+		Categories: Scorched Concrete-Sand
+		Id: 525
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 143
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9D967C
+				MaxColor: AEA589
+	Template@526:
+		Categories: Scorched Concrete-Sand
+		Id: 526
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 144
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9B947C
+				MaxColor: ACA389
+	Template@527:
+		Categories: Scorched Concrete-Sand
+		Id: 527
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 145
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A69C7A
+				MaxColor: B7AD87
+	Template@528:
+		Categories: Scorched Concrete-Sand
+		Id: 528
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 146
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 8F8B7F
+				MaxColor: 9E9A8C
+	Template@529:
+		Categories: Scorched Concrete-Sand
+		Id: 529
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 147
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9A947D
+				MaxColor: ABA38A
+	Template@530:
+		Categories: Scorched Concrete-Sand
+		Id: 530
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 148
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9D967C
+				MaxColor: AEA589
+	Template@531:
+		Categories: Scorched Concrete-Sand
+		Id: 531
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 149
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A69C7A
+				MaxColor: B7AD87
+	Template@532:
+		Categories: Scorched Concrete-Sand
+		Id: 532
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 150
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 9A947D
+				MaxColor: ABA38A
+	Template@533:
+		Categories: Scorched Concrete-Sand
+		Id: 533
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 151
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A69B7A
+				MaxColor: B7AC87
+	Template@534:
+		Categories: Scorched Concrete-Sand
+		Id: 534
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 152
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: A69C7A
+				MaxColor: B7AD87
+	Template@535:
+		Categories: Scorched Concrete-Sand
+		Id: 535
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 153
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AEA278
+				MaxColor: C1B385
+	Template@100:
+		Categories: Scorched Ramps
+		Id: 100
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@101:
+		Categories: Scorched Ramps
+		Id: 101
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@102:
+		Categories: Scorched Ramps
+		Id: 102
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@103:
+		Categories: Scorched Ramps
+		Id: 103
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@104:
+		Categories: Scorched Ramps
+		Id: 104
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@105:
+		Categories: Scorched Ramps
+		Id: 105
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@106:
+		Categories: Scorched Ramps
+		Id: 106
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@107:
+		Categories: Scorched Ramps
+		Id: 107
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@108:
+		Categories: Scorched Ramps
+		Id: 108
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@109:
+		Categories: Scorched Ramps
+		Id: 109
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@110:
+		Categories: Scorched Ramps
+		Id: 110
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@111:
+		Categories: Scorched Ramps
+		Id: 111
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@112:
+		Categories: Scorched Ramps
+		Id: 112
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@113:
+		Categories: Scorched Ramps
+		Id: 113
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@114:
+		Categories: Scorched Ramps
+		Id: 114
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@115:
+		Categories: Scorched Ramps
+		Id: 115
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@116:
+		Categories: Scorched Ramps
+		Id: 116
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@117:
+		Categories: Scorched Ramps
+		Id: 117
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@118:
+		Categories: Scorched Ramps
+		Id: 118
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@119:
+		Categories: Scorched Ramps
+		Id: 119
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@120:
+		Categories:
+		Id: 120
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 725832
+				MaxColor: 7F6137
+	Template@121:
+		Categories:
+		Id: 121
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 735833
+				MaxColor: 806138
+	Template@122:
+		Categories:
+		Id: 122
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 735833
+				MaxColor: 806138
+	Template@123:
+		Categories:
+		Id: 123
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 806239
+				MaxColor: 8D6D3F
+	Template@124:
+		Categories:
+		Id: 124
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6F5530
+				MaxColor: 7A5E35
+	Template@125:
+		Categories:
+		Id: 125
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6F5530
+				MaxColor: 7A5E35
+	Template@126:
+		Categories:
+		Id: 126
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7C5F37
+				MaxColor: 896A3C
+	Template@127:
+		Categories:
+		Id: 127
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7C5F37
+				MaxColor: 896A3C
+	Template@128:
+		Categories:
+		Id: 128
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 765B34
+				MaxColor: 836439
+	Template@129:
+		Categories:
+		Id: 129
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 775C35
+				MaxColor: 84653A
+	Template@130:
+		Categories:
+		Id: 130
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@131:
+		Categories:
+		Id: 131
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 84653A
+				MaxColor: 917041
+	Template@132:
+		Categories:
+		Id: 132
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7B5F36
+				MaxColor: 88693B
+	Template@133:
+		Categories:
+		Id: 133
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7B5F36
+				MaxColor: 88693B
+	Template@134:
+		Categories:
+		Id: 134
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 87683B
+				MaxColor: 967342
+	Template@135:
+		Categories:
+		Id: 135
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 88683C
+				MaxColor: 977343
+	Template@136:
+		Categories:
+		Id: 136
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 725832
+				MaxColor: 7F6137
+	Template@137:
+		Categories:
+		Id: 137
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 735833
+				MaxColor: 806138
+	Template@138:
+		Categories:
+		Id: 138
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 192
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 725832
+				MaxColor: 7F6137
+	Template@139:
+		Categories:
+		Id: 139
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 193
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 735833
+				MaxColor: 806138
+	Template@140:
+		Categories:
+		Id: 140
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 194
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A064
+				MaxColor: C6B16F
+	Template@141:
+		Categories:
+		Id: 141
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 195
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A165
+				MaxColor: C6B270
+	Template@142:
+		Categories:
+		Id: 142
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 196
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A165
+				MaxColor: C6B270
+	Template@143:
+		Categories:
+		Id: 143
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 197
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: C8B370
+				MaxColor: DDC67B
+	Template@144:
+		Categories:
+		Id: 144
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 198
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AC9B60
+				MaxColor: BFAC6B
+	Template@145:
+		Categories:
+		Id: 145
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 199
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: AC9B60
+				MaxColor: BFAC6B
+	Template@146:
+		Categories:
+		Id: 146
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 200
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: C1AD6D
+				MaxColor: D6C078
+	Template@147:
+		Categories:
+		Id: 147
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 201
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: C1AD6D
+				MaxColor: D6C078
+	Template@148:
+		Categories:
+		Id: 148
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 202
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B9A668
+				MaxColor: CCB773
+	Template@149:
+		Categories:
+		Id: 149
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 203
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: BAA768
+				MaxColor: CDB873
+	Template@150:
+		Categories:
+		Id: 150
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 204
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: CEB973
+				MaxColor: E3CC80
+	Template@151:
+		Categories:
+		Id: 151
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 205
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: CEB973
+				MaxColor: E3CC80
+	Template@152:
+		Categories:
+		Id: 152
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 206
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: BFAC6C
+				MaxColor: D4BF77
+	Template@153:
+		Categories:
+		Id: 153
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 207
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: BFAC6C
+				MaxColor: D4BF77
+	Template@154:
+		Categories:
+		Id: 154
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 208
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: D3BE76
+				MaxColor: EAD283
+	Template@155:
+		Categories:
+		Id: 155
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 209
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: D4BE77
+				MaxColor: EBD384
+	Template@156:
+		Categories:
+		Id: 156
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 210
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A064
+				MaxColor: C6B16F
+	Template@157:
+		Categories:
+		Id: 157
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 211
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A165
+				MaxColor: C6B270
+	Template@158:
+		Categories:
+		Id: 158
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 212
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A064
+				MaxColor: C6B16F
+	Template@159:
+		Categories:
+		Id: 159
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 213
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: B3A165
+				MaxColor: C6B270
+	Template@160:
+		Categories:
+		Id: 160
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 214
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5A26
+				MaxColor: 43632B
+	Template@161:
+		Categories:
+		Id: 161
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 215
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5B26
+				MaxColor: 43642B
+	Template@162:
+		Categories:
+		Id: 162
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 216
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5B26
+				MaxColor: 43642B
+	Template@163:
+		Categories:
+		Id: 163
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 217
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 43652B
+				MaxColor: 4A7030
+	Template@164:
+		Categories:
+		Id: 164
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 218
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A5726
+				MaxColor: 41602A
+	Template@165:
+		Categories:
+		Id: 165
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 219
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A5726
+				MaxColor: 41602A
+	Template@166:
+		Categories:
+		Id: 166
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 220
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 42622A
+				MaxColor: 496D2F
+	Template@167:
+		Categories:
+		Id: 167
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 221
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 42622A
+				MaxColor: 496D2F
+	Template@168:
+		Categories:
+		Id: 168
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 222
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3E5E27
+				MaxColor: 45672C
+	Template@169:
+		Categories:
+		Id: 169
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 223
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3F5F28
+				MaxColor: 46692D
+	Template@170:
+		Categories:
+		Id: 170
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 224
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 45682C
+				MaxColor: 4C7331
+	Template@171:
+		Categories:
+		Id: 171
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 225
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 45682C
+				MaxColor: 4C7331
+	Template@172:
+		Categories:
+		Id: 172
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 226
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 416129
+				MaxColor: 486C2E
+	Template@173:
+		Categories:
+		Id: 173
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 227
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 416129
+				MaxColor: 486C2E
+	Template@174:
+		Categories:
+		Id: 174
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 228
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 486B2D
+				MaxColor: 4F7632
+	Template@175:
+		Categories:
+		Id: 175
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 229
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 486B2E
+				MaxColor: 4F7633
+	Template@176:
+		Categories:
+		Id: 176
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 230
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5A26
+				MaxColor: 43632B
+	Template@177:
+		Categories:
+		Id: 177
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 231
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5B26
+				MaxColor: 43642B
+	Template@178:
+		Categories:
+		Id: 178
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 232
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5A26
+				MaxColor: 43632B
+	Template@179:
+		Categories:
+		Id: 179
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 233
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C5B26
+				MaxColor: 43642B
+	Template@180:
+		Categories:
+		Id: 180
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 234
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7E7E7E
+	Template@181:
+		Categories:
+		Id: 181
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 235
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7F7F7F
+	Template@182:
+		Categories:
+		Id: 182
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 236
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7F7F7F
+	Template@183:
+		Categories:
+		Id: 183
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 237
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7F7F7F
+				MaxColor: 8C8C8C
+	Template@184:
+		Categories:
+		Id: 184
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 238
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6E6E6E
+				MaxColor: 797979
+	Template@185:
+		Categories:
+		Id: 185
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 239
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 6E6E6E
+				MaxColor: 797979
+	Template@186:
+		Categories:
+		Id: 186
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 240
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7B7B7B
+				MaxColor: 888888
+	Template@187:
+		Categories:
+		Id: 187
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 241
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7B7B7B
+				MaxColor: 888888
+	Template@188:
+		Categories:
+		Id: 188
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 242
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 757575
+				MaxColor: 828282
+	Template@189:
+		Categories:
+		Id: 189
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 243
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 767676
+				MaxColor: 838383
+	Template@190:
+		Categories:
+		Id: 190
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 244
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 838383
+				MaxColor: 909090
+	Template@191:
+		Categories:
+		Id: 191
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 245
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 838383
+				MaxColor: 909090
+	Template@192:
+		Categories:
+		Id: 192
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 246
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7A7A7A
+				MaxColor: 878787
+	Template@193:
+		Categories:
+		Id: 193
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 247
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 7A7A7A
+				MaxColor: 878787
+	Template@194:
+		Categories:
+		Id: 194
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 248
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 868686
+				MaxColor: 959595
+	Template@195:
+		Categories:
+		Id: 195
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 249
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 878787
+				MaxColor: 969696
+	Template@196:
+		Categories:
+		Id: 196
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 250
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7E7E7E
+	Template@197:
+		Categories:
+		Id: 197
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 251
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7F7F7F
+	Template@198:
+		Categories:
+		Id: 198
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 252
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7E7E7E
+	Template@199:
+		Categories:
+		Id: 199
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 253
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 727272
+				MaxColor: 7F7F7F
+	Template@200:
+		Categories:
+		Id: 200
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@201:
+		Categories:
+		Id: 201
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@202:
+		Categories:
+		Id: 202
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@203:
+		Categories:
+		Id: 203
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@204:
+		Categories:
+		Id: 204
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@205:
+		Categories:
+		Id: 205
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@206:
+		Categories:
+		Id: 206
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@207:
+		Categories:
+		Id: 207
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@208:
+		Categories:
+		Id: 208
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@209:
+		Categories:
+		Id: 209
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@210:
+		Categories:
+		Id: 210
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@211:
+		Categories:
+		Id: 211
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@212:
+		Categories:
+		Id: 212
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@213:
+		Categories:
+		Id: 213
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@214:
+		Categories:
+		Id: 214
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@215:
+		Categories:
+		Id: 215
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@216:
+		Categories:
+		Id: 216
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@217:
+		Categories:
+		Id: 217
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@218:
+		Categories:
+		Id: 218
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@219:
+		Categories:
+		Id: 219
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@220:
+		Categories:
+		Id: 220
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@221:
+		Categories:
+		Id: 221
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@222:
+		Categories:
+		Id: 222
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@223:
+		Categories:
+		Id: 223
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@224:
+		Categories:
+		Id: 224
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@225:
+		Categories:
+		Id: 225
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@226:
+		Categories:
+		Id: 226
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@227:
+		Categories:
+		Id: 227
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@228:
+		Categories:
+		Id: 228
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@229:
+		Categories:
+		Id: 229
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@230:
+		Categories:
+		Id: 230
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@231:
+		Categories:
+		Id: 231
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@232:
+		Categories:
+		Id: 232
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@233:
+		Categories:
+		Id: 233
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@234:
+		Categories:
+		Id: 234
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@235:
+		Categories:
+		Id: 235
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@236:
+		Categories:
+		Id: 236
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@237:
+		Categories:
+		Id: 237
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@238:
+		Categories:
+		Id: 238
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@239:
+		Categories:
+		Id: 239
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@240:
+		Categories:
+		Id: 240
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@241:
+		Categories:
+		Id: 241
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@242:
+		Categories:
+		Id: 242
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@243:
+		Categories:
+		Id: 243
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@244:
+		Categories:
+		Id: 244
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@245:
+		Categories:
+		Id: 245
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@246:
+		Categories:
+		Id: 246
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@247:
+		Categories:
+		Id: 247
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@248:
+		Categories:
+		Id: 248
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@249:
+		Categories:
+		Id: 249
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@250:
+		Categories:
+		Id: 250
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@251:
+		Categories:
+		Id: 251
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@252:
+		Categories:
+		Id: 252
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@253:
+		Categories:
+		Id: 253
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@254:
+		Categories:
+		Id: 254
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@255:
+		Categories:
+		Id: 255
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@256:
+		Categories:
+		Id: 256
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@257:
+		Categories:
+		Id: 257
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@258:
+		Categories:
+		Id: 258
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@259:
+		Categories:
+		Id: 259
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@260:
+		Categories:
+		Id: 260
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@261:
+		Categories:
+		Id: 261
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@262:
+		Categories:
+		Id: 262
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@263:
+		Categories:
+		Id: 263
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@264:
+		Categories:
+		Id: 264
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@265:
+		Categories:
+		Id: 265
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@266:
+		Categories:
+		Id: 266
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@267:
+		Categories:
+		Id: 267
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@268:
+		Categories:
+		Id: 268
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@269:
+		Categories:
+		Id: 269
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@270:
+		Categories:
+		Id: 270
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@271:
+		Categories:
+		Id: 271
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@272:
+		Categories:
+		Id: 272
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@273:
+		Categories:
+		Id: 273
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@274:
+		Categories:
+		Id: 274
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@275:
+		Categories:
+		Id: 275
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@276:
+		Categories:
+		Id: 276
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@277:
+		Categories:
+		Id: 277
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@278:
+		Categories:
+		Id: 278
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@279:
+		Categories:
+		Id: 279
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@280:
+		Categories:
+		Id: 280
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@300:
+		Categories:
+		Id: 300
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@301:
+		Categories:
+		Id: 301
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@302:
+		Categories:
+		Id: 302
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@303:
+		Categories:
+		Id: 303
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@304:
+		Categories:
+		Id: 304
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@305:
+		Categories:
+		Id: 305
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@306:
+		Categories:
+		Id: 306
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@307:
+		Categories:
+		Id: 307
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@308:
+		Categories:
+		Id: 308
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@309:
+		Categories:
+		Id: 309
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@310:
+		Categories:
+		Id: 310
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@311:
+		Categories:
+		Id: 311
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@312:
+		Categories:
+		Id: 312
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@313:
+		Categories:
+		Id: 313
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@314:
+		Categories:
+		Id: 314
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@315:
+		Categories:
+		Id: 315
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@316:
+		Categories:
+		Id: 316
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@317:
+		Categories:
+		Id: 317
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@318:
+		Categories:
+		Id: 318
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@319:
+		Categories:
+		Id: 319
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@320:
+		Categories:
+		Id: 320
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@321:
+		Categories:
+		Id: 321
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@322:
+		Categories:
+		Id: 322
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@323:
+		Categories:
+		Id: 323
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@324:
+		Categories:
+		Id: 324
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@325:
+		Categories:
+		Id: 325
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@326:
+		Categories:
+		Id: 326
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@327:
+		Categories:
+		Id: 327
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@328:
+		Categories:
+		Id: 328
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@329:
+		Categories:
+		Id: 329
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@330:
+		Categories:
+		Id: 330
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@331:
+		Categories:
+		Id: 331
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@332:
+		Categories:
+		Id: 332
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@333:
+		Categories:
+		Id: 333
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@334:
+		Categories:
+		Id: 334
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@335:
+		Categories:
+		Id: 335
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@336:
+		Categories:
+		Id: 336
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@337:
+		Categories:
+		Id: 337
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@338:
+		Categories:
+		Id: 338
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@339:
+		Categories:
+		Id: 339
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@340:
+		Categories:
+		Id: 340
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@341:
+		Categories:
+		Id: 341
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@342:
+		Categories:
+		Id: 342
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@343:
+		Categories:
+		Id: 343
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@344:
+		Categories:
+		Id: 344
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@345:
+		Categories:
+		Id: 345
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@346:
+		Categories:
+		Id: 346
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@347:
+		Categories:
+		Id: 347
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@348:
+		Categories:
+		Id: 348
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@349:
+		Categories:
+		Id: 349
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@350:
+		Categories:
+		Id: 350
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@351:
+		Categories:
+		Id: 351
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@352:
+		Categories:
+		Id: 352
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@353:
+		Categories:
+		Id: 353
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@354:
+		Categories:
+		Id: 354
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@355:
+		Categories:
+		Id: 355
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@356:
+		Categories:
+		Id: 356
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@357:
+		Categories:
+		Id: 357
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@358:
+		Categories:
+		Id: 358
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@359:
+		Categories:
+		Id: 359
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@360:
+		Categories:
+		Id: 360
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@361:
+		Categories:
+		Id: 361
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@362:
+		Categories:
+		Id: 362
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@363:
+		Categories:
+		Id: 363
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@364:
+		Categories:
+		Id: 364
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@365:
+		Categories:
+		Id: 365
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@366:
+		Categories:
+		Id: 366
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@367:
+		Categories:
+		Id: 367
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@368:
+		Categories:
+		Id: 368
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@369:
+		Categories:
+		Id: 369
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@370:
+		Categories:
+		Id: 370
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@371:
+		Categories:
+		Id: 371
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@372:
+		Categories:
+		Id: 372
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@373:
+		Categories:
+		Id: 373
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@374:
+		Categories:
+		Id: 374
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@375:
+		Categories:
+		Id: 375
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@376:
+		Categories:
+		Id: 376
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@377:
+		Categories:
+		Id: 377
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@378:
+		Categories:
+		Id: 378
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@379:
+		Categories:
+		Id: 379
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@380:
+		Categories:
+		Id: 380
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@381:
+		Categories:
+		Id: 381
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@382:
+		Categories:
+		Id: 382
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@383:
+		Categories:
+		Id: 383
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@384:
+		Categories:
+		Id: 384
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@385:
+		Categories:
+		Id: 385
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@386:
+		Categories:
+		Id: 386
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@387:
+		Categories:
+		Id: 387
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@388:
+		Categories:
+		Id: 388
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@389:
+		Categories:
+		Id: 389
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@390:
+		Categories:
+		Id: 390
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@391:
+		Categories:
+		Id: 391
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@392:
+		Categories:
+		Id: 392
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@393:
+		Categories:
+		Id: 393
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@394:
+		Categories:
+		Id: 394
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@395:
+		Categories:
+		Id: 395
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@396:
+		Categories:
+		Id: 396
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@397:
+		Categories:
+		Id: 397
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@398:
+		Categories:
+		Id: 398
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@399:
+		Categories:
+		Id: 399
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@400:
+		Categories:
+		Id: 400
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@401:
+		Categories:
+		Id: 401
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@402:
+		Categories:
+		Id: 402
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@403:
+		Categories:
+		Id: 403
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@404:
+		Categories:
+		Id: 404
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@405:
+		Categories:
+		Id: 405
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@406:
+		Categories:
+		Id: 406
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@407:
+		Categories:
+		Id: 407
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@408:
+		Categories:
+		Id: 408
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@409:
+		Categories:
+		Id: 409
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@410:
+		Categories:
+		Id: 410
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@411:
+		Categories:
+		Id: 411
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@412:
+		Categories:
+		Id: 412
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@413:
+		Categories:
+		Id: 413
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@414:
+		Categories:
+		Id: 414
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@415:
+		Categories:
+		Id: 415
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@416:
+		Categories:
+		Id: 416
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@417:
+		Categories:
+		Id: 417
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@418:
+		Categories:
+		Id: 418
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@419:
+		Categories:
+		Id: 419
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@420:
+		Categories:
+		Id: 420
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@421:
+		Categories:
+		Id: 421
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@422:
+		Categories:
+		Id: 422
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@423:
+		Categories:
+		Id: 423
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@424:
+		Categories:
+		Id: 424
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@425:
+		Categories:
+		Id: 425
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@426:
+		Categories:
+		Id: 426
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@427:
+		Categories:
+		Id: 427
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@428:
+		Categories:
+		Id: 428
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@429:
+		Categories:
+		Id: 429
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@430:
+		Categories:
+		Id: 430
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@431:
+		Categories:
+		Id: 431
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@432:
+		Categories:
+		Id: 432
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@433:
+		Categories:
+		Id: 433
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@434:
+		Categories:
+		Id: 434
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@435:
+		Categories:
+		Id: 435
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@436:
+		Categories:
+		Id: 436
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@437:
+		Categories:
+		Id: 437
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@438:
+		Categories:
+		Id: 438
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@439:
+		Categories:
+		Id: 439
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@440:
+		Categories:
+		Id: 440
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@441:
+		Categories:
+		Id: 441
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@442:
+		Categories:
+		Id: 442
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@443:
+		Categories:
+		Id: 443
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 548D35
+				MaxColor: 5D9C3A
+	Template@444:
+		Categories:
+		Id: 444
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@445:
+		Categories:
+		Id: 445
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 497B2D
+				MaxColor: 508832
+	Template@446:
+		Categories:
+		Id: 446
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@447:
+		Categories:
+		Id: 447
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518A33
+				MaxColor: 5A9938
+	Template@448:
+		Categories:
+		Id: 448
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8430
+				MaxColor: 579135
+	Template@449:
+		Categories:
+		Id: 449
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E8431
+				MaxColor: 579136
+	Template@450:
+		Categories:
+		Id: 450
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@451:
+		Categories:
+		Id: 451
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 579236
+				MaxColor: 60A13B
+	Template@452:
+		Categories:
+		Id: 452
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@453:
+		Categories:
+		Id: 453
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 518833
+				MaxColor: 5A9738
+	Template@454:
+		Categories:
+		Id: 454
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 599738
+				MaxColor: 62A63D
+	Template@455:
+		Categories:
+		Id: 455
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A9738
+				MaxColor: 63A63D
+	Template@456:
+		Categories:
+		Id: 456
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@457:
+		Categories:
+		Id: 457
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34
+	Template@458:
+		Categories:
+		Id: 458
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C7F2F
+				MaxColor: 548C34
+	Template@459:
+		Categories:
+		Id: 459
+		Images: scorched-tiles.png
+		DepthImages: scorched-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C802F
+				MaxColor: 548D34

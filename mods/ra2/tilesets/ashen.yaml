@@ -1,0 +1,6861 @@
+General:
+	Name: Ashen
+	Id: ASHEN
+	Extensions: .png
+	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
+	EditorTemplateOrder: Ashen Base, Ashen Ash-Gravel, Ashen Ash-Volcanic, Ashen Ash-Water, Ashen Gravel-Volcanic, Ashen Gravel-Water, Ashen Volcanic-Water, Ashen Concrete-Ash, Ashen Concrete-Gravel, Ashen Concrete-Volcanic, Ashen Ramps
+	SheetSize: 2048
+	EnableDepth: true
+
+Terrain:
+	TerrainType@Clear:
+		Type: Clear
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Road:
+		Type: Road
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Bridge:
+		Type: Bridge
+		Color: 403C34
+		TargetTypes: Ground
+	TerrainType@Rail:
+		Type: Rail
+		AcceptsSmudgeType: SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Impassable:
+		Type: Impassable
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Water:
+		Type: Water
+		Color: 745537
+		TargetTypes: Water
+	TerrainType@DirtRoad:
+		Type: DirtRoad
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Rough:
+		Type: Rough
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Cliff:
+		Type: Cliff
+		Color: 745537
+		TargetTypes: Ground
+	TerrainType@Ore:
+		Type: Ore
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 948060
+		TargetTypes: Ground
+	TerrainType@Gems:
+		Type: Gems
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+	TerrainType@Cycorpses:
+		Type: Cycorpses
+		AcceptsSmudgeType: SmallCrater, MediumCrater, LargeCrater, SmallScorch, MediumScorch, LargeScorch
+		Color: 8470FF
+		TargetTypes: Ground
+
+
+Templates:
+	Template@0:
+		Categories: Ashen Base
+		Id: 0
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 0, 1, 2, 3
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585456
+				MaxColor: 615D5F
+			1: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555255
+				MaxColor: 5E5B5E
+			2: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555355
+				MaxColor: 5E5C5E
+			3: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 535053
+				MaxColor: 5C595C
+	Template@1:
+		Categories: Ashen Base
+		Id: 1
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 4, 5, 6, 7
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4845
+				MaxColor: 584F4C
+			1: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E4744
+				MaxColor: 574E4B
+			2: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4845
+				MaxColor: 584F4C
+			3: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4845
+				MaxColor: 584F4C
+	Template@2:
+		Categories: Ashen Base
+		Id: 2
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 8, 9, 10, 11
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433430
+				MaxColor: 4A3935
+			1: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 443531
+				MaxColor: 4B3A36
+			2: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433531
+				MaxColor: 4A3A36
+			3: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 443531
+				MaxColor: 4B3A36
+	Template@3:
+		Categories: Ashen Base
+		Id: 3
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 12, 13, 14, 15
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Rough
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494B
+				MaxColor: 555052
+			1: Rough
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4A4749
+				MaxColor: 514E50
+			2: Rough
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494B
+				MaxColor: 545052
+			3: Rough
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4A4749
+				MaxColor: 514E50
+	Template@4:
+		Categories: Ashen Base
+		Id: 4
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 16, 17
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Water
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 262F39
+				MaxColor: 2B343F
+			1: Water
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 242C35
+				MaxColor: 27313A
+	Template@5:
+		Categories: Ashen Base
+		Id: 5
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 18, 19, 20, 21
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Road
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+			1: Road
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 605F5F
+				MaxColor: 6B696A
+			2: Road
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+			3: Road
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+	Template@6:
+		Categories: Ashen Base
+		Id: 6
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 22, 23, 24
+		Size: 1, 1
+		PickAny: True
+		Tiles:
+			0: Impassable
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 393334
+				MaxColor: 403839
+			1: Impassable
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 353031
+				MaxColor: 3A3536
+			2: Impassable
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 352F30
+				MaxColor: 3A3435
+	Template@7:
+		Categories: Ashen Base
+		Id: 7
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 25
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 393334
+				MaxColor: 403839
+	Template@8:
+		Categories: Ashen Base
+		Id: 8
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@9:
+		Categories: Ashen Base
+		Id: 9
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 27
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 55433F
+				MaxColor: 5E4A46
+	Template@16:
+		Categories: Ashen Ash-Gravel
+		Id: 16
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 28
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585456
+				MaxColor: 615D5F
+	Template@17:
+		Categories: Ashen Ash-Gravel
+		Id: 17
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 29
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 575253
+				MaxColor: 605B5C
+	Template@18:
+		Categories: Ashen Ash-Gravel
+		Id: 18
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 30
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565152
+				MaxColor: 5F5A5B
+	Template@19:
+		Categories: Ashen Ash-Gravel
+		Id: 19
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 31
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 554F4F
+				MaxColor: 5E5858
+	Template@20:
+		Categories: Ashen Ash-Gravel
+		Id: 20
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 32
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585354
+				MaxColor: 615C5D
+	Template@21:
+		Categories: Ashen Ash-Gravel
+		Id: 21
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 33
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 575151
+				MaxColor: 605A5A
+	Template@22:
+		Categories: Ashen Ash-Gravel
+		Id: 22
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 34
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 575151
+				MaxColor: 605A5A
+	Template@23:
+		Categories: Ashen Ash-Gravel
+		Id: 23
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 35
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 564F4E
+				MaxColor: 5F5857
+	Template@24:
+		Categories: Ashen Ash-Gravel
+		Id: 24
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 36
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@25:
+		Categories: Ashen Ash-Gravel
+		Id: 25
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 37
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 544F4F
+				MaxColor: 5D5858
+	Template@26:
+		Categories: Ashen Ash-Gravel
+		Id: 26
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 38
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534E4D
+				MaxColor: 5C5756
+	Template@27:
+		Categories: Ashen Ash-Gravel
+		Id: 27
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 39
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534C4C
+				MaxColor: 5C5554
+	Template@28:
+		Categories: Ashen Ash-Gravel
+		Id: 28
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 40
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555050
+				MaxColor: 5E5959
+	Template@29:
+		Categories: Ashen Ash-Gravel
+		Id: 29
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 41
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 554E4E
+				MaxColor: 5E5757
+	Template@30:
+		Categories: Ashen Ash-Gravel
+		Id: 30
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 42
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 544D4D
+				MaxColor: 5D5656
+	Template@31:
+		Categories: Ashen Ash-Gravel
+		Id: 31
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 43
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534C4C
+				MaxColor: 5C5554
+	Template@32:
+		Categories: Ashen Ash-Volcanic
+		Id: 32
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 44
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585456
+				MaxColor: 615D5F
+	Template@33:
+		Categories: Ashen Ash-Volcanic
+		Id: 33
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 45
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 554E4E
+				MaxColor: 5E5757
+	Template@34:
+		Categories: Ashen Ash-Volcanic
+		Id: 34
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 46
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534C4D
+				MaxColor: 5C5556
+	Template@35:
+		Categories: Ashen Ash-Volcanic
+		Id: 35
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 47
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504848
+				MaxColor: 594F4F
+	Template@36:
+		Categories: Ashen Ash-Volcanic
+		Id: 36
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 48
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534C4D
+				MaxColor: 5C5556
+	Template@37:
+		Categories: Ashen Ash-Volcanic
+		Id: 37
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 49
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504746
+				MaxColor: 594E4D
+	Template@38:
+		Categories: Ashen Ash-Volcanic
+		Id: 38
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 50
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4747
+				MaxColor: 584E4E
+	Template@39:
+		Categories: Ashen Ash-Volcanic
+		Id: 39
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 51
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4241
+				MaxColor: 554948
+	Template@40:
+		Categories: Ashen Ash-Volcanic
+		Id: 40
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 52
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 544D4E
+				MaxColor: 5D5657
+	Template@41:
+		Categories: Ashen Ash-Volcanic
+		Id: 41
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 53
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524A4A
+				MaxColor: 5B5151
+	Template@42:
+		Categories: Ashen Ash-Volcanic
+		Id: 42
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 54
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4746
+				MaxColor: 584E4D
+	Template@43:
+		Categories: Ashen Ash-Volcanic
+		Id: 43
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 55
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4342
+				MaxColor: 564A49
+	Template@44:
+		Categories: Ashen Ash-Volcanic
+		Id: 44
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 56
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504848
+				MaxColor: 594F4F
+	Template@45:
+		Categories: Ashen Ash-Volcanic
+		Id: 45
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 57
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E4442
+				MaxColor: 574B49
+	Template@46:
+		Categories: Ashen Ash-Volcanic
+		Id: 46
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 58
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4241
+				MaxColor: 554948
+	Template@47:
+		Categories: Ashen Ash-Volcanic
+		Id: 47
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 59
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B3F3C
+				MaxColor: 524643
+	Template@48:
+		Categories: Ashen Ash-Water
+		Id: 48
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 60
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585456
+				MaxColor: 615D5F
+	Template@49:
+		Categories: Ashen Ash-Water
+		Id: 49
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 61
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4C4F
+				MaxColor: 565458
+	Template@50:
+		Categories: Ashen Ash-Water
+		Id: 50
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 62
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4B4E
+				MaxColor: 555257
+	Template@51:
+		Categories: Ashen Ash-Water
+		Id: 51
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 63
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 444549
+				MaxColor: 4B4C50
+	Template@52:
+		Categories: Ashen Ash-Water
+		Id: 52
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 64
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4C4E
+				MaxColor: 555457
+	Template@53:
+		Categories: Ashen Ash-Water
+		Id: 53
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 65
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424348
+				MaxColor: 494A4F
+	Template@54:
+		Categories: Ashen Ash-Water
+		Id: 54
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 66
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 434449
+				MaxColor: 4A4B50
+	Template@55:
+		Categories: Ashen Ash-Water
+		Id: 55
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 67
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B3E43
+				MaxColor: 42454A
+	Template@56:
+		Categories: Ashen Ash-Water
+		Id: 56
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 68
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E4C4E
+				MaxColor: 575457
+	Template@57:
+		Categories: Ashen Ash-Water
+		Id: 57
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 69
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 46464A
+				MaxColor: 4D4D51
+	Template@58:
+		Categories: Ashen Ash-Water
+		Id: 58
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 70
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424347
+				MaxColor: 494A4E
+	Template@59:
+		Categories: Ashen Ash-Water
+		Id: 59
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 71
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3C3E44
+				MaxColor: 43454B
+	Template@60:
+		Categories: Ashen Ash-Water
+		Id: 60
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 72
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 45454A
+				MaxColor: 4C4C51
+	Template@61:
+		Categories: Ashen Ash-Water
+		Id: 61
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 73
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D3F44
+				MaxColor: 44464B
+	Template@62:
+		Categories: Ashen Ash-Water
+		Id: 62
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 74
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B3E43
+				MaxColor: 42454A
+	Template@63:
+		Categories: Ashen Ash-Water
+		Id: 63
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 75
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 36393F
+				MaxColor: 3B4046
+	Template@64:
+		Categories: Ashen Gravel-Volcanic
+		Id: 64
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 76
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4845
+				MaxColor: 584F4C
+	Template@65:
+		Categories: Ashen Gravel-Volcanic
+		Id: 65
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 77
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4441
+				MaxColor: 564B48
+	Template@66:
+		Categories: Ashen Gravel-Volcanic
+		Id: 66
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 78
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4340
+				MaxColor: 544A47
+	Template@67:
+		Categories: Ashen Gravel-Volcanic
+		Id: 67
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 79
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B403D
+				MaxColor: 524744
+	Template@68:
+		Categories: Ashen Gravel-Volcanic
+		Id: 68
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 80
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B423F
+				MaxColor: 524946
+	Template@69:
+		Categories: Ashen Gravel-Volcanic
+		Id: 69
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 81
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 493E3C
+				MaxColor: 504543
+	Template@70:
+		Categories: Ashen Gravel-Volcanic
+		Id: 70
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 82
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 493E3B
+				MaxColor: 504542
+	Template@71:
+		Categories: Ashen Gravel-Volcanic
+		Id: 71
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 83
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 473C39
+				MaxColor: 4E4340
+	Template@72:
+		Categories: Ashen Gravel-Volcanic
+		Id: 72
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 84
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4542
+				MaxColor: 564C49
+	Template@73:
+		Categories: Ashen Gravel-Volcanic
+		Id: 73
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 85
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C423F
+				MaxColor: 554946
+	Template@74:
+		Categories: Ashen Gravel-Volcanic
+		Id: 74
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 86
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B403D
+				MaxColor: 524744
+	Template@75:
+		Categories: Ashen Gravel-Volcanic
+		Id: 75
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 87
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4A3E3B
+				MaxColor: 514542
+	Template@76:
+		Categories: Ashen Gravel-Volcanic
+		Id: 76
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 88
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B403D
+				MaxColor: 524744
+	Template@77:
+		Categories: Ashen Gravel-Volcanic
+		Id: 77
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 89
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 493D3A
+				MaxColor: 504441
+	Template@78:
+		Categories: Ashen Gravel-Volcanic
+		Id: 78
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 90
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 483C39
+				MaxColor: 4F4340
+	Template@79:
+		Categories: Ashen Gravel-Volcanic
+		Id: 79
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 91
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 473A38
+				MaxColor: 4E413D
+	Template@80:
+		Categories: Ashen Gravel-Water
+		Id: 80
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 92
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4845
+				MaxColor: 584F4C
+	Template@81:
+		Categories: Ashen Gravel-Water
+		Id: 81
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 93
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 454141
+				MaxColor: 4C4848
+	Template@82:
+		Categories: Ashen Gravel-Water
+		Id: 82
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 94
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 464141
+				MaxColor: 4D4848
+	Template@83:
+		Categories: Ashen Gravel-Water
+		Id: 83
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 95
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3E3D3F
+				MaxColor: 454446
+	Template@84:
+		Categories: Ashen Gravel-Water
+		Id: 84
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 96
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 444040
+				MaxColor: 4B4747
+	Template@85:
+		Categories: Ashen Gravel-Water
+		Id: 85
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 97
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A393C
+				MaxColor: 414043
+	Template@86:
+		Categories: Ashen Gravel-Water
+		Id: 86
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 98
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D3B3D
+				MaxColor: 444244
+	Template@87:
+		Categories: Ashen Gravel-Water
+		Id: 87
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 99
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 36383B
+				MaxColor: 3B3D42
+	Template@88:
+		Categories: Ashen Gravel-Water
+		Id: 88
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 100
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 474242
+				MaxColor: 4E4949
+	Template@89:
+		Categories: Ashen Gravel-Water
+		Id: 89
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 101
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3E3D3F
+				MaxColor: 454446
+	Template@90:
+		Categories: Ashen Gravel-Water
+		Id: 90
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 102
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D3C3E
+				MaxColor: 444345
+	Template@91:
+		Categories: Ashen Gravel-Water
+		Id: 91
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 103
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 38393C
+				MaxColor: 3D3F43
+	Template@92:
+		Categories: Ashen Gravel-Water
+		Id: 92
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 104
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D3C3E
+				MaxColor: 444345
+	Template@93:
+		Categories: Ashen Gravel-Water
+		Id: 93
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 105
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 36383B
+				MaxColor: 3B3D42
+	Template@94:
+		Categories: Ashen Gravel-Water
+		Id: 94
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 106
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 37383B
+				MaxColor: 3C3D42
+	Template@95:
+		Categories: Ashen Gravel-Water
+		Id: 95
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 107
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 313539
+				MaxColor: 363A40
+	Template@460:
+		Categories: Ashen Volcanic-Water
+		Id: 460
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 108
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433430
+				MaxColor: 4A3935
+	Template@461:
+		Categories: Ashen Volcanic-Water
+		Id: 461
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 109
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B3130
+				MaxColor: 423635
+	Template@462:
+		Categories: Ashen Volcanic-Water
+		Id: 462
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 110
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B3231
+				MaxColor: 423736
+	Template@463:
+		Categories: Ashen Volcanic-Water
+		Id: 463
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 111
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 373032
+				MaxColor: 3C3537
+	Template@464:
+		Categories: Ashen Volcanic-Water
+		Id: 464
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 112
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B3232
+				MaxColor: 423737
+	Template@465:
+		Categories: Ashen Volcanic-Water
+		Id: 465
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 113
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 353032
+				MaxColor: 3A3537
+	Template@466:
+		Categories: Ashen Volcanic-Water
+		Id: 466
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 114
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 373133
+				MaxColor: 3C3638
+	Template@467:
+		Categories: Ashen Volcanic-Water
+		Id: 467
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 115
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 312F33
+				MaxColor: 363438
+	Template@468:
+		Categories: Ashen Volcanic-Water
+		Id: 468
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 116
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A3130
+				MaxColor: 413635
+	Template@469:
+		Categories: Ashen Volcanic-Water
+		Id: 469
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 117
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 362F31
+				MaxColor: 3B3436
+	Template@470:
+		Categories: Ashen Volcanic-Water
+		Id: 470
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 118
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 342F32
+				MaxColor: 393437
+	Template@471:
+		Categories: Ashen Volcanic-Water
+		Id: 471
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 119
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 302E32
+				MaxColor: 353337
+	Template@472:
+		Categories: Ashen Volcanic-Water
+		Id: 472
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 120
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 363032
+				MaxColor: 3B3537
+	Template@473:
+		Categories: Ashen Volcanic-Water
+		Id: 473
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 121
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 312F32
+				MaxColor: 363437
+	Template@474:
+		Categories: Ashen Volcanic-Water
+		Id: 474
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 122
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 312F33
+				MaxColor: 363438
+	Template@475:
+		Categories: Ashen Volcanic-Water
+		Id: 475
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 123
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D2E33
+				MaxColor: 323338
+	Template@480:
+		Categories: Ashen Concrete-Ash
+		Id: 480
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 124
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+	Template@481:
+		Categories: Ashen Concrete-Ash
+		Id: 481
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 125
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5C5E
+				MaxColor: 676567
+	Template@482:
+		Categories: Ashen Concrete-Ash
+		Id: 482
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 126
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5C5E
+				MaxColor: 696567
+	Template@483:
+		Categories: Ashen Concrete-Ash
+		Id: 483
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 127
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D5A5C
+				MaxColor: 666365
+	Template@484:
+		Categories: Ashen Concrete-Ash
+		Id: 484
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 128
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D5B5D
+				MaxColor: 666466
+	Template@485:
+		Categories: Ashen Concrete-Ash
+		Id: 485
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 129
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B595B
+				MaxColor: 646264
+	Template@486:
+		Categories: Ashen Concrete-Ash
+		Id: 486
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 130
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5A5C
+				MaxColor: 656365
+	Template@487:
+		Categories: Ashen Concrete-Ash
+		Id: 487
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 131
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B585A
+				MaxColor: 646163
+	Template@488:
+		Categories: Ashen Concrete-Ash
+		Id: 488
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 132
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5D5F
+				MaxColor: 6A6669
+	Template@489:
+		Categories: Ashen Concrete-Ash
+		Id: 489
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 133
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5B5D
+				MaxColor: 676466
+	Template@490:
+		Categories: Ashen Concrete-Ash
+		Id: 490
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 134
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5B5D
+				MaxColor: 676466
+	Template@491:
+		Categories: Ashen Concrete-Ash
+		Id: 491
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 135
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D595B
+				MaxColor: 666264
+	Template@492:
+		Categories: Ashen Concrete-Ash
+		Id: 492
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 136
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D5A5C
+				MaxColor: 666365
+	Template@493:
+		Categories: Ashen Concrete-Ash
+		Id: 493
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 137
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B585A
+				MaxColor: 646163
+	Template@494:
+		Categories: Ashen Concrete-Ash
+		Id: 494
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 138
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C595B
+				MaxColor: 656264
+	Template@495:
+		Categories: Ashen Concrete-Ash
+		Id: 495
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 139
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A5759
+				MaxColor: 636062
+	Template@500:
+		Categories: Ashen Concrete-Gravel
+		Id: 500
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 140
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+	Template@501:
+		Categories: Ashen Concrete-Gravel
+		Id: 501
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 141
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5B5C
+				MaxColor: 676465
+	Template@502:
+		Categories: Ashen Concrete-Gravel
+		Id: 502
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 142
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D5A5B
+				MaxColor: 666364
+	Template@503:
+		Categories: Ashen Concrete-Gravel
+		Id: 503
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 143
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5757
+				MaxColor: 646060
+	Template@504:
+		Categories: Ashen Concrete-Gravel
+		Id: 504
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 144
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5B5C
+				MaxColor: 676465
+	Template@505:
+		Categories: Ashen Concrete-Gravel
+		Id: 505
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 145
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5758
+				MaxColor: 656061
+	Template@506:
+		Categories: Ashen Concrete-Gravel
+		Id: 506
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 146
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5757
+				MaxColor: 646060
+	Template@507:
+		Categories: Ashen Concrete-Gravel
+		Id: 507
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 147
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595454
+				MaxColor: 625D5D
+	Template@508:
+		Categories: Ashen Concrete-Gravel
+		Id: 508
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 148
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5D5A5B
+				MaxColor: 666364
+	Template@509:
+		Categories: Ashen Concrete-Gravel
+		Id: 509
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 149
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5758
+				MaxColor: 646061
+	Template@510:
+		Categories: Ashen Concrete-Gravel
+		Id: 510
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 150
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A5656
+				MaxColor: 635F5F
+	Template@511:
+		Categories: Ashen Concrete-Gravel
+		Id: 511
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 151
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585453
+				MaxColor: 615D5C
+	Template@512:
+		Categories: Ashen Concrete-Gravel
+		Id: 512
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 152
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5758
+				MaxColor: 646061
+	Template@513:
+		Categories: Ashen Concrete-Gravel
+		Id: 513
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 153
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595454
+				MaxColor: 625D5D
+	Template@514:
+		Categories: Ashen Concrete-Gravel
+		Id: 514
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 585353
+				MaxColor: 615C5C
+	Template@515:
+		Categories: Ashen Concrete-Gravel
+		Id: 515
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 575150
+				MaxColor: 605A59
+	Template@520:
+		Categories: Ashen Concrete-Volcanic
+		Id: 520
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+	Template@521:
+		Categories: Ashen Concrete-Volcanic
+		Id: 521
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A5556
+				MaxColor: 635E5F
+	Template@522:
+		Categories: Ashen Concrete-Volcanic
+		Id: 522
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A5556
+				MaxColor: 635E5F
+	Template@523:
+		Categories: Ashen Concrete-Volcanic
+		Id: 523
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 564F4E
+				MaxColor: 5F5857
+	Template@524:
+		Categories: Ashen Concrete-Volcanic
+		Id: 524
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A5556
+				MaxColor: 635E5F
+	Template@525:
+		Categories: Ashen Concrete-Volcanic
+		Id: 525
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 544D4C
+				MaxColor: 5D5655
+	Template@526:
+		Categories: Ashen Concrete-Volcanic
+		Id: 526
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 554E4E
+				MaxColor: 5E5757
+	Template@527:
+		Categories: Ashen Concrete-Volcanic
+		Id: 527
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 514948
+				MaxColor: 5A504F
+	Template@528:
+		Categories: Ashen Concrete-Volcanic
+		Id: 528
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5758
+				MaxColor: 656061
+	Template@529:
+		Categories: Ashen Concrete-Volcanic
+		Id: 529
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 574F4F
+				MaxColor: 605858
+	Template@530:
+		Categories: Ashen Concrete-Volcanic
+		Id: 530
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 564E4E
+				MaxColor: 5F5757
+	Template@531:
+		Categories: Ashen Concrete-Volcanic
+		Id: 531
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524A49
+				MaxColor: 5B5150
+	Template@532:
+		Categories: Ashen Concrete-Volcanic
+		Id: 532
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 564F4F
+				MaxColor: 5F5858
+	Template@533:
+		Categories: Ashen Concrete-Volcanic
+		Id: 533
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 514948
+				MaxColor: 5A504F
+	Template@534:
+		Categories: Ashen Concrete-Volcanic
+		Id: 534
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 514948
+				MaxColor: 5A504F
+	Template@535:
+		Categories: Ashen Concrete-Volcanic
+		Id: 535
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E4442
+				MaxColor: 574B49
+	Template@100:
+		Categories: Ashen Ramps
+		Id: 100
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@101:
+		Categories: Ashen Ramps
+		Id: 101
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@102:
+		Categories: Ashen Ramps
+		Id: 102
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@103:
+		Categories: Ashen Ramps
+		Id: 103
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@104:
+		Categories: Ashen Ramps
+		Id: 104
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@105:
+		Categories: Ashen Ramps
+		Id: 105
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@106:
+		Categories: Ashen Ramps
+		Id: 106
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@107:
+		Categories: Ashen Ramps
+		Id: 107
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@108:
+		Categories: Ashen Ramps
+		Id: 108
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@109:
+		Categories: Ashen Ramps
+		Id: 109
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@110:
+		Categories: Ashen Ramps
+		Id: 110
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@111:
+		Categories: Ashen Ramps
+		Id: 111
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@112:
+		Categories: Ashen Ramps
+		Id: 112
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@113:
+		Categories: Ashen Ramps
+		Id: 113
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@114:
+		Categories: Ashen Ramps
+		Id: 114
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@115:
+		Categories: Ashen Ramps
+		Id: 115
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@116:
+		Categories: Ashen Ramps
+		Id: 116
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@117:
+		Categories: Ashen Ramps
+		Id: 117
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@118:
+		Categories: Ashen Ramps
+		Id: 118
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@119:
+		Categories: Ashen Ramps
+		Id: 119
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@120:
+		Categories:
+		Id: 120
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 192
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 463F3D
+				MaxColor: 4D4644
+	Template@121:
+		Categories:
+		Id: 121
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 193
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 463F3D
+				MaxColor: 4D4644
+	Template@122:
+		Categories:
+		Id: 122
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 194
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 453F3C
+				MaxColor: 4C4643
+	Template@123:
+		Categories:
+		Id: 123
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 195
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4644
+				MaxColor: 564D4B
+	Template@124:
+		Categories:
+		Id: 124
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 196
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 423C3A
+				MaxColor: 494341
+	Template@125:
+		Categories:
+		Id: 125
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 197
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433D3A
+				MaxColor: 4A4441
+	Template@126:
+		Categories:
+		Id: 126
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 198
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4442
+				MaxColor: 524B49
+	Template@127:
+		Categories:
+		Id: 127
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 199
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4442
+				MaxColor: 544B49
+	Template@128:
+		Categories:
+		Id: 128
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 200
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48413E
+				MaxColor: 4F4845
+	Template@129:
+		Categories:
+		Id: 129
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 201
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 48403E
+				MaxColor: 4F4745
+	Template@130:
+		Categories:
+		Id: 130
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 202
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504946
+				MaxColor: 59504D
+	Template@131:
+		Categories:
+		Id: 131
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 203
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4846
+				MaxColor: 584F4D
+	Template@132:
+		Categories:
+		Id: 132
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 204
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4642
+				MaxColor: 564D49
+	Template@133:
+		Categories:
+		Id: 133
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 205
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4341
+				MaxColor: 524A48
+	Template@134:
+		Categories:
+		Id: 134
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 206
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524B48
+				MaxColor: 5B524F
+	Template@135:
+		Categories:
+		Id: 135
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 207
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524B48
+				MaxColor: 5B524F
+	Template@136:
+		Categories:
+		Id: 136
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 208
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 463F3D
+				MaxColor: 4D4644
+	Template@137:
+		Categories:
+		Id: 137
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 209
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 453E3C
+				MaxColor: 4C4543
+	Template@138:
+		Categories:
+		Id: 138
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 210
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 463F3D
+				MaxColor: 4D4644
+	Template@139:
+		Categories:
+		Id: 139
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 211
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 453E3C
+				MaxColor: 4C4543
+	Template@140:
+		Categories:
+		Id: 140
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 212
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A2D2A
+				MaxColor: 41322F
+	Template@141:
+		Categories:
+		Id: 141
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 213
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A2D2A
+				MaxColor: 41322F
+	Template@142:
+		Categories:
+		Id: 142
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 214
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3A2D2A
+				MaxColor: 41322F
+	Template@143:
+		Categories:
+		Id: 143
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 215
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 41332F
+				MaxColor: 483834
+	Template@144:
+		Categories:
+		Id: 144
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 216
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 392C29
+				MaxColor: 40312E
+	Template@145:
+		Categories:
+		Id: 145
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 217
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 382B28
+				MaxColor: 3D302D
+	Template@146:
+		Categories:
+		Id: 146
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 218
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3F312E
+				MaxColor: 463633
+	Template@147:
+		Categories:
+		Id: 147
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 219
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3E312D
+				MaxColor: 453632
+	Template@148:
+		Categories:
+		Id: 148
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 220
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B2E2B
+				MaxColor: 423330
+	Template@149:
+		Categories:
+		Id: 149
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 221
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D2F2C
+				MaxColor: 443431
+	Template@150:
+		Categories:
+		Id: 150
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 222
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433431
+				MaxColor: 4A3936
+	Template@151:
+		Categories:
+		Id: 151
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 223
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433531
+				MaxColor: 4A3A36
+	Template@152:
+		Categories:
+		Id: 152
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 224
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3D2F2C
+				MaxColor: 443431
+	Template@153:
+		Categories:
+		Id: 153
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 225
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3E302D
+				MaxColor: 453532
+	Template@154:
+		Categories:
+		Id: 154
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 226
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 453633
+				MaxColor: 4C3B38
+	Template@155:
+		Categories:
+		Id: 155
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 227
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 453633
+				MaxColor: 4C3B38
+	Template@156:
+		Categories:
+		Id: 156
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 228
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 392C29
+				MaxColor: 40312E
+	Template@157:
+		Categories:
+		Id: 157
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 229
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B2E2B
+				MaxColor: 423330
+	Template@158:
+		Categories:
+		Id: 158
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 230
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 392C29
+				MaxColor: 40312E
+	Template@159:
+		Categories:
+		Id: 159
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 231
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 3B2E2B
+				MaxColor: 423330
+	Template@160:
+		Categories:
+		Id: 160
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 232
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 434041
+				MaxColor: 4A4748
+	Template@161:
+		Categories:
+		Id: 161
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 233
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 434041
+				MaxColor: 4A4748
+	Template@162:
+		Categories:
+		Id: 162
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 234
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 434041
+				MaxColor: 4A4748
+	Template@163:
+		Categories:
+		Id: 163
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 235
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4849
+				MaxColor: 544F50
+	Template@164:
+		Categories:
+		Id: 164
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 236
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 423E40
+				MaxColor: 494547
+	Template@165:
+		Categories:
+		Id: 165
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 237
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 403D3F
+				MaxColor: 474446
+	Template@166:
+		Categories:
+		Id: 166
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 238
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 494547
+				MaxColor: 504C4E
+	Template@167:
+		Categories:
+		Id: 167
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 239
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 484446
+				MaxColor: 4F4B4D
+	Template@168:
+		Categories:
+		Id: 168
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 240
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 454143
+				MaxColor: 4C484A
+	Template@169:
+		Categories:
+		Id: 169
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 241
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 464344
+				MaxColor: 4D4A4B
+	Template@170:
+		Categories:
+		Id: 170
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 242
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@171:
+		Categories:
+		Id: 171
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 243
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4E4A4C
+				MaxColor: 575154
+	Template@172:
+		Categories:
+		Id: 172
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 244
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 484445
+				MaxColor: 4F4B4C
+	Template@173:
+		Categories:
+		Id: 173
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 245
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 484446
+				MaxColor: 4F4B4D
+	Template@174:
+		Categories:
+		Id: 174
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 246
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585456
+	Template@175:
+		Categories:
+		Id: 175
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 247
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4D
+				MaxColor: 595456
+	Template@176:
+		Categories:
+		Id: 176
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 248
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433F41
+				MaxColor: 4A4648
+	Template@177:
+		Categories:
+		Id: 177
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 249
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 444041
+				MaxColor: 4B4748
+	Template@178:
+		Categories:
+		Id: 178
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 250
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 433F41
+				MaxColor: 4A4648
+	Template@179:
+		Categories:
+		Id: 179
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 251
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 444041
+				MaxColor: 4B4748
+	Template@180:
+		Categories:
+		Id: 180
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 252
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 535152
+				MaxColor: 5C5A5B
+	Template@181:
+		Categories:
+		Id: 181
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 253
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 535153
+				MaxColor: 5C5A5C
+	Template@182:
+		Categories:
+		Id: 182
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 254
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545254
+				MaxColor: 5D5B5D
+	Template@183:
+		Categories:
+		Id: 183
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 255
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5E5C5E
+				MaxColor: 676567
+	Template@184:
+		Categories:
+		Id: 184
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 256
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504E50
+				MaxColor: 595759
+	Template@185:
+		Categories:
+		Id: 185
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 257
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 514F50
+				MaxColor: 5A5859
+	Template@186:
+		Categories:
+		Id: 186
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 258
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B595B
+				MaxColor: 646264
+	Template@187:
+		Categories:
+		Id: 187
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 259
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A585A
+				MaxColor: 636163
+	Template@188:
+		Categories:
+		Id: 188
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 260
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565456
+				MaxColor: 5F5D5F
+	Template@189:
+		Categories:
+		Id: 189
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 261
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 575557
+				MaxColor: 605E60
+	Template@190:
+		Categories:
+		Id: 190
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 262
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 605F60
+				MaxColor: 6B696B
+	Template@191:
+		Categories:
+		Id: 191
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 263
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 605F60
+				MaxColor: 6B696B
+	Template@192:
+		Categories:
+		Id: 192
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 264
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4A4B
+				MaxColor: 525152
+	Template@193:
+		Categories:
+		Id: 193
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 265
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5A585A
+				MaxColor: 636163
+	Template@194:
+		Categories:
+		Id: 194
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 266
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 636163
+				MaxColor: 6E6C6E
+	Template@195:
+		Categories:
+		Id: 195
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 267
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 636163
+				MaxColor: 6E6C6E
+	Template@196:
+		Categories:
+		Id: 196
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 268
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 535253
+				MaxColor: 5C5B5C
+	Template@197:
+		Categories:
+		Id: 197
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 269
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545254
+				MaxColor: 5D5B5D
+	Template@198:
+		Categories:
+		Id: 198
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 270
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 535253
+				MaxColor: 5C5B5C
+	Template@199:
+		Categories:
+		Id: 199
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 271
+		Size: 1, 1
+		Tiles:
+			0: Road
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545254
+				MaxColor: 5D5B5D
+	Template@200:
+		Categories:
+		Id: 200
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@201:
+		Categories:
+		Id: 201
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@202:
+		Categories:
+		Id: 202
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@203:
+		Categories:
+		Id: 203
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@204:
+		Categories:
+		Id: 204
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@205:
+		Categories:
+		Id: 205
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@206:
+		Categories:
+		Id: 206
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@207:
+		Categories:
+		Id: 207
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@208:
+		Categories:
+		Id: 208
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@209:
+		Categories:
+		Id: 209
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@210:
+		Categories:
+		Id: 210
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@211:
+		Categories:
+		Id: 211
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@212:
+		Categories:
+		Id: 212
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@213:
+		Categories:
+		Id: 213
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@214:
+		Categories:
+		Id: 214
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@215:
+		Categories:
+		Id: 215
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@216:
+		Categories:
+		Id: 216
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@217:
+		Categories:
+		Id: 217
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@218:
+		Categories:
+		Id: 218
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@219:
+		Categories:
+		Id: 219
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@220:
+		Categories:
+		Id: 220
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@221:
+		Categories:
+		Id: 221
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@222:
+		Categories:
+		Id: 222
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@223:
+		Categories:
+		Id: 223
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@224:
+		Categories:
+		Id: 224
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@225:
+		Categories:
+		Id: 225
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@226:
+		Categories:
+		Id: 226
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@227:
+		Categories:
+		Id: 227
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@228:
+		Categories:
+		Id: 228
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@229:
+		Categories:
+		Id: 229
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@230:
+		Categories:
+		Id: 230
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@231:
+		Categories:
+		Id: 231
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@232:
+		Categories:
+		Id: 232
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@233:
+		Categories:
+		Id: 233
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@234:
+		Categories:
+		Id: 234
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@235:
+		Categories:
+		Id: 235
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@236:
+		Categories:
+		Id: 236
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@237:
+		Categories:
+		Id: 237
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@238:
+		Categories:
+		Id: 238
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@239:
+		Categories:
+		Id: 239
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@240:
+		Categories:
+		Id: 240
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@241:
+		Categories:
+		Id: 241
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@242:
+		Categories:
+		Id: 242
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@243:
+		Categories:
+		Id: 243
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@244:
+		Categories:
+		Id: 244
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@245:
+		Categories:
+		Id: 245
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@246:
+		Categories:
+		Id: 246
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@247:
+		Categories:
+		Id: 247
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@248:
+		Categories:
+		Id: 248
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@249:
+		Categories:
+		Id: 249
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@250:
+		Categories:
+		Id: 250
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@251:
+		Categories:
+		Id: 251
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@252:
+		Categories:
+		Id: 252
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@253:
+		Categories:
+		Id: 253
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@254:
+		Categories:
+		Id: 254
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@255:
+		Categories:
+		Id: 255
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@256:
+		Categories:
+		Id: 256
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@257:
+		Categories:
+		Id: 257
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@258:
+		Categories:
+		Id: 258
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@259:
+		Categories:
+		Id: 259
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@260:
+		Categories:
+		Id: 260
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@261:
+		Categories:
+		Id: 261
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@262:
+		Categories:
+		Id: 262
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@263:
+		Categories:
+		Id: 263
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@264:
+		Categories:
+		Id: 264
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@265:
+		Categories:
+		Id: 265
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@266:
+		Categories:
+		Id: 266
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@267:
+		Categories:
+		Id: 267
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@268:
+		Categories:
+		Id: 268
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@269:
+		Categories:
+		Id: 269
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@270:
+		Categories:
+		Id: 270
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@271:
+		Categories:
+		Id: 271
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@272:
+		Categories:
+		Id: 272
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@273:
+		Categories:
+		Id: 273
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@274:
+		Categories:
+		Id: 274
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@275:
+		Categories:
+		Id: 275
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@276:
+		Categories:
+		Id: 276
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@277:
+		Categories:
+		Id: 277
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@278:
+		Categories:
+		Id: 278
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@279:
+		Categories:
+		Id: 279
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@280:
+		Categories:
+		Id: 280
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 424042
+				MaxColor: 494749
+	Template@300:
+		Categories:
+		Id: 300
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@301:
+		Categories:
+		Id: 301
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@302:
+		Categories:
+		Id: 302
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@303:
+		Categories:
+		Id: 303
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@304:
+		Categories:
+		Id: 304
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@305:
+		Categories:
+		Id: 305
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@306:
+		Categories:
+		Id: 306
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@307:
+		Categories:
+		Id: 307
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@308:
+		Categories:
+		Id: 308
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@309:
+		Categories:
+		Id: 309
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@310:
+		Categories:
+		Id: 310
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@311:
+		Categories:
+		Id: 311
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@312:
+		Categories:
+		Id: 312
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@313:
+		Categories:
+		Id: 313
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@314:
+		Categories:
+		Id: 314
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@315:
+		Categories:
+		Id: 315
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@316:
+		Categories:
+		Id: 316
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@317:
+		Categories:
+		Id: 317
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@318:
+		Categories:
+		Id: 318
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@319:
+		Categories:
+		Id: 319
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@320:
+		Categories:
+		Id: 320
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@321:
+		Categories:
+		Id: 321
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@322:
+		Categories:
+		Id: 322
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@323:
+		Categories:
+		Id: 323
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@324:
+		Categories:
+		Id: 324
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@325:
+		Categories:
+		Id: 325
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@326:
+		Categories:
+		Id: 326
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@327:
+		Categories:
+		Id: 327
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@328:
+		Categories:
+		Id: 328
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@329:
+		Categories:
+		Id: 329
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@330:
+		Categories:
+		Id: 330
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@331:
+		Categories:
+		Id: 331
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@332:
+		Categories:
+		Id: 332
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@333:
+		Categories:
+		Id: 333
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@334:
+		Categories:
+		Id: 334
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@335:
+		Categories:
+		Id: 335
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@336:
+		Categories:
+		Id: 336
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@337:
+		Categories:
+		Id: 337
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@338:
+		Categories:
+		Id: 338
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@339:
+		Categories:
+		Id: 339
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@340:
+		Categories:
+		Id: 340
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@341:
+		Categories:
+		Id: 341
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@342:
+		Categories:
+		Id: 342
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@343:
+		Categories:
+		Id: 343
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@344:
+		Categories:
+		Id: 344
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@345:
+		Categories:
+		Id: 345
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@346:
+		Categories:
+		Id: 346
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@347:
+		Categories:
+		Id: 347
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@348:
+		Categories:
+		Id: 348
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@349:
+		Categories:
+		Id: 349
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@350:
+		Categories:
+		Id: 350
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@351:
+		Categories:
+		Id: 351
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@352:
+		Categories:
+		Id: 352
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@353:
+		Categories:
+		Id: 353
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@354:
+		Categories:
+		Id: 354
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@355:
+		Categories:
+		Id: 355
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@356:
+		Categories:
+		Id: 356
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@357:
+		Categories:
+		Id: 357
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@358:
+		Categories:
+		Id: 358
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@359:
+		Categories:
+		Id: 359
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@360:
+		Categories:
+		Id: 360
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@361:
+		Categories:
+		Id: 361
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@362:
+		Categories:
+		Id: 362
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@363:
+		Categories:
+		Id: 363
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@364:
+		Categories:
+		Id: 364
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@365:
+		Categories:
+		Id: 365
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@366:
+		Categories:
+		Id: 366
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@367:
+		Categories:
+		Id: 367
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@368:
+		Categories:
+		Id: 368
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@369:
+		Categories:
+		Id: 369
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@370:
+		Categories:
+		Id: 370
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@371:
+		Categories:
+		Id: 371
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@372:
+		Categories:
+		Id: 372
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@373:
+		Categories:
+		Id: 373
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@374:
+		Categories:
+		Id: 374
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@375:
+		Categories:
+		Id: 375
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@376:
+		Categories:
+		Id: 376
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@377:
+		Categories:
+		Id: 377
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@378:
+		Categories:
+		Id: 378
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@379:
+		Categories:
+		Id: 379
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@380:
+		Categories:
+		Id: 380
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@381:
+		Categories:
+		Id: 381
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@382:
+		Categories:
+		Id: 382
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@383:
+		Categories:
+		Id: 383
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@384:
+		Categories:
+		Id: 384
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@385:
+		Categories:
+		Id: 385
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@386:
+		Categories:
+		Id: 386
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@387:
+		Categories:
+		Id: 387
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@388:
+		Categories:
+		Id: 388
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@389:
+		Categories:
+		Id: 389
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@390:
+		Categories:
+		Id: 390
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@391:
+		Categories:
+		Id: 391
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@392:
+		Categories:
+		Id: 392
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@393:
+		Categories:
+		Id: 393
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@394:
+		Categories:
+		Id: 394
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@395:
+		Categories:
+		Id: 395
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@396:
+		Categories:
+		Id: 396
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@397:
+		Categories:
+		Id: 397
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@398:
+		Categories:
+		Id: 398
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@399:
+		Categories:
+		Id: 399
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@400:
+		Categories:
+		Id: 400
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@401:
+		Categories:
+		Id: 401
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@402:
+		Categories:
+		Id: 402
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@403:
+		Categories:
+		Id: 403
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@404:
+		Categories:
+		Id: 404
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@405:
+		Categories:
+		Id: 405
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@406:
+		Categories:
+		Id: 406
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@407:
+		Categories:
+		Id: 407
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@408:
+		Categories:
+		Id: 408
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@409:
+		Categories:
+		Id: 409
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@410:
+		Categories:
+		Id: 410
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@411:
+		Categories:
+		Id: 411
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@412:
+		Categories:
+		Id: 412
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@413:
+		Categories:
+		Id: 413
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@414:
+		Categories:
+		Id: 414
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@415:
+		Categories:
+		Id: 415
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@416:
+		Categories:
+		Id: 416
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@417:
+		Categories:
+		Id: 417
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@418:
+		Categories:
+		Id: 418
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@419:
+		Categories:
+		Id: 419
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@420:
+		Categories:
+		Id: 420
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@421:
+		Categories:
+		Id: 421
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@422:
+		Categories:
+		Id: 422
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@423:
+		Categories:
+		Id: 423
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@424:
+		Categories:
+		Id: 424
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@425:
+		Categories:
+		Id: 425
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@426:
+		Categories:
+		Id: 426
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@427:
+		Categories:
+		Id: 427
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@428:
+		Categories:
+		Id: 428
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@429:
+		Categories:
+		Id: 429
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@430:
+		Categories:
+		Id: 430
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@431:
+		Categories:
+		Id: 431
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@432:
+		Categories:
+		Id: 432
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@433:
+		Categories:
+		Id: 433
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@434:
+		Categories:
+		Id: 434
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@435:
+		Categories:
+		Id: 435
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@436:
+		Categories:
+		Id: 436
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@437:
+		Categories:
+		Id: 437
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@438:
+		Categories:
+		Id: 438
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@439:
+		Categories:
+		Id: 439
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@440:
+		Categories:
+		Id: 440
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 1
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@441:
+		Categories:
+		Id: 441
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 2
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@442:
+		Categories:
+		Id: 442
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 3
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4A4C
+				MaxColor: 565154
+	Template@443:
+		Categories:
+		Id: 443
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 4
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 565254
+				MaxColor: 5F5B5D
+	Template@444:
+		Categories:
+		Id: 444
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 5
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C494A
+				MaxColor: 545051
+	Template@445:
+		Categories:
+		Id: 445
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 6
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4B4749
+				MaxColor: 524E50
+	Template@446:
+		Categories:
+		Id: 446
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 7
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 545052
+				MaxColor: 5D595B
+	Template@447:
+		Categories:
+		Id: 447
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 8
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 534F51
+				MaxColor: 5C585A
+	Template@448:
+		Categories:
+		Id: 448
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 9
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4F4C4D
+				MaxColor: 585556
+	Template@449:
+		Categories:
+		Id: 449
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 10
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 504C4E
+				MaxColor: 595557
+	Template@450:
+		Categories:
+		Id: 450
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 11
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595456
+				MaxColor: 625D5F
+	Template@451:
+		Categories:
+		Id: 451
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 12
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 595557
+				MaxColor: 625E60
+	Template@452:
+		Categories:
+		Id: 452
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 13
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 555051
+				MaxColor: 5E595A
+	Template@453:
+		Categories:
+		Id: 453
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 14
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 524E50
+				MaxColor: 5B5759
+	Template@454:
+		Categories:
+		Id: 454
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 15
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5C5759
+				MaxColor: 656062
+	Template@455:
+		Categories:
+		Id: 455
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 16
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 5B5759
+				MaxColor: 646062
+	Template@456:
+		Categories:
+		Id: 456
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 17
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@457:
+		Categories:
+		Id: 457
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 18
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254
+	Template@458:
+		Categories:
+		Id: 458
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 19
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4C4A4B
+				MaxColor: 555152
+	Template@459:
+		Categories:
+		Id: 459
+		Images: ashen-tiles.png
+		DepthImages: ashen-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				RampType: 20
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 4D4B4C
+				MaxColor: 565254

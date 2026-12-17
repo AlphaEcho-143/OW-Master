@@ -4,6 +4,8 @@ tibtre01:
 		TilesetFilenames:
 			TEMPERATE: tibtre01.tem
 			PLACEHOLDER: tibtre01.tem
+			SCORCHED: tibtre01.tem
+			ASHEN: tibtre01.tem
 			SNOW: tibtre01.sno
 			URBAN: tibtre01.urb
 
@@ -13,6 +15,8 @@ tibtre02:
 		TilesetFilenames:
 			TEMPERATE: tibtre02.tem
 			PLACEHOLDER: tibtre02.tem
+			SCORCHED: tibtre02.tem
+			ASHEN: tibtre02.tem
 			SNOW: tibtre02.sno
 			URBAN: tibtre02.urb
 
@@ -22,6 +26,8 @@ tibtre03:
 		TilesetFilenames:
 			TEMPERATE: tibtre03.tem
 			PLACEHOLDER: tibtre03.tem
+			SCORCHED: tibtre03.tem
+			ASHEN: tibtre03.tem
 			SNOW: tibtre03.sno
 			URBAN: tibtre03.urb
 
@@ -31,6 +37,8 @@ tree01:
 		TilesetFilenames:
 			TEMPERATE: tree01.tem
 			PLACEHOLDER: tree01.tem
+			SCORCHED: tree01.tem
+			ASHEN: tree01.tem
 			SNOW: tree01.sno
 			URBAN: tree01.urb
 
@@ -40,6 +48,8 @@ tree02:
 		TilesetFilenames:
 			TEMPERATE: tree02.tem
 			PLACEHOLDER: tree02.tem
+			SCORCHED: tree02.tem
+			ASHEN: tree02.tem
 			SNOW: tree02.sno
 			URBAN: tree02.urb
 
@@ -49,6 +59,8 @@ tree03:
 		TilesetFilenames:
 			TEMPERATE: tree03.tem
 			PLACEHOLDER: tree03.tem
+			SCORCHED: tree03.tem
+			ASHEN: tree03.tem
 			SNOW: tree03.sno
 			URBAN: tree03.urb
 
@@ -58,6 +70,8 @@ tree04:
 		TilesetFilenames:
 			TEMPERATE: tree04.tem
 			PLACEHOLDER: tree04.tem
+			SCORCHED: tree04.tem
+			ASHEN: tree04.tem
 			SNOW: tree04.sno
 			URBAN: tree04.urb
 
@@ -67,6 +81,8 @@ tree05:
 		TilesetFilenames:
 			TEMPERATE: tree05.tem
 			PLACEHOLDER: tree05.tem
+			SCORCHED: tree05.tem
+			ASHEN: tree05.tem
 			SNOW: tree05.sno
 			URBAN: tree05.urb
 
@@ -76,6 +92,8 @@ tree06:
 		TilesetFilenames:
 			TEMPERATE: tree06.tem
 			PLACEHOLDER: tree06.tem
+			SCORCHED: tree06.tem
+			ASHEN: tree06.tem
 			SNOW: tree06.sno
 			URBAN: tree06.urb
 
@@ -85,6 +103,8 @@ tree07:
 		TilesetFilenames:
 			TEMPERATE: tree07.tem
 			PLACEHOLDER: tree07.tem
+			SCORCHED: tree07.tem
+			ASHEN: tree07.tem
 			SNOW: tree07.sno
 			URBAN: tree07.urb
 
@@ -94,6 +114,8 @@ tree08:
 		TilesetFilenames:
 			TEMPERATE: tree08.tem
 			PLACEHOLDER: tree08.tem
+			SCORCHED: tree08.tem
+			ASHEN: tree08.tem
 			SNOW: tree08.sno
 			URBAN: tree08.urb
 
@@ -103,6 +125,8 @@ tree09:
 		TilesetFilenames:
 			TEMPERATE: tree09.tem
 			PLACEHOLDER: tree09.tem
+			SCORCHED: tree09.tem
+			ASHEN: tree09.tem
 			SNOW: tree09.sno
 			URBAN: tree09.urb
 
@@ -112,6 +136,8 @@ tree10:
 		TilesetFilenames:
 			TEMPERATE: tree10.tem
 			PLACEHOLDER: tree10.tem
+			SCORCHED: tree10.tem
+			ASHEN: tree10.tem
 			SNOW: tree10.sno
 			URBAN: tree10.urb
 
@@ -121,6 +147,8 @@ tree11:
 		TilesetFilenames:
 			TEMPERATE: tree11.tem
 			PLACEHOLDER: tree11.tem
+			SCORCHED: tree11.tem
+			ASHEN: tree11.tem
 			SNOW: tree11.sno
 			URBAN: tree11.urb
 
@@ -130,6 +158,8 @@ tree12:
 		TilesetFilenames:
 			TEMPERATE: tree12.tem
 			PLACEHOLDER: tree12.tem
+			SCORCHED: tree12.tem
+			ASHEN: tree12.tem
 			SNOW: tree12.sno
 			URBAN: tree12.urb
 
@@ -139,6 +169,8 @@ tree13:
 		TilesetFilenames:
 			TEMPERATE: tree13.tem
 			PLACEHOLDER: tree13.tem
+			SCORCHED: tree13.tem
+			ASHEN: tree13.tem
 			SNOW: tree13.sno
 			URBAN: tree13.urb
 
@@ -148,6 +180,8 @@ tree14:
 		TilesetFilenames:
 			TEMPERATE: tree14.tem
 			PLACEHOLDER: tree14.tem
+			SCORCHED: tree14.tem
+			ASHEN: tree14.tem
 			SNOW: tree14.sno
 			URBAN: tree14.urb
 
@@ -157,6 +191,8 @@ tree15:
 		TilesetFilenames:
 			TEMPERATE: tree15.tem
 			PLACEHOLDER: tree15.tem
+			SCORCHED: tree15.tem
+			ASHEN: tree15.tem
 			SNOW: tree15.sno
 			URBAN: tree15.urb
 
@@ -166,6 +202,8 @@ tree16:
 		TilesetFilenames:
 			TEMPERATE: tree16.tem
 			PLACEHOLDER: tree16.tem
+			SCORCHED: tree16.tem
+			ASHEN: tree16.tem
 			SNOW: tree16.sno
 			URBAN: tree16.urb
 
@@ -175,6 +213,8 @@ tree17:
 		TilesetFilenames:
 			TEMPERATE: tree17.tem
 			PLACEHOLDER: tree17.tem
+			SCORCHED: tree17.tem
+			ASHEN: tree17.tem
 			SNOW: tree17.sno
 			URBAN: tree17.urb
 
@@ -184,6 +224,8 @@ tree18:
 		TilesetFilenames:
 			TEMPERATE: tree18.tem
 			PLACEHOLDER: tree18.tem
+			SCORCHED: tree18.tem
+			ASHEN: tree18.tem
 			SNOW: tree18.sno
 			URBAN: tree18.urb
 
@@ -193,6 +235,8 @@ tree19:
 		TilesetFilenames:
 			TEMPERATE: tree19.tem
 			PLACEHOLDER: tree19.tem
+			SCORCHED: tree19.tem
+			ASHEN: tree19.tem
 			SNOW: tree19.sno
 			URBAN: tree19.urb
 
@@ -202,6 +246,8 @@ tree20:
 		TilesetFilenames:
 			TEMPERATE: tree20.tem
 			PLACEHOLDER: tree20.tem
+			SCORCHED: tree20.tem
+			ASHEN: tree20.tem
 			SNOW: tree20.sno
 			URBAN: tree20.urb
 
@@ -211,6 +257,8 @@ tree21:
 		TilesetFilenames:
 			TEMPERATE: tree21.tem
 			PLACEHOLDER: tree21.tem
+			SCORCHED: tree21.tem
+			ASHEN: tree21.tem
 			SNOW: tree21.sno
 			URBAN: tree21.urb
 
@@ -220,6 +268,8 @@ tree22:
 		TilesetFilenames:
 			TEMPERATE: tree22.tem
 			PLACEHOLDER: tree22.tem
+			SCORCHED: tree22.tem
+			ASHEN: tree22.tem
 			SNOW: tree22.sno
 			URBAN: tree22.urb
 
@@ -229,6 +279,8 @@ tree23:
 		TilesetFilenames:
 			TEMPERATE: tree23.tem
 			PLACEHOLDER: tree23.tem
+			SCORCHED: tree23.tem
+			ASHEN: tree23.tem
 			SNOW: tree23.sno
 			URBAN: tree23.urb
 
@@ -238,6 +290,8 @@ tree24:
 		TilesetFilenames:
 			TEMPERATE: tree24.tem
 			PLACEHOLDER: tree24.tem
+			SCORCHED: tree24.tem
+			ASHEN: tree24.tem
 			SNOW: tree24.sno
 			URBAN: tree24.urb
 
@@ -247,6 +301,8 @@ tree25:
 		TilesetFilenames:
 			TEMPERATE: tree25.tem
 			PLACEHOLDER: tree25.tem
+			SCORCHED: tree25.tem
+			ASHEN: tree25.tem
 			SNOW: tree25.sno
 			URBAN: tree25.urb
 
@@ -256,6 +312,8 @@ tree26:
 		TilesetFilenames:
 			TEMPERATE: tree26.tem
 			PLACEHOLDER: tree26.tem
+			SCORCHED: tree26.tem
+			ASHEN: tree26.tem
 			SNOW: tree26.sno
 			URBAN: tree26.urb
 
@@ -265,6 +323,8 @@ tree27:
 		TilesetFilenames:
 			TEMPERATE: tree27.tem
 			PLACEHOLDER: tree27.tem
+			SCORCHED: tree27.tem
+			ASHEN: tree27.tem
 			SNOW: tree27.sno
 			URBAN: tree27.urb
 
@@ -274,5 +334,7 @@ tree28:
 		TilesetFilenames:
 			TEMPERATE: tree28.tem
 			PLACEHOLDER: tree28.tem
+			SCORCHED: tree28.tem
+			ASHEN: tree28.tem
 			SNOW: tree28.sno
 			URBAN: tree28.urb

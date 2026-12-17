@@ -11,6 +11,8 @@ gacnst:
 		TilesetFilenames:
 			TEMPERATE: gtcnstmk.shp
 			PLACEHOLDER: gtcnstmk.shp
+			SCORCHED: gtcnstmk.shp
+			ASHEN: gtcnstmk.shp
 			SNOW: gacnstmk.shp
 			URBAN: gucnstmk.shp
 		Length: 29
@@ -87,6 +89,8 @@ gapowr:
 		TilesetFilenames:
 			TEMPERATE: gtpowrmk.shp
 			PLACEHOLDER: gtpowrmk.shp
+			SCORCHED: gtpowrmk.shp
+			ASHEN: gtpowrmk.shp
 			SNOW: gapowrmk.shp
 			URBAN: gupowrmk.shp
 	icon:
@@ -129,6 +133,8 @@ gapile:
 		TilesetFilenames:
 			TEMPERATE: gtpilemk.shp
 			PLACEHOLDER: gtpilemk.shp
+			SCORCHED: gtpilemk.shp
+			ASHEN: gtpilemk.shp
 			SNOW: gapilemk.shp
 			URBAN: gupilemk.shp
 	icon:
@@ -151,6 +157,8 @@ garefn:
 		TilesetFilenames:
 			TEMPERATE: gtrefnmk.shp
 			PLACEHOLDER: gtrefnmk.shp
+			SCORCHED: gtrefnmk.shp
+			ASHEN: gtrefnmk.shp
 			SNOW: garefnmk.shp
 			URBAN: gurefnmk.shp
 	idle-drill:
@@ -275,6 +283,8 @@ gaairc:
 		TilesetFilenames:
 			TEMPERATE: gtaircmk.shp
 			PLACEHOLDER: gtaircmk.shp
+			SCORCHED: gtaircmk.shp
+			ASHEN: gtaircmk.shp
 			SNOW: gaaircmk.shp
 			URBAN: guaircmk.shp
 	icon:
@@ -389,6 +399,8 @@ gaweap:
 		TilesetFilenames:
 			TEMPERATE: gtweapmk.shp
 			PLACEHOLDER: gtweapmk.shp
+			SCORCHED: gtweapmk.shp
+			ASHEN: gtweapmk.shp
 			SNOW: gaweapmk.shp
 			URBAN: guweapmk.shp
 	icon:
@@ -444,6 +456,8 @@ gayard:
 		TilesetFilenames:
 			TEMPERATE: gtyardmk.shp
 			PLACEHOLDER: gtyardmk.shp
+			SCORCHED: gtyardmk.shp
+			ASHEN: gtyardmk.shp
 			SNOW: gayardmk.shp
 			URBAN: guyardmk.shp
 	repair:
@@ -502,6 +516,8 @@ gadept:
 		TilesetFilenames:
 			TEMPERATE: gtdeptmk.shp
 			PLACEHOLDER: gtdeptmk.shp
+			SCORCHED: gtdeptmk.shp
+			ASHEN: gtdeptmk.shp
 			SNOW: gadeptmk.shp
 			URBAN: gudeptmk.shp
 	repair:
@@ -552,6 +568,8 @@ gatech:
 		TilesetFilenames:
 			TEMPERATE: gttechmk.shp
 			PLACEHOLDER: gttechmk.shp
+			SCORCHED: gttechmk.shp
+			ASHEN: gttechmk.shp
 			SNOW: gatechmk.shp
 			URBAN: gutechmk.shp
 	icon:
@@ -589,6 +607,8 @@ gaorep:
 		TilesetFilenames:
 			TEMPERATE: gtorepmk.shp
 			PLACEHOLDER: gtorepmk.shp
+			SCORCHED: gtorepmk.shp
+			ASHEN: gtorepmk.shp
 			SNOW: gaorepmk.shp
 			URBAN: guorepmk.shp
 	icon:
@@ -600,6 +620,8 @@ gawall:
 		TilesetFilenames:
 			TEMPERATE: gtwall.shp
 			PLACEHOLDER: gtwall.shp
+			SCORCHED: gtwall.shp
+			ASHEN: gtwall.shp
 			SNOW: gawall.shp
 			URBAN: guwall.shp
 	icon:
@@ -632,6 +654,8 @@ gapill:
 		TilesetFilenames:
 			TEMPERATE: gtpillmk.shp
 			PLACEHOLDER: gtpillmk.shp
+			SCORCHED: gtpillmk.shp
+			ASHEN: gtpillmk.shp
 			SNOW: gapillmk.shp
 			URBAN: gupillmk.shp
 		Length: 8
@@ -664,6 +688,8 @@ nasam:
 		TilesetFilenames:
 			TEMPERATE: ntsammk.shp
 			PLACEHOLDER: ntsammk.shp
+			SCORCHED: ntsammk.shp
+			ASHEN: ntsammk.shp
 			SNOW: nasammk.shp
 			URBAN: nusammk.shp
 		Length: 8
@@ -697,6 +723,8 @@ gtgcan:
 		TilesetFilenames:
 			TEMPERATE: gtgcanmk.shp
 			PLACEHOLDER: gtgcanmk.shp
+			SCORCHED: gtgcanmk.shp
+			ASHEN: gtgcanmk.shp
 			SNOW: gagcanmk.shp
 			URBAN: gugcanmk.shp
 		Length: 12
@@ -741,6 +769,8 @@ gaspysat:
 		TilesetFilenames:
 			TEMPERATE: gtspstmk.shp
 			PLACEHOLDER: gtspstmk.shp
+			SCORCHED: gtspstmk.shp
+			ASHEN: gtspstmk.shp
 			SNOW: gaspstmk.shp
 			URBAN: guspstmk.shp
 		Tick: 90
@@ -767,6 +797,8 @@ gagap:
 		TilesetFilenames:
 			TEMPERATE: gtgapmk.shp
 			PLACEHOLDER: gtgapmk.shp
+			SCORCHED: gtgapmk.shp
+			ASHEN: gtgapmk.shp
 			SNOW: gagapmk.shp
 			URBAN: gugapmk.shp
 		Length: 9
@@ -792,6 +824,8 @@ gaweat:
 		TilesetFilenames:
 			TEMPERATE: gtwethmk.shp
 			PLACEHOLDER: gtwethmk.shp
+			SCORCHED: gtwethmk.shp
+			ASHEN: gtwethmk.shp
 			SNOW: gawethmk.shp
 			URBAN: guwethmk.shp
 	icon:
@@ -833,6 +867,8 @@ gacsph:
 		TilesetFilenames:
 			TEMPERATE: gtcsphmk.shp
 			PLACEHOLDER: gtcsphmk.shp
+			SCORCHED: gtcsphmk.shp
+			ASHEN: gtcsphmk.shp
 			SNOW: gacsphmk.shp
 			URBAN: gucsphmk.shp
 	icon:
@@ -895,6 +931,8 @@ atesla:
 		TilesetFilenames:
 			TEMPERATE: gtprismk.shp
 			PLACEHOLDER: gtprismk.shp
+			SCORCHED: gtprismk.shp
+			ASHEN: gtprismk.shp
 			SNOW: gaprismk.shp
 			URBAN: guprismk.shp
 		Length: 8

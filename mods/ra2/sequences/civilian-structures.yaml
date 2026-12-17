@@ -4,6 +4,8 @@ cafncb:
 		TilesetFilenames:
 			TEMPERATE: ctfncb.shp
 			PLACEHOLDER: ctfncb.shp
+			SCORCHED: ctfncb.shp
+			ASHEN: ctfncb.shp
 			SNOW: cafncb.shp
 			URBAN: cufncb.shp
 	icon:
@@ -16,6 +18,8 @@ cafncw:
 		TilesetFilenames:
 			TEMPERATE: ctfncw.shp
 			PLACEHOLDER: ctfncw.shp
+			SCORCHED: ctfncw.shp
+			ASHEN: ctfncw.shp
 			SNOW: cafncw.shp
 			URBAN: cufncw.shp
 	icon:
@@ -28,6 +32,8 @@ gasand:
 		TilesetFilenames:
 			TEMPERATE: gtsand.shp
 			PLACEHOLDER: gtsand.shp
+			SCORCHED: gtsand.shp
+			ASHEN: gtsand.shp
 			SNOW: gasand.shp
 			URBAN: gusand.shp
 	icon:
@@ -40,6 +46,8 @@ cafncp:
 		TilesetFilenames:
 			TEMPERATE: ctfncp.shp
 			PLACEHOLDER: ctfncp.shp
+			SCORCHED: ctfncp.shp
+			ASHEN: ctfncp.shp
 			SNOW: cafncp.shp
 			URBAN: cufncp.shp
 	icon:
@@ -52,6 +60,8 @@ cakrmw:
 		TilesetFilenames:
 			TEMPERATE: ctkrmw.shp
 			PLACEHOLDER: ctkrmw.shp
+			SCORCHED: ctkrmw.shp
+			ASHEN: ctkrmw.shp
 			SNOW: cakrmw.shp
 			URBAN: cukrmw.shp
 	icon:
@@ -70,6 +80,8 @@ cawash03:
 		TilesetFilenames:
 			TEMPERATE: ctwash03.shp
 			PLACEHOLDER: ctwash03.shp
+			SCORCHED: ctwash03.shp
+			ASHEN: ctwash03.shp
 			SNOW: cawash03.shp
 			URBAN: cuwash03.shp
 		Offset: -15, -52, 52
@@ -80,6 +92,8 @@ cawash04:
 		TilesetFilenames:
 			TEMPERATE: ctwash04.shp
 			PLACEHOLDER: ctwash04.shp
+			SCORCHED: ctwash04.shp
+			ASHEN: ctwash04.shp
 			SNOW: cawash04.shp
 			URBAN: cuwash04.shp
 		Offset: 0, -60, 60
@@ -90,6 +104,8 @@ cawash05:
 		TilesetFilenames:
 			TEMPERATE: ctwash05.shp
 			PLACEHOLDER: ctwash05.shp
+			SCORCHED: ctwash05.shp
+			ASHEN: ctwash05.shp
 			SNOW: cawash05.shp
 			URBAN: cuwash05.shp
 		Offset: -30, -45, 45
@@ -112,6 +128,8 @@ cawash07:
 		TilesetFilenames:
 			TEMPERATE: ctwash07.shp
 			PLACEHOLDER: ctwash07.shp
+			SCORCHED: ctwash07.shp
+			ASHEN: ctwash07.shp
 			SNOW: cawash07.shp
 			URBAN: cuwash07.shp
 		Offset: 0, -45, 45
@@ -122,6 +140,8 @@ cawash08:
 		TilesetFilenames:
 			TEMPERATE: ctwash08.shp
 			PLACEHOLDER: ctwash08.shp
+			SCORCHED: ctwash08.shp
+			ASHEN: ctwash08.shp
 			SNOW: cawash08.shp
 			URBAN: cuwash08.shp
 		Offset: 15, -52, 52
@@ -132,6 +152,8 @@ cawash09:
 		TilesetFilenames:
 			TEMPERATE: ctwash09.shp
 			PLACEHOLDER: ctwash09.shp
+			SCORCHED: ctwash09.shp
+			ASHEN: ctwash09.shp
 			SNOW: cawash09.shp
 			URBAN: cuwash09.shp
 		Offset: 0, -45, 45
@@ -142,6 +164,8 @@ cawash10:
 		TilesetFilenames:
 			TEMPERATE: ctwash10.shp
 			PLACEHOLDER: ctwash10.shp
+			SCORCHED: ctwash10.shp
+			ASHEN: ctwash10.shp
 			SNOW: cawash10.shp
 			URBAN: cuwash10.shp
 		Offset: 0, -60, 60
@@ -152,6 +176,8 @@ cawash11:
 		TilesetFilenames:
 			TEMPERATE: ctwash11.shp
 			PLACEHOLDER: ctwash11.shp
+			SCORCHED: ctwash11.shp
+			ASHEN: ctwash11.shp
 			SNOW: cawash11.shp
 			URBAN: cuwash11.shp
 		Offset: 0, -60, 60
@@ -168,6 +194,8 @@ cawash13:
 		TilesetFilenames:
 			TEMPERATE: ctwash13.shp
 			PLACEHOLDER: ctwash13.shp
+			SCORCHED: ctwash13.shp
+			ASHEN: ctwash13.shp
 			SNOW: cawash13.shp
 			URBAN: cuwash13.shp
 		Offset: 15, -52, 52
@@ -190,6 +218,8 @@ cawash16:
 		TilesetFilenames:
 			TEMPERATE: ctwash16.shp
 			PLACEHOLDER: ctwash16.shp
+			SCORCHED: ctwash16.shp
+			ASHEN: ctwash16.shp
 			SNOW: cawash16.shp
 			URBAN: cuwash16.shp
 		Offset: -30, -60, 60
@@ -200,6 +230,8 @@ cawash17:
 		TilesetFilenames:
 			TEMPERATE: ctwash17.shp
 			PLACEHOLDER: ctwash17.shp
+			SCORCHED: ctwash17.shp
+			ASHEN: ctwash17.shp
 			SNOW: cawash17.shp
 			URBAN: cuwash17.shp
 		Offset: -30, -75, 75
@@ -209,6 +241,8 @@ cawash18:
 		TilesetFilenames:
 			TEMPERATE: ctwash18.shp
 			PLACEHOLDER: ctwash18.shp
+			SCORCHED: ctwash18.shp
+			ASHEN: ctwash18.shp
 			SNOW: cawash18.shp
 			URBAN: cuwash18.shp
 		Offset: 0, -30, 30
@@ -218,6 +252,8 @@ cawash18:
 		TilesetFilenames:
 			TEMPERATE: ctwsh18a.shp
 			PLACEHOLDER: ctwsh18a.shp
+			SCORCHED: ctwsh18a.shp
+			ASHEN: ctwsh18a.shp
 			SNOW: cawsh18a.shp
 			URBAN: cuwsh18a.shp
 		Length: 10
@@ -230,6 +266,8 @@ cawash19:
 		TilesetFilenames:
 			TEMPERATE: ctwash19.shp
 			PLACEHOLDER: ctwash19.shp
+			SCORCHED: ctwash19.shp
+			ASHEN: ctwash19.shp
 			SNOW: cawash19.shp
 			URBAN: cuwash19.shp
 		Offset: 0, -60, 60
@@ -237,6 +275,8 @@ cawash19:
 		TilesetFilenames:
 			TEMPERATE: ctwa19_a.shp
 			PLACEHOLDER: ctwa19_a.shp
+			SCORCHED: ctwa19_a.shp
+			ASHEN: ctwa19_a.shp
 			SNOW: cawa19_a.shp
 			URBAN: cuwa19_a.shp
 		Length: 16
@@ -244,6 +284,8 @@ cawash19:
 		TilesetFilenames:
 			TEMPERATE: ctwa19_a.shp
 			PLACEHOLDER: ctwa19_a.shp
+			SCORCHED: ctwa19_a.shp
+			ASHEN: ctwa19_a.shp
 			SNOW: cawa19_a.shp
 			URBAN: cuwa19_a.shp
 		Start: 16
@@ -255,6 +297,8 @@ canewy01:
 		TilesetFilenames:
 			TEMPERATE: ctnewy01.shp
 			PLACEHOLDER: ctnewy01.shp
+			SCORCHED: ctnewy01.shp
+			ASHEN: ctnewy01.shp
 			SNOW: canewy01.shp
 			URBAN: cunewy01.shp
 		Offset: 0, -60, 60
@@ -275,6 +319,8 @@ canewy05:
 		TilesetFilenames:
 			TEMPERATE: ctnewy05.shp
 			PLACEHOLDER: ctnewy05.shp
+			SCORCHED: ctnewy05.shp
+			ASHEN: ctnewy05.shp
 			SNOW: canewy05.shp
 			URBAN: cunewy05.shp
 		Offset: 0, -30, 30
@@ -287,6 +333,8 @@ canewy06:
 		TilesetFilenames:
 			TEMPERATE: ctnewy06.shp
 			PLACEHOLDER: ctnewy06.shp
+			SCORCHED: ctnewy06.shp
+			ASHEN: ctnewy06.shp
 			SNOW: canewy06.shp
 			URBAN: cunewy06.shp
 		Offset: 0, -45, 45
@@ -297,6 +345,8 @@ canewy07:
 		TilesetFilenames:
 			TEMPERATE: ctnewy07.shp
 			PLACEHOLDER: ctnewy07.shp
+			SCORCHED: ctnewy07.shp
+			ASHEN: ctnewy07.shp
 			SNOW: canewy07.shp
 			URBAN: cunewy07.shp
 		Offset: 0, -45, 45
@@ -307,6 +357,8 @@ canewy08:
 		TilesetFilenames:
 			TEMPERATE: ctnewy08.shp
 			PLACEHOLDER: ctnewy08.shp
+			SCORCHED: ctnewy08.shp
+			ASHEN: ctnewy08.shp
 			SNOW: canewy08.shp
 			URBAN: cunewy08.shp
 		Offset: 0, -45, 45
@@ -317,6 +369,8 @@ canewy10:
 		TilesetFilenames:
 			TEMPERATE: ctnewy10.shp
 			PLACEHOLDER: ctnewy10.shp
+			SCORCHED: ctnewy10.shp
+			ASHEN: ctnewy10.shp
 			SNOW: canewy10.shp
 			URBAN: cunewy10.shp
 		Offset: -15, -37, 37
@@ -327,6 +381,8 @@ canewy11:
 		TilesetFilenames:
 			TEMPERATE: ctnewy11.shp
 			PLACEHOLDER: ctnewy11.shp
+			SCORCHED: ctnewy11.shp
+			ASHEN: ctnewy11.shp
 			SNOW: canewy11.shp
 			URBAN: cunewy11.shp
 		Offset: -15, -37, 37
@@ -337,6 +393,8 @@ canewy12:
 		TilesetFilenames:
 			TEMPERATE: ctnewy12.shp
 			PLACEHOLDER: ctnewy12.shp
+			SCORCHED: ctnewy12.shp
+			ASHEN: ctnewy12.shp
 			SNOW: canewy12.shp
 			URBAN: cunewy12.shp
 		Offset: 15, -37, 37
@@ -347,6 +405,8 @@ canewy13:
 		TilesetFilenames:
 			TEMPERATE: ctnewy13.shp
 			PLACEHOLDER: ctnewy13.shp
+			SCORCHED: ctnewy13.shp
+			ASHEN: ctnewy13.shp
 			SNOW: canewy13.shp
 			URBAN: cunewy13.shp
 		Offset: 0, -45, 45
@@ -357,6 +417,8 @@ canewy14:
 		TilesetFilenames:
 			TEMPERATE: ctnewy14.shp
 			PLACEHOLDER: ctnewy14.shp
+			SCORCHED: ctnewy14.shp
+			ASHEN: ctnewy14.shp
 			SNOW: canewy14.shp
 			URBAN: cunewy14.shp
 		Offset: 0, -45, 45
@@ -367,6 +429,8 @@ canewy15:
 		TilesetFilenames:
 			TEMPERATE: ctnewy15.shp
 			PLACEHOLDER: ctnewy15.shp
+			SCORCHED: ctnewy15.shp
+			ASHEN: ctnewy15.shp
 			SNOW: canewy15.shp
 			URBAN: cunewy15.shp
 		Offset: 0, -45, 45
@@ -377,6 +441,8 @@ canewy16:
 		TilesetFilenames:
 			TEMPERATE: ctnewy16.shp
 			PLACEHOLDER: ctnewy16.shp
+			SCORCHED: ctnewy16.shp
+			ASHEN: ctnewy16.shp
 			SNOW: canewy16.shp
 			URBAN: cunewy16.shp
 		Offset: 0, -30, 30
@@ -387,6 +453,8 @@ canewy17:
 		TilesetFilenames:
 			TEMPERATE: ctnewy17.shp
 			PLACEHOLDER: ctnewy17.shp
+			SCORCHED: ctnewy17.shp
+			ASHEN: ctnewy17.shp
 			SNOW: canewy17.shp
 			URBAN: cunewy17.shp
 		Offset: 0, -30, 30
@@ -397,6 +465,8 @@ canewy18:
 		TilesetFilenames:
 			TEMPERATE: ctnewy18.shp
 			PLACEHOLDER: ctnewy18.shp
+			SCORCHED: ctnewy18.shp
+			ASHEN: ctnewy18.shp
 			SNOW: canewy18.shp
 			URBAN: cunewy18.shp
 		Offset: 0, -30, 30
@@ -407,6 +477,8 @@ canewy20:
 		TilesetFilenames:
 			TEMPERATE: ctnewy20.shp
 			PLACEHOLDER: ctnewy20.shp
+			SCORCHED: ctnewy20.shp
+			ASHEN: ctnewy20.shp
 			SNOW: canewy20.shp
 			URBAN: cunewy20.shp
 		Offset: 30, -60, 60
@@ -417,6 +489,8 @@ canewy21:
 		TilesetFilenames:
 			TEMPERATE: ctnewy21.shp
 			PLACEHOLDER: ctnewy21.shp
+			SCORCHED: ctnewy21.shp
+			ASHEN: ctnewy21.shp
 			SNOW: canewy21.shp
 			URBAN: cunewy21.shp
 		Offset: -30, -60, 60
@@ -427,6 +501,8 @@ caarmy01:
 		TilesetFilenames:
 			TEMPERATE: ctarmy01.shp
 			PLACEHOLDER: ctarmy01.shp
+			SCORCHED: ctarmy01.shp
+			ASHEN: ctarmy01.shp
 			SNOW: caarmy01.shp
 			URBAN: cuarmy01.shp
 		Offset: -15, -37, 37
@@ -437,6 +513,8 @@ caarmy02:
 		TilesetFilenames:
 			TEMPERATE: ctarmy02.shp
 			PLACEHOLDER: ctarmy02.shp
+			SCORCHED: ctarmy02.shp
+			ASHEN: ctarmy02.shp
 			SNOW: caarmy02.shp
 			URBAN: cuarmy02.shp
 		Offset: 0, -15, 15
@@ -447,6 +525,8 @@ caarmy03:
 		TilesetFilenames:
 			TEMPERATE: ctarmy03.shp
 			PLACEHOLDER: ctarmy03.shp
+			SCORCHED: ctarmy03.shp
+			ASHEN: ctarmy03.shp
 			SNOW: caarmy03.shp
 			URBAN: cuarmy03.shp
 		Offset: 0, -15, 15
@@ -457,6 +537,8 @@ caarmy04:
 		TilesetFilenames:
 			TEMPERATE: ctarmy04.shp
 			PLACEHOLDER: ctarmy04.shp
+			SCORCHED: ctarmy04.shp
+			ASHEN: ctarmy04.shp
 			SNOW: caarmy04.shp
 			URBAN: cuarmy04.shp
 		Offset: 0, -15, 15
@@ -467,6 +549,8 @@ cawa2a:
 		TilesetFilenames:
 			TEMPERATE: ctwa2a.shp
 			PLACEHOLDER: ctwa2a.shp
+			SCORCHED: ctwa2a.shp
+			ASHEN: ctwa2a.shp
 			SNOW: cawa2a.shp
 			URBAN: cuwa2a.shp
 		Offset: 0, -60, 60
@@ -477,6 +561,8 @@ cawa2b:
 		TilesetFilenames:
 			TEMPERATE: ctwa2b.shp
 			PLACEHOLDER: ctwa2b.shp
+			SCORCHED: ctwa2b.shp
+			ASHEN: ctwa2b.shp
 			SNOW: cawa2b.shp
 			URBAN: cuwa2b.shp
 		Offset: 0, -60, 60
@@ -487,6 +573,8 @@ cawa2c:
 		TilesetFilenames:
 			TEMPERATE: ctwa2c.shp
 			PLACEHOLDER: ctwa2c.shp
+			SCORCHED: ctwa2c.shp
+			ASHEN: ctwa2c.shp
 			SNOW: cawa2c.shp
 			URBAN: cuwa2c.shp
 		Offset: 0, -60, 60
@@ -497,6 +585,8 @@ cawa2d:
 		TilesetFilenames:
 			TEMPERATE: ctwa2d.shp
 			PLACEHOLDER: ctwa2d.shp
+			SCORCHED: ctwa2d.shp
+			ASHEN: ctwa2d.shp
 			SNOW: cawa2d.shp
 			URBAN: cuwa2d.shp
 		Offset: 0, -60, 60
@@ -507,6 +597,8 @@ cafarm01:
 		TilesetFilenames:
 			TEMPERATE: ctfarm01.shp
 			PLACEHOLDER: ctfarm01.shp
+			SCORCHED: ctfarm01.shp
+			ASHEN: ctfarm01.shp
 			SNOW: cafarm01.shp
 			URBAN: cufarm01.shp
 		Offset: 0, -30, 30
@@ -517,6 +609,8 @@ cafarm02:
 		TilesetFilenames:
 			TEMPERATE: ctfarm02.shp
 			PLACEHOLDER: ctfarm02.shp
+			SCORCHED: ctfarm02.shp
+			ASHEN: ctfarm02.shp
 			SNOW: cafarm02.shp
 			URBAN: cufarm02.shp
 		Offset: 0, -15, 15
@@ -527,6 +621,8 @@ cafarm06:
 		TilesetFilenames:
 			TEMPERATE: ctfarm06.shp
 			PLACEHOLDER: ctfarm06.shp
+			SCORCHED: ctfarm06.shp
+			ASHEN: ctfarm06.shp
 			SNOW: cafarm06.shp
 			URBAN: cufarm06.shp
 		Offset: 0, -30, 30
@@ -537,6 +633,8 @@ cafrma:
 		TilesetFilenames:
 			TEMPERATE: ctfrma.shp
 			PLACEHOLDER: ctfrma.shp
+			SCORCHED: ctfrma.shp
+			ASHEN: ctfrma.shp
 			SNOW: cafrma.shp
 			URBAN: cufrma.shp
 		Offset: 0, -30, 30
@@ -547,6 +645,8 @@ cafrmb:
 		TilesetFilenames:
 			TEMPERATE: ctfrmb.shp
 			PLACEHOLDER: ctfrmb.shp
+			SCORCHED: ctfrmb.shp
+			ASHEN: ctfrmb.shp
 			SNOW: cafrmb.shp
 			URBAN: cufrmb.shp
 		Offset: 0, -15, 15
@@ -557,6 +657,8 @@ cabarn02:
 		TilesetFilenames:
 			TEMPERATE: ctbarn02.shp
 			PLACEHOLDER: ctbarn02.shp
+			SCORCHED: ctbarn02.shp
+			ASHEN: ctbarn02.shp
 			SNOW: cabarn02.shp
 			URBAN: cubarn02.shp
 		Offset: 0, -30, 30
@@ -567,12 +669,16 @@ causfgl:
 		TilesetFilenames:
 			TEMPERATE: ctusfgl.shp
 			PLACEHOLDER: ctusfgl.shp
+			SCORCHED: ctusfgl.shp
+			ASHEN: ctusfgl.shp
 			SNOW: causfgl.shp
 			URBAN: cuusfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctusfgl_a.shp
 			PLACEHOLDER: ctusfgl_a.shp
+			SCORCHED: ctusfgl_a.shp
+			ASHEN: ctusfgl_a.shp
 			SNOW: causfgl_a.shp
 			URBAN: cuusfgl_a.shp
 
@@ -582,12 +688,16 @@ carufgl:
 		TilesetFilenames:
 			TEMPERATE: ctrufgl.shp
 			PLACEHOLDER: ctrufgl.shp
+			SCORCHED: ctrufgl.shp
+			ASHEN: ctrufgl.shp
 			SNOW: carufgl.shp
 			URBAN: curufgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctrufgl_a.shp
 			PLACEHOLDER: ctrufgl_a.shp
+			SCORCHED: ctrufgl_a.shp
+			ASHEN: ctrufgl_a.shp
 			SNOW: carufgl_a.shp
 			URBAN: curufgl_a.shp
 
@@ -597,12 +707,16 @@ cairfgl:
 		TilesetFilenames:
 			TEMPERATE: ctirfgl.shp
 			PLACEHOLDER: ctirfgl.shp
+			SCORCHED: ctirfgl.shp
+			ASHEN: ctirfgl.shp
 			SNOW: cairfgl.shp
 			URBAN: cuirfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctirfgl_a.shp
 			PLACEHOLDER: ctirfgl_a.shp
+			SCORCHED: ctirfgl_a.shp
+			ASHEN: ctirfgl_a.shp
 			SNOW: cairfgl_a.shp
 			URBAN: cuirfgl_a.shp
 
@@ -619,12 +733,16 @@ caskfgl:
 		TilesetFilenames:
 			TEMPERATE: ctskfgl.shp
 			PLACEHOLDER: ctskfgl.shp
+			SCORCHED: ctskfgl.shp
+			ASHEN: ctskfgl.shp
 			SNOW: caskfgl.shp
 			URBAN: cuskfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctskfgl_a.shp
 			PLACEHOLDER: ctskfgl_a.shp
+			SCORCHED: ctskfgl_a.shp
+			ASHEN: ctskfgl_a.shp
 			SNOW: caskfgl_a.shp
 			URBAN: cuskfgl_a.shp
 
@@ -634,12 +752,16 @@ calbfgl:
 		TilesetFilenames:
 			TEMPERATE: ctlbfgl.shp
 			PLACEHOLDER: ctlbfgl.shp
+			SCORCHED: ctlbfgl.shp
+			ASHEN: ctlbfgl.shp
 			SNOW: calbfgl.shp
 			URBAN: culbfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctlbfgl_a.shp
 			PLACEHOLDER: ctlbfgl_a.shp
+			SCORCHED: ctlbfgl_a.shp
+			ASHEN: ctlbfgl_a.shp
 			SNOW: calbfgl_a.shp
 			URBAN: culbfgl_a.shp
 
@@ -649,12 +771,16 @@ cafrfgl:
 		TilesetFilenames:
 			TEMPERATE: ctfrfgl.shp
 			PLACEHOLDER: ctfrfgl.shp
+			SCORCHED: ctfrfgl.shp
+			ASHEN: ctfrfgl.shp
 			SNOW: cafrfgl.shp
 			URBAN: cufrfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctfrfgl_a.shp
 			PLACEHOLDER: ctfrfgl_a.shp
+			SCORCHED: ctfrfgl_a.shp
+			ASHEN: ctfrfgl_a.shp
 			SNOW: cafrfgl_a.shp
 			URBAN: cufrfgl_a.shp
 
@@ -664,12 +790,16 @@ cagefgl:
 		TilesetFilenames:
 			TEMPERATE: ctgefgl.shp
 			PLACEHOLDER: ctgefgl.shp
+			SCORCHED: ctgefgl.shp
+			ASHEN: ctgefgl.shp
 			SNOW: cagefgl.shp
 			URBAN: cugefgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctgefgl_a.shp
 			PLACEHOLDER: ctgefgl_a.shp
+			SCORCHED: ctgefgl_a.shp
+			ASHEN: ctgefgl_a.shp
 			SNOW: cagefgl_a.shp
 			URBAN: cugefgl_a.shp
 
@@ -679,12 +809,16 @@ cacufgl:
 		TilesetFilenames:
 			TEMPERATE: ctcufgl.shp
 			PLACEHOLDER: ctcufgl.shp
+			SCORCHED: ctcufgl.shp
+			ASHEN: ctcufgl.shp
 			SNOW: cacufgl.shp
 			URBAN: cucufgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctcufgl_a.shp
 			PLACEHOLDER: ctcufgl_a.shp
+			SCORCHED: ctcufgl_a.shp
+			ASHEN: ctcufgl_a.shp
 			SNOW: cacufgl_a.shp
 			URBAN: cucufgl_a.shp
 
@@ -694,12 +828,16 @@ caukfgl:
 		TilesetFilenames:
 			TEMPERATE: ctukfgl.shp
 			PLACEHOLDER: ctukfgl.shp
+			SCORCHED: ctukfgl.shp
+			ASHEN: ctukfgl.shp
 			SNOW: caukfgl.shp
 			URBAN: cuukfgl.shp
 	flag:
 		TilesetFilenames:
 			TEMPERATE: ctukfgl_a.shp
 			PLACEHOLDER: ctukfgl_a.shp
+			SCORCHED: ctukfgl_a.shp
+			ASHEN: ctukfgl_a.shp
 			SNOW: caukfgl_a.shp
 			URBAN: cuukfgl_a.shp
 
@@ -709,6 +847,8 @@ camisc01:
 		TilesetFilenames:
 			TEMPERATE: ctmisc01.shp
 			PLACEHOLDER: ctmisc01.shp
+			SCORCHED: ctmisc01.shp
+			ASHEN: ctmisc01.shp
 			SNOW: camisc01.shp
 			URBAN: cumisc01.shp
 		Offset: 0, -15, 15
@@ -719,6 +859,8 @@ camisc02:
 		TilesetFilenames:
 			TEMPERATE: ctmisc02.shp
 			PLACEHOLDER: ctmisc02.shp
+			SCORCHED: ctmisc02.shp
+			ASHEN: ctmisc02.shp
 			SNOW: camisc02.shp
 			URBAN: cumisc02.shp
 		Offset: 0, -15, 15
@@ -729,6 +871,8 @@ camisc03:
 		TilesetFilenames:
 			TEMPERATE: ctmisc03.shp
 			PLACEHOLDER: ctmisc03.shp
+			SCORCHED: ctmisc03.shp
+			ASHEN: ctmisc03.shp
 			SNOW: camisc03.shp
 			URBAN: cumisc03.shp
 		Offset: 0, -15, 15
@@ -739,6 +883,8 @@ camisc04:
 		TilesetFilenames:
 			TEMPERATE: ctmisc04.shp
 			PLACEHOLDER: ctmisc04.shp
+			SCORCHED: ctmisc04.shp
+			ASHEN: ctmisc04.shp
 			SNOW: camisc04.shp
 			URBAN: cumisc04.shp
 		Offset: 0, -15, 15
@@ -749,6 +895,8 @@ camisc05:
 		TilesetFilenames:
 			TEMPERATE: ctmisc05.shp
 			PLACEHOLDER: ctmisc05.shp
+			SCORCHED: ctmisc05.shp
+			ASHEN: ctmisc05.shp
 			SNOW: camisc05.shp
 			URBAN: cumisc05.shp
 		Offset: 0, -15, 15
@@ -763,6 +911,8 @@ camisc06:
 		TilesetFilenames:
 			TEMPERATE: ctmisc06.shp
 			PLACEHOLDER: ctmisc06.shp
+			SCORCHED: ctmisc06.shp
+			ASHEN: ctmisc06.shp
 			SNOW: camisc06.shp
 			URBAN: cumisc06.shp
 		Offset: -15, -22, 22
@@ -773,6 +923,8 @@ camsc07:
 		TilesetFilenames:
 			TEMPERATE: ctmsc07.shp
 			PLACEHOLDER: ctmsc07.shp
+			SCORCHED: ctmsc07.shp
+			ASHEN: ctmsc07.shp
 			SNOW: camsc07.shp
 			URBAN: cumsc07.shp
 		Offset: 0, -30, 30
@@ -783,6 +935,8 @@ camsc08:
 		TilesetFilenames:
 			TEMPERATE: ctmsc08.shp
 			PLACEHOLDER: ctmsc08.shp
+			SCORCHED: ctmsc08.shp
+			ASHEN: ctmsc08.shp
 			SNOW: camsc08.shp
 			URBAN: cumsc08.shp
 		Offset: 0, -15, 15
@@ -793,6 +947,8 @@ camsc09:
 		TilesetFilenames:
 			TEMPERATE: ctmsc09.shp
 			PLACEHOLDER: ctmsc09.shp
+			SCORCHED: ctmsc09.shp
+			ASHEN: ctmsc09.shp
 			SNOW: camsc09.shp
 			URBAN: cumsc09.shp
 		Offset: 0, -15, 15
@@ -803,6 +959,8 @@ camsc10:
 		TilesetFilenames:
 			TEMPERATE: ctmsc10.shp
 			PLACEHOLDER: ctmsc10.shp
+			SCORCHED: ctmsc10.shp
+			ASHEN: ctmsc10.shp
 			SNOW: camsc10.shp
 			URBAN: cumsc10.shp
 		Offset: 0, -60, 60
@@ -813,6 +971,8 @@ camiam01:
 		TilesetFilenames:
 			TEMPERATE: ctmiam01.shp
 			PLACEHOLDER: ctmiam01.shp
+			SCORCHED: ctmiam01.shp
+			ASHEN: ctmiam01.shp
 			SNOW: camiam01.shp
 			URBAN: cumiam01.shp
 		Offset: -30, -45, 45
@@ -823,6 +983,8 @@ camiam02:
 		TilesetFilenames:
 			TEMPERATE: ctmiam02.shp
 			PLACEHOLDER: ctmiam02.shp
+			SCORCHED: ctmiam02.shp
+			ASHEN: ctmiam02.shp
 			SNOW: camiam02.shp
 			URBAN: cumiam02.shp
 		Offset: -30, -45, 45
@@ -833,6 +995,8 @@ camiam03:
 		TilesetFilenames:
 			TEMPERATE: ctmiam03.shp
 			PLACEHOLDER: ctmiam03.shp
+			SCORCHED: ctmiam03.shp
+			ASHEN: ctmiam03.shp
 			SNOW: camiam03.shp
 			URBAN: cumiam03.shp
 		Offset: 15, -37, 37
@@ -843,6 +1007,8 @@ camiam04:
 		TilesetFilenames:
 			TEMPERATE: ctmiam04.shp
 			PLACEHOLDER: ctmiam04.shp
+			SCORCHED: ctmiam04.shp
+			ASHEN: ctmiam04.shp
 			SNOW: camiam04.shp
 			URBAN: cumiam04.shp
 		Offset: 0, -15, 15
@@ -853,6 +1019,8 @@ camiam05:
 		TilesetFilenames:
 			TEMPERATE: ctmiam05.shp
 			PLACEHOLDER: ctmiam05.shp
+			SCORCHED: ctmiam05.shp
+			ASHEN: ctmiam05.shp
 			SNOW: camiam05.shp
 			URBAN: cumiam05.shp
 		Offset: 15, -52, 52
@@ -863,6 +1031,8 @@ camiam06:
 		TilesetFilenames:
 			TEMPERATE: ctmiam06.shp
 			PLACEHOLDER: ctmiam06.shp
+			SCORCHED: ctmiam06.shp
+			ASHEN: ctmiam06.shp
 			SNOW: camiam06.shp
 			URBAN: cumiam06.shp
 		Offset: 0, -60, 60
@@ -873,6 +1043,8 @@ camiam07:
 		TilesetFilenames:
 			TEMPERATE: ctmiam07.shp
 			PLACEHOLDER: ctmiam07.shp
+			SCORCHED: ctmiam07.shp
+			ASHEN: ctmiam07.shp
 			SNOW: camiam07.shp
 			URBAN: cumiam07.shp
 		Offset: 0, -60, 60
@@ -883,6 +1055,8 @@ camiam08:
 		TilesetFilenames:
 			TEMPERATE: ctmiam08.shp
 			PLACEHOLDER: ctmiam08.shp
+			SCORCHED: ctmiam08.shp
+			ASHEN: ctmiam08.shp
 			SNOW: camiam08.shp
 			URBAN: cumiam08.shp
 		Offset: -30, -30, 30
@@ -892,6 +1066,8 @@ castrt01:
 		TilesetFilenames:
 			TEMPERATE: ctstrt01.shp
 			PLACEHOLDER: ctstrt01.shp
+			SCORCHED: ctstrt01.shp
+			ASHEN: ctstrt01.shp
 			SNOW: castrt01.shp
 			URBAN: custrt01.shp
 		Offset: 0, -15, 15
@@ -924,6 +1100,8 @@ castrt05:
 		TilesetFilenames:
 			TEMPERATE: ctstrt05.shp
 			PLACEHOLDER: ctstrt05.shp
+			SCORCHED: ctstrt05.shp
+			ASHEN: ctstrt05.shp
 			SNOW: castrt05.shp
 			URBAN: custrt05.shp
 		Offset: 0, -15, 15
@@ -936,6 +1114,8 @@ camex01:
 		TilesetFilenames:
 			TEMPERATE: ctmex01.shp
 			PLACEHOLDER: ctmex01.shp
+			SCORCHED: ctmex01.shp
+			ASHEN: ctmex01.shp
 			SNOW: camex01.shp
 			URBAN: cumex01.shp
 		Offset: -15, -37, 37
@@ -946,6 +1126,8 @@ camex02:
 		TilesetFilenames:
 			TEMPERATE: ctmex02.shp
 			PLACEHOLDER: ctmex02.shp
+			SCORCHED: ctmex02.shp
+			ASHEN: ctmex02.shp
 			SNOW: camex02.shp
 			URBAN: cumex02.shp
 		Offset: -30, -75, 75
@@ -956,6 +1138,8 @@ camex03:
 		TilesetFilenames:
 			TEMPERATE: ctmex03.shp
 			PLACEHOLDER: ctmex03.shp
+			SCORCHED: ctmex03.shp
+			ASHEN: ctmex03.shp
 			SNOW: camex03.shp
 			URBAN: cumex03.shp
 		Offset: 0, -45, 45
@@ -966,6 +1150,8 @@ camex04:
 		TilesetFilenames:
 			TEMPERATE: ctmex04.shp
 			PLACEHOLDER: ctmex04.shp
+			SCORCHED: ctmex04.shp
+			ASHEN: ctmex04.shp
 			SNOW: camex04.shp
 			URBAN: cumex04.shp
 		Offset: 0, -60, 60
@@ -976,6 +1162,8 @@ camex05:
 		TilesetFilenames:
 			TEMPERATE: ctmex05.shp
 			PLACEHOLDER: ctmex05.shp
+			SCORCHED: ctmex05.shp
+			ASHEN: ctmex05.shp
 			SNOW: camex05.shp
 			URBAN: cumex05.shp
 		Offset: 0, -30, 30
@@ -987,6 +1175,8 @@ castl01:
 		TilesetFilenames:
 			TEMPERATE: ctstl01.shp
 			PLACEHOLDER: ctstl01.shp
+			SCORCHED: ctstl01.shp
+			ASHEN: ctstl01.shp
 		Offset: 0, -60, 60
 
 castl02:
@@ -995,6 +1185,8 @@ castl02:
 		TilesetFilenames:
 			TEMPERATE: ctstl02.shp
 			PLACEHOLDER: ctstl02.shp
+			SCORCHED: ctstl02.shp
+			ASHEN: ctstl02.shp
 			SNOW: castl02.shp
 			URBAN: custl02.shp
 		Offset: 0, -60, 60
@@ -1005,6 +1197,8 @@ castl03:
 		TilesetFilenames:
 			TEMPERATE: ctstl03.shp
 			PLACEHOLDER: ctstl03.shp
+			SCORCHED: ctstl03.shp
+			ASHEN: ctstl03.shp
 			SNOW: castl03.shp
 			URBAN: custl03.shp
 		Offset: 0, -60, 60
@@ -1021,6 +1215,8 @@ castl05a:
 		TilesetFilenames:
 			TEMPERATE: ctstl05a.shp
 			PLACEHOLDER: ctstl05a.shp
+			SCORCHED: ctstl05a.shp
+			ASHEN: ctstl05a.shp
 			SNOW: castl05a.shp
 			URBAN: custl05a.shp
 		Offset: 0, -60, 60
@@ -1031,6 +1227,8 @@ castl05b:
 		TilesetFilenames:
 			TEMPERATE: ctstl05b.shp
 			PLACEHOLDER: ctstl05b.shp
+			SCORCHED: ctstl05b.shp
+			ASHEN: ctstl05b.shp
 			SNOW: castl05b.shp
 			URBAN: custl05b.shp
 		Offset: 0, -60, 60
@@ -1041,6 +1239,8 @@ castl05c:
 		TilesetFilenames:
 			TEMPERATE: ctstl05c.shp
 			PLACEHOLDER: ctstl05c.shp
+			SCORCHED: ctstl05c.shp
+			ASHEN: ctstl05c.shp
 			SNOW: castl05c.shp
 			URBAN: custl05c.shp
 		Offset: 0, -60, 60
@@ -1051,6 +1251,8 @@ castl05d:
 		TilesetFilenames:
 			TEMPERATE: ctstl05d.shp
 			PLACEHOLDER: ctstl05d.shp
+			SCORCHED: ctstl05d.shp
+			ASHEN: ctstl05d.shp
 			SNOW: castl05d.shp
 			URBAN: custl05d.shp
 		Offset: 0, -60, 60
@@ -1061,6 +1263,8 @@ castl05e:
 		TilesetFilenames:
 			TEMPERATE: ctstl05e.shp
 			PLACEHOLDER: ctstl05e.shp
+			SCORCHED: ctstl05e.shp
+			ASHEN: ctstl05e.shp
 			SNOW: castl05e.shp
 			URBAN: custl05e.shp
 		Offset: 0, -60, 60
@@ -1071,6 +1275,8 @@ castl05f:
 		TilesetFilenames:
 			TEMPERATE: ctstl05f.shp
 			PLACEHOLDER: ctstl05f.shp
+			SCORCHED: ctstl05f.shp
+			ASHEN: ctstl05f.shp
 			SNOW: castl05f.shp
 			URBAN: custl05f.shp
 		Offset: 0, -60, 60
@@ -1081,6 +1287,8 @@ castl05g:
 		TilesetFilenames:
 			TEMPERATE: ctstl05g.shp
 			PLACEHOLDER: ctstl05g.shp
+			SCORCHED: ctstl05g.shp
+			ASHEN: ctstl05g.shp
 			SNOW: castl05g.shp
 			URBAN: custl05g.shp
 		Offset: 0, -60, 60
@@ -1091,6 +1299,8 @@ castl05h:
 		TilesetFilenames:
 			TEMPERATE: ctstl05h.shp
 			PLACEHOLDER: ctstl05h.shp
+			SCORCHED: ctstl05h.shp
+			ASHEN: ctstl05h.shp
 			SNOW: castl05h.shp
 			URBAN: custl05h.shp
 		Offset: 0, -60, 60
@@ -1101,6 +1311,8 @@ cacolo01:
 		TilesetFilenames:
 			TEMPERATE: ctcolo01.shp
 			PLACEHOLDER: ctcolo01.shp
+			SCORCHED: ctcolo01.shp
+			ASHEN: ctcolo01.shp
 			SNOW: cacolo01.shp
 			URBAN: cucolo01.shp
 		Offset: -30, -60, 60
@@ -1111,6 +1323,8 @@ caind01:
 		TilesetFilenames:
 			TEMPERATE: ctind01.shp
 			PLACEHOLDER: ctind01.shp
+			SCORCHED: ctind01.shp
+			ASHEN: ctind01.shp
 			SNOW: caind01.shp
 			URBAN: cuind01.shp
 		Offset: 0, -60, 60
@@ -1121,6 +1335,8 @@ calab:
 		TilesetFilenames:
 			TEMPERATE: ctlab.shp
 			PLACEHOLDER: ctlab.shp
+			SCORCHED: ctlab.shp
+			ASHEN: ctlab.shp
 			SNOW: calab.shp
 			URBAN: culab.shp
 		Offset: 15, -52, 52
@@ -1131,6 +1347,8 @@ cagas01:
 		TilesetFilenames:
 			TEMPERATE: ctgas01.shp
 			PLACEHOLDER: ctgas01.shp
+			SCORCHED: ctgas01.shp
+			ASHEN: ctgas01.shp
 			SNOW: cagas01.shp
 			URBAN: cugas01.shp
 		Offset: 0, -45, 45
@@ -1141,6 +1359,8 @@ cahse01:
 		TilesetFilenames:
 			TEMPERATE: cthse01.shp
 			PLACEHOLDER: cthse01.shp
+			SCORCHED: cthse01.shp
+			ASHEN: cthse01.shp
 			SNOW: cahse01.shp
 			URBAN: cuhse01.shp
 		Offset: -15, -37, 37
@@ -1151,6 +1371,8 @@ cahse02:
 		TilesetFilenames:
 			TEMPERATE: cthse02.shp
 			PLACEHOLDER: cthse02.shp
+			SCORCHED: cthse02.shp
+			ASHEN: cthse02.shp
 			SNOW: cahse02.shp
 			URBAN: cuhse02.shp
 		Offset: -15, -37, 37
@@ -1161,6 +1383,8 @@ cahse03:
 		TilesetFilenames:
 			TEMPERATE: cthse03.shp
 			PLACEHOLDER: cthse03.shp
+			SCORCHED: cthse03.shp
+			ASHEN: cthse03.shp
 			SNOW: cahse03.shp
 			URBAN: cuhse03.shp
 		Offset: 15, -52, 52
@@ -1171,6 +1395,8 @@ cahse04:
 		TilesetFilenames:
 			TEMPERATE: cthse04.shp
 			PLACEHOLDER: cthse04.shp
+			SCORCHED: cthse04.shp
+			ASHEN: cthse04.shp
 			SNOW: cahse04.shp
 			URBAN: cuhse04.shp
 		Offset: -15, -37, 37
@@ -1181,6 +1407,8 @@ cahse05:
 		TilesetFilenames:
 			TEMPERATE: cthse05.shp
 			PLACEHOLDER: cthse05.shp
+			SCORCHED: cthse05.shp
+			ASHEN: cthse05.shp
 			SNOW: cahse05.shp
 			URBAN: cuhse05.shp
 		Offset: 15, -22, 22
@@ -1191,6 +1419,8 @@ cahse06:
 		TilesetFilenames:
 			TEMPERATE: cthse06.shp
 			PLACEHOLDER: cthse06.shp
+			SCORCHED: cthse06.shp
+			ASHEN: cthse06.shp
 			SNOW: cahse06.shp
 			URBAN: cuhse06.shp
 		Offset: -15, -22, 22
@@ -1201,6 +1431,8 @@ cahse07:
 		TilesetFilenames:
 			TEMPERATE: cthse07.shp
 			PLACEHOLDER: cthse07.shp
+			SCORCHED: cthse07.shp
+			ASHEN: cthse07.shp
 			SNOW: cahse07.shp
 			URBAN: cuhse07.shp
 		Offset: 15, -37, 37
@@ -1223,6 +1455,8 @@ cabunk01:
 		TilesetFilenames:
 			TEMPERATE: ctbunk01.shp
 			PLACEHOLDER: ctbunk01.shp
+			SCORCHED: ctbunk01.shp
+			ASHEN: ctbunk01.shp
 			SNOW: cabunk01.shp
 			URBAN: cubunk01.shp
 		Offset: 0, -30, 30
@@ -1233,6 +1467,8 @@ cabunk02:
 		TilesetFilenames:
 			TEMPERATE: ctbunk02.shp
 			PLACEHOLDER: ctbunk02.shp
+			SCORCHED: ctbunk02.shp
+			ASHEN: ctbunk02.shp
 			SNOW: cabunk02.shp
 			URBAN: cubunk02.shp
 		Offset: 0, -30, 30
@@ -1261,6 +1497,8 @@ carus02c:
 		TilesetFilenames:
 			TEMPERATE: ctrus02c.shp
 			PLACEHOLDER: ctrus02c.shp
+			SCORCHED: ctrus02c.shp
+			ASHEN: ctrus02c.shp
 			SNOW: carus02c.shp
 			URBAN: curus02c.shp
 		Offset: 0, -15, 15
@@ -1272,6 +1510,8 @@ carus02d:
 		TilesetFilenames:
 			TEMPERATE: ctrus02d.shp
 			PLACEHOLDER: ctrus02d.shp
+			SCORCHED: ctrus02d.shp
+			ASHEN: ctrus02d.shp
 			SNOW: carus02d.shp
 			URBAN: curus02d.shp
 		Offset: 0, -15, 15
@@ -1283,6 +1523,8 @@ carus02e:
 		TilesetFilenames:
 			TEMPERATE: ctrus02e.shp
 			PLACEHOLDER: ctrus02e.shp
+			SCORCHED: ctrus02e.shp
+			ASHEN: ctrus02e.shp
 			SNOW: carus02e.shp
 			URBAN: curus02e.shp
 		Offset: 0, -15, 15
@@ -1294,6 +1536,8 @@ carus02f:
 		TilesetFilenames:
 			TEMPERATE: ctrus02f.shp
 			PLACEHOLDER: ctrus02f.shp
+			SCORCHED: ctrus02f.shp
+			ASHEN: ctrus02f.shp
 			SNOW: carus02f.shp
 			URBAN: curus02f.shp
 		Offset: 0, -15, 15
@@ -1305,6 +1549,8 @@ carus02g:
 		TilesetFilenames:
 			TEMPERATE: ctrus02g.shp
 			PLACEHOLDER: ctrus02g.shp
+			SCORCHED: ctrus02g.shp
+			ASHEN: ctrus02g.shp
 			SNOW: carus02g.shp
 			URBAN: curus02g.shp
 		Offset: 0, -15, 15
@@ -1317,6 +1563,8 @@ carus03:
 		TilesetFilenames:
 			TEMPERATE: ctrus03.shp
 			PLACEHOLDER: ctrus03.shp
+			SCORCHED: ctrus03.shp
+			ASHEN: ctrus03.shp
 			SNOW: carus03.shp
 			URBAN: curus03.shp
 		Offset: 45, -52, 52
@@ -1327,6 +1575,8 @@ carus04:
 		TilesetFilenames:
 			TEMPERATE: ctrus04.shp
 			PLACEHOLDER: ctrus04.shp
+			SCORCHED: ctrus04.shp
+			ASHEN: ctrus04.shp
 			SNOW: carus04.shp
 			URBAN: curus04.shp
 		Offset: 0, -60, 60
@@ -1337,6 +1587,8 @@ carus05:
 		TilesetFilenames:
 			TEMPERATE: ctrus05.shp
 			PLACEHOLDER: ctrus05.shp
+			SCORCHED: ctrus05.shp
+			ASHEN: ctrus05.shp
 			SNOW: carus05.shp
 			URBAN: curus05.shp
 		Offset: 0, -60, 60
@@ -1347,6 +1599,8 @@ carus06:
 		TilesetFilenames:
 			TEMPERATE: ctrus06.shp
 			PLACEHOLDER: ctrus06.shp
+			SCORCHED: ctrus06.shp
+			ASHEN: ctrus06.shp
 			SNOW: carus06.shp
 			URBAN: curus06.shp
 		Offset: 0, -60, 60
@@ -1357,6 +1611,8 @@ carus07:
 		TilesetFilenames:
 			TEMPERATE: ctrus07.shp
 			PLACEHOLDER: ctrus07.shp
+			SCORCHED: ctrus07.shp
+			ASHEN: ctrus07.shp
 			SNOW: carus07.shp
 			URBAN: curus07.shp
 		Offset: 0, -15, 15
@@ -1367,6 +1623,8 @@ carus08:
 		TilesetFilenames:
 			TEMPERATE: ctrus08.shp
 			PLACEHOLDER: ctrus08.shp
+			SCORCHED: ctrus08.shp
+			ASHEN: ctrus08.shp
 			SNOW: carus08.shp
 			URBAN: curus08.shp
 		Offset: 0, -15, 15
@@ -1377,6 +1635,8 @@ carus09:
 		TilesetFilenames:
 			TEMPERATE: ctrus09.shp
 			PLACEHOLDER: ctrus09.shp
+			SCORCHED: ctrus09.shp
+			ASHEN: ctrus09.shp
 			SNOW: carus09.shp
 			URBAN: curus09.shp
 		Offset: -15, -22, 22
@@ -1387,6 +1647,8 @@ carus10:
 		TilesetFilenames:
 			TEMPERATE: ctrus10.shp
 			PLACEHOLDER: ctrus10.shp
+			SCORCHED: ctrus10.shp
+			ASHEN: ctrus10.shp
 			SNOW: carus10.shp
 			URBAN: curus10.shp
 		Offset: -15, -22, 22
@@ -1397,6 +1659,8 @@ carus11:
 		TilesetFilenames:
 			TEMPERATE: ctrus11.shp
 			PLACEHOLDER: ctrus11.shp
+			SCORCHED: ctrus11.shp
+			ASHEN: ctrus11.shp
 			SNOW: carus11.shp
 			URBAN: curus11.shp
 		Offset: -15, -22, 22
@@ -1407,6 +1671,8 @@ cachig01:
 		TilesetFilenames:
 			TEMPERATE: ctchig01.shp
 			PLACEHOLDER: ctchig01.shp
+			SCORCHED: ctchig01.shp
+			ASHEN: ctchig01.shp
 			SNOW: cachig01.shp
 			URBAN: cuchig01.shp
 		Offset: -15, -37, 37
@@ -1417,6 +1683,8 @@ cachig02:
 		TilesetFilenames:
 			TEMPERATE: ctchig02.shp
 			PLACEHOLDER: ctchig02.shp
+			SCORCHED: ctchig02.shp
+			ASHEN: ctchig02.shp
 			SNOW: cachig02.shp
 			URBAN: cuchig02.shp
 		Offset: 15, -37, 37
@@ -1427,6 +1695,8 @@ cachig03:
 		TilesetFilenames:
 			TEMPERATE: ctchig03.shp
 			PLACEHOLDER: ctchig03.shp
+			SCORCHED: ctchig03.shp
+			ASHEN: ctchig03.shp
 			SNOW: cachig03.shp
 			URBAN: cuchig03.shp
 		Offset: -15, -37, 37
@@ -1443,6 +1713,8 @@ cachig05:
 		TilesetFilenames:
 			TEMPERATE: ctchig05.shp
 			PLACEHOLDER: ctchig05.shp
+			SCORCHED: ctchig05.shp
+			ASHEN: ctchig05.shp
 			SNOW: cachig05.shp
 			URBAN: cuchig05.shp
 		Offset: 0, -60, 60
@@ -1459,6 +1731,8 @@ catech01:
 		TilesetFilenames:
 			TEMPERATE: cttech01.shp
 			PLACEHOLDER: cttech01.shp
+			SCORCHED: cttech01.shp
+			ASHEN: cttech01.shp
 			SNOW: catech01.shp
 			URBAN: cutech01.shp
 		Offset: 0, -45, 45
@@ -1469,6 +1743,8 @@ catexs01:
 		TilesetFilenames:
 			TEMPERATE: cttexs01.shp
 			PLACEHOLDER: cttexs01.shp
+			SCORCHED: cttexs01.shp
+			ASHEN: cttexs01.shp
 			SNOW: catexs01.shp
 			URBAN: cutexs01.shp
 		Offset: 0, -30, 30
@@ -1479,6 +1755,8 @@ catexs02:
 		TilesetFilenames:
 			TEMPERATE: cttexs02.shp
 			PLACEHOLDER: cttexs02.shp
+			SCORCHED: cttexs02.shp
+			ASHEN: cttexs02.shp
 			SNOW: catexs02.shp
 			URBAN: cutexs02.shp
 		Offset: 0, -60, 60
@@ -1489,6 +1767,8 @@ catexs03:
 		TilesetFilenames:
 			TEMPERATE: cttexs03.shp
 			PLACEHOLDER: cttexs03.shp
+			SCORCHED: cttexs03.shp
+			ASHEN: cttexs03.shp
 			SNOW: catexs03.shp
 			URBAN: cutexs03.shp
 		Offset: 0, -45, 45
@@ -1499,6 +1779,8 @@ catexs04:
 		TilesetFilenames:
 			TEMPERATE: cttexs04.shp
 			PLACEHOLDER: cttexs04.shp
+			SCORCHED: cttexs04.shp
+			ASHEN: cttexs04.shp
 			SNOW: catexs04.shp
 			URBAN: cutexs04.shp
 		Offset: 0, -45, 45
@@ -1509,6 +1791,8 @@ catexs05:
 		TilesetFilenames:
 			TEMPERATE: cttexs05.shp
 			PLACEHOLDER: cttexs05.shp
+			SCORCHED: cttexs05.shp
+			ASHEN: cttexs05.shp
 			SNOW: catexs05.shp
 			URBAN: cutexs05.shp
 		Offset: 0, -45, 45
@@ -1519,6 +1803,8 @@ catexs06:
 		TilesetFilenames:
 			TEMPERATE: cttexs06.shp
 			PLACEHOLDER: cttexs06.shp
+			SCORCHED: cttexs06.shp
+			ASHEN: cttexs06.shp
 			SNOW: catexs06.shp
 			URBAN: cutexs06.shp
 		Offset: 0, -45, 45
@@ -1529,6 +1815,8 @@ catexs07:
 		TilesetFilenames:
 			TEMPERATE: cttexs07.shp
 			PLACEHOLDER: cttexs07.shp
+			SCORCHED: cttexs07.shp
+			ASHEN: cttexs07.shp
 			SNOW: catexs07.shp
 			URBAN: cutexs07.shp
 		Offset: 0, -45, 45
@@ -1539,6 +1827,8 @@ catexs08:
 		TilesetFilenames:
 			TEMPERATE: cttexs08.shp
 			PLACEHOLDER: cttexs08.shp
+			SCORCHED: cttexs08.shp
+			ASHEN: cttexs08.shp
 			SNOW: catexs08.shp
 			URBAN: cutexs08.shp
 		Offset: 15, -37, 37
@@ -1549,6 +1839,8 @@ canwy05:
 		TilesetFilenames:
 			TEMPERATE: ctnwy05.shp
 			PLACEHOLDER: ctnwy05.shp
+			SCORCHED: ctnwy05.shp
+			ASHEN: ctnwy05.shp
 			SNOW: canwy05.shp
 			URBAN: cunwy05.shp
 		Offset: 0, -60, 60
@@ -1559,6 +1851,8 @@ canwy09:
 		TilesetFilenames:
 			TEMPERATE: ctnwy09.shp
 			PLACEHOLDER: ctnwy09.shp
+			SCORCHED: ctnwy09.shp
+			ASHEN: ctnwy09.shp
 			SNOW: canwy09.shp
 			URBAN: cunwy09.shp
 		Offset: 15, -37, 37
@@ -1569,6 +1863,8 @@ canwy22:
 		TilesetFilenames:
 			TEMPERATE: ctnwy22.shp
 			PLACEHOLDER: ctnwy22.shp
+			SCORCHED: ctnwy22.shp
+			ASHEN: ctnwy22.shp
 			SNOW: canwy22.shp
 			URBAN: cunwy22.shp
 		Offset: 0, -45, 45
@@ -1579,6 +1875,8 @@ canwy23:
 		TilesetFilenames:
 			TEMPERATE: ctnwy23.shp
 			PLACEHOLDER: ctnwy23.shp
+			SCORCHED: ctnwy23.shp
+			ASHEN: ctnwy23.shp
 			SNOW: canwy23.shp
 			URBAN: cunwy23.shp
 		Offset: -15, -37, 37
@@ -1589,6 +1887,8 @@ canwy24:
 		TilesetFilenames:
 			TEMPERATE: ctnwy24.shp
 			PLACEHOLDER: ctnwy24.shp
+			SCORCHED: ctnwy24.shp
+			ASHEN: ctnwy24.shp
 			SNOW: canwy24.shp
 			URBAN: cunwy24.shp
 		Offset: 0, -45, 45
@@ -1599,6 +1899,8 @@ canwy25:
 		TilesetFilenames:
 			TEMPERATE: ctnwy25.shp
 			PLACEHOLDER: ctnwy25.shp
+			SCORCHED: ctnwy25.shp
+			ASHEN: ctnwy25.shp
 			SNOW: canwy25.shp
 			URBAN: cunwy25.shp
 		Offset: 0, -45, 45
@@ -1609,6 +1911,8 @@ canwy26:
 		TilesetFilenames:
 			TEMPERATE: ctnwy26.shp
 			PLACEHOLDER: ctnwy26.shp
+			SCORCHED: ctnwy26.shp
+			ASHEN: ctnwy26.shp
 			SNOW: canwy26.shp
 			URBAN: cunwy26.shp
 		Offset: -30, -60, 60
@@ -1619,6 +1923,8 @@ camov01:
 		TilesetFilenames:
 			TEMPERATE: ctmov01.shp
 			PLACEHOLDER: ctmov01.shp
+			SCORCHED: ctmov01.shp
+			ASHEN: ctmov01.shp
 			SNOW: camov01.shp
 			URBAN: cumov01.shp
 		Offset: 45, -37, 37
@@ -1626,6 +1932,8 @@ camov01:
 		TilesetFilenames:
 			TEMPERATE: ctmov01_a.shp
 			PLACEHOLDER: ctmov01_a.shp
+			SCORCHED: ctmov01_a.shp
+			ASHEN: ctmov01_a.shp
 			SNOW: camov01_a.shp
 			URBAN: cumov01_a.shp
 		Length: 30
@@ -1634,6 +1942,8 @@ camov01:
 		TilesetFilenames:
 			TEMPERATE: ctmov01_a.shp
 			PLACEHOLDER: ctmov01_a.shp
+			SCORCHED: ctmov01_a.shp
+			ASHEN: ctmov01_a.shp
 			SNOW: camov01_a.shp
 			URBAN: cumov01_a.shp
 		Start: 30
@@ -1646,6 +1956,8 @@ camov02:
 		TilesetFilenames:
 			TEMPERATE: ctmov02.shp
 			PLACEHOLDER: ctmov02.shp
+			SCORCHED: ctmov02.shp
+			ASHEN: ctmov02.shp
 			SNOW: camov02.shp
 			URBAN: cumov02.shp
 		Offset: 0, -30, 30
@@ -1653,6 +1965,8 @@ camov02:
 		TilesetFilenames:
 			TEMPERATE: ctmov02_a.shp
 			PLACEHOLDER: ctmov02_a.shp
+			SCORCHED: ctmov02_a.shp
+			ASHEN: ctmov02_a.shp
 			SNOW: camov02_a.shp
 			URBAN: cumov02_a.shp
 		Length: 2
@@ -1661,6 +1975,8 @@ camov02:
 		TilesetFilenames:
 			TEMPERATE: ctmov02_a.shp
 			PLACEHOLDER: ctmov02_a.shp
+			SCORCHED: ctmov02_a.shp
+			ASHEN: ctmov02_a.shp
 			SNOW: camov02_a.shp
 			URBAN: cumov02_a.shp
 		Start: 2
@@ -1679,6 +1995,8 @@ capars02:
 		TilesetFilenames:
 			TEMPERATE: ctpars02.shp
 			PLACEHOLDER: ctpars02.shp
+			SCORCHED: ctpars02.shp
+			ASHEN: ctpars02.shp
 			SNOW: capars02.shp
 			URBAN: cupars02.shp
 		Offset: -30, -75, 75
@@ -1689,6 +2007,8 @@ capars04:
 		TilesetFilenames:
 			TEMPERATE: ctpars04.shp
 			PLACEHOLDER: ctpars04.shp
+			SCORCHED: ctpars04.shp
+			ASHEN: ctpars04.shp
 			SNOW: capars04.shp
 			URBAN: cupars04.shp
 		Offset: 0, -45, 45
@@ -1699,6 +2019,8 @@ capars05:
 		TilesetFilenames:
 			TEMPERATE: ctpars05.shp
 			PLACEHOLDER: ctpars05.shp
+			SCORCHED: ctpars05.shp
+			ASHEN: ctpars05.shp
 			SNOW: capars05.shp
 			URBAN: cupars05.shp
 		Offset: 0, -45, 45
@@ -1709,6 +2031,8 @@ capars06:
 		TilesetFilenames:
 			TEMPERATE: ctpars06.shp
 			PLACEHOLDER: ctpars06.shp
+			SCORCHED: ctpars06.shp
+			ASHEN: ctpars06.shp
 			SNOW: capars06.shp
 			URBAN: cupars06.shp
 		Offset: 0, -45, 45
@@ -1719,6 +2043,8 @@ capars07:
 		TilesetFilenames:
 			TEMPERATE: ctpars07.shp
 			PLACEHOLDER: ctpars07.shp
+			SCORCHED: ctpars07.shp
+			ASHEN: ctpars07.shp
 			SNOW: capars07.shp
 			URBAN: cupars07.shp
 		Offset: 0, -15, 15
@@ -1729,6 +2055,8 @@ capars08:
 		TilesetFilenames:
 			TEMPERATE: ctpars08.shp
 			PLACEHOLDER: ctpars08.shp
+			SCORCHED: ctpars08.shp
+			ASHEN: ctpars08.shp
 			SNOW: capars08.shp
 			URBAN: cupars08.shp
 		Offset: -30, -75, 75
@@ -1739,6 +2067,8 @@ capars09:
 		TilesetFilenames:
 			TEMPERATE: ctpars09.shp
 			PLACEHOLDER: ctpars09.shp
+			SCORCHED: ctpars09.shp
+			ASHEN: ctpars09.shp
 			SNOW: capars09.shp
 			URBAN: cupars09.shp
 		Offset: -30, -75, 75
@@ -1749,6 +2079,8 @@ capars10:
 		TilesetFilenames:
 			TEMPERATE: ctpars10.shp
 			PLACEHOLDER: ctpars10.shp
+			SCORCHED: ctpars10.shp
+			ASHEN: ctpars10.shp
 			SNOW: capars10.shp
 			URBAN: cupars10.shp
 		Offset: -15, -52, 75
@@ -1765,6 +2097,8 @@ capars12:
 		TilesetFilenames:
 			TEMPERATE: ctpars12.shp
 			PLACEHOLDER: ctpars12.shp
+			SCORCHED: ctpars12.shp
+			ASHEN: ctpars12.shp
 			SNOW: capars12.shp
 			URBAN: cupars12.shp
 		Offset: 30, -60, 75
@@ -1775,6 +2109,8 @@ capars13:
 		TilesetFilenames:
 			TEMPERATE: ctpars13.shp
 			PLACEHOLDER: ctpars13.shp
+			SCORCHED: ctpars13.shp
+			ASHEN: ctpars13.shp
 			SNOW: capars13.shp
 			URBAN: cupars13.shp
 		Offset: 15, -52, 52
@@ -1785,6 +2121,8 @@ capars14:
 		TilesetFilenames:
 			TEMPERATE: ctpars14.shp
 			PLACEHOLDER: ctpars14.shp
+			SCORCHED: ctpars14.shp
+			ASHEN: ctpars14.shp
 			SNOW: capars14.shp
 			URBAN: cupars14.shp
 		Offset: -15, -52, 52
@@ -1795,6 +2133,8 @@ cats01:
 		TilesetFilenames:
 			TEMPERATE: ctts01.shp
 			PLACEHOLDER: ctts01.shp
+			SCORCHED: ctts01.shp
+			ASHEN: ctts01.shp
 			SNOW: cats01.shp
 			URBAN: cuts01.shp
 		Offset: 0, -30, 30
@@ -1805,6 +2145,8 @@ cagard01:
 		TilesetFilenames:
 			TEMPERATE: ctgard01.shp
 			PLACEHOLDER: ctgard01.shp
+			SCORCHED: ctgard01.shp
+			ASHEN: ctgard01.shp
 			SNOW: cagard01.shp
 			URBAN: cugard01.shp
 		Offset: 0, -15, 15
@@ -1812,6 +2154,8 @@ cagard01:
 		TilesetFilenames:
 			TEMPERATE: ctgrd1_a.shp
 			PLACEHOLDER: ctgrd1_a.shp
+			SCORCHED: ctgrd1_a.shp
+			ASHEN: ctgrd1_a.shp
 			SNOW: cagrd1_a.shp
 			URBAN: cugrd1_a.shp
 		Length: 9
@@ -1824,6 +2168,8 @@ caeur1:
 		TilesetFilenames:
 			TEMPERATE: cteur1.shp
 			PLACEHOLDER: cteur1.shp
+			SCORCHED: cteur1.shp
+			ASHEN: cteur1.shp
 			SNOW: caeur1.shp
 			URBAN: cueur1.shp
 		Offset: 0, -30, 30
@@ -1834,6 +2180,8 @@ caeur2:
 		TilesetFilenames:
 			TEMPERATE: cteur2.shp
 			PLACEHOLDER: cteur2.shp
+			SCORCHED: cteur2.shp
+			ASHEN: cteur2.shp
 			SNOW: caeur2.shp
 			URBAN: cueur2.shp
 		Offset: 0, -30, 30
@@ -1844,6 +2192,8 @@ caeur04:
 		TilesetFilenames:
 			TEMPERATE: cteur04.shp
 			PLACEHOLDER: cteur04.shp
+			SCORCHED: cteur04.shp
+			ASHEN: cteur04.shp
 			SNOW: caeur04.shp
 			URBAN: cueur04.shp
 		Offset: -15, -52, 52
@@ -1854,6 +2204,8 @@ caprs03:
 		TilesetFilenames:
 			TEMPERATE: ctprs03.shp
 			PLACEHOLDER: ctprs03.shp
+			SCORCHED: ctprs03.shp
+			ASHEN: ctprs03.shp
 			SNOW: caprs03.shp
 			URBAN: cuprs03.shp
 		Offset: -30, -75, 75
@@ -1864,6 +2216,8 @@ caswst01:
 		TilesetFilenames:
 			TEMPERATE: ctswst01.shp
 			PLACEHOLDER: ctswst01.shp
+			SCORCHED: ctswst01.shp
+			ASHEN: ctswst01.shp
 			SNOW: caswst01.shp
 			URBAN: cuswst01.shp
 		Offset: 15, -37, 37
