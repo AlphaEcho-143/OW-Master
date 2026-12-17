@@ -42,6 +42,9 @@ namespace OpenRA.Mods.Common.Widgets
 		CPos start;
 		CPos end;
 
+		// Number of clockwise quarter turns applied to the pasted selection.
+		int rotation;
+
 		public EditorCopyPasteBrush(EditorViewportControllerWidget editorWidget, WorldRenderer wr, Func<MapCopyFilters> getCopyFilters)
 		{
 			this.editorWidget = editorWidget;
@@ -96,7 +99,7 @@ namespace OpenRA.Mods.Common.Widgets
 							break;
 						var gridType = worldRenderer.World.Map.Grid.Type;
 						var source = CellRegion.BoundingRegion(gridType, new[] { start, end });
-						Copy(source, cell - end);
+						Copy(source, cell);
 						break;
 					}
 				}
@@ -107,14 +110,34 @@ namespace OpenRA.Mods.Common.Widgets
 			return false;
 		}
 
-		void Copy(CellRegion source, CVec offset)
+		/// <summary>Turns the pending paste by 90 degrees clockwise.</summary>
+		public void Rotate()
 		{
-			var gridType = worldRenderer.World.Map.Grid.Type;
-			var mapTiles = worldRenderer.World.Map.Tiles;
-			var mapHeight = worldRenderer.World.Map.Height;
-			var mapResources = worldRenderer.World.Map.Resources;
+			if (state == State.Paste)
+				rotation = (rotation + 1) & 3;
+		}
 
-			var dest = new CellRegion(gridType, source.TopLeft + offset, source.BottomRight + offset);
+		static CVec Turn(CVec v, int quarterTurns)
+		{
+			// One clockwise quarter turn in cell space: east (1,0) becomes south (0,1).
+			for (var i = 0; i < (quarterTurns & 3); i++)
+				v = new CVec(-v.Y, v.X);
+
+			return v;
+		}
+
+		/// <summary>Maps a source cell to where it lands when the selection is pasted with its anchor (the second corner) at <paramref name="anchor"/>.</summary>
+		CPos MapCell(CPos cell, CPos anchor)
+		{
+			return anchor + Turn(cell - end, rotation);
+		}
+
+		void Copy(CellRegion source, CPos anchor)
+		{
+			var map = worldRenderer.World.Map;
+			var mapTiles = map.Tiles;
+			var mapHeight = map.Height;
+			var mapResources = map.Resources;
 
 			var previews = new Dictionary<string, ActorReference>();
 			var tiles = new Dictionary<CPos, (TerrainTile, ResourceTile, byte)>();
@@ -122,10 +145,11 @@ namespace OpenRA.Mods.Common.Widgets
 
 			foreach (var cell in source)
 			{
-				if (!mapTiles.Contains(cell) || !mapTiles.Contains(cell + offset))
+				var target = MapCell(cell, anchor);
+				if (!mapTiles.Contains(cell) || !mapTiles.Contains(target))
 					continue;
 
-				tiles.Add(cell + offset, (mapTiles[cell], mapResources[cell], mapHeight[cell]));
+				tiles[target] = (mapTiles[cell], mapResources[cell], mapHeight[cell]);
 
 				if (copyFilters.HasFlag(MapCopyFilters.Actors))
 				{
@@ -134,21 +158,76 @@ namespace OpenRA.Mods.Common.Widgets
 						if (previews.ContainsKey(preview.ID))
 							continue;
 
-						var copy = preview.Export();
-						var locationInit = copy.GetOrDefault<LocationInit>();
-						if (locationInit != null)
-						{
-							copy.RemoveAll<LocationInit>();
-							copy.Add(new LocationInit(locationInit.Value + offset));
-						}
-
-						previews.Add(preview.ID, copy);
+						previews.Add(preview.ID, MoveActor(preview, anchor));
 					}
 				}
 			}
 
-			var action = new CopyPasteEditorAction(copyFilters, worldRenderer.World.Map, tiles, previews, editorLayer, dest);
+			var dest = new CellRegion(map.Grid.Type, MapCell(source.TopLeft, anchor), MapCell(source.BottomRight, anchor));
+			if (rotation != 0 && tiles.Count > 0)
+				dest = CellRegion.BoundingRegion(map.Grid.Type, tiles.Keys);
+
+			var action = new CopyPasteEditorAction(copyFilters, map, tiles, previews, editorLayer, dest);
 			editorActionManager.Add(action);
+		}
+
+		ActorReference MoveActor(EditorActorPreview preview, CPos anchor)
+		{
+			var copy = preview.Export();
+			var locationInit = copy.GetOrDefault<LocationInit>();
+			if (locationInit == null)
+				return copy;
+
+			var location = locationInit.Value;
+			var newLocation = MapCell(location, anchor);
+
+			if (rotation != 0)
+			{
+				// Rotate about the middle of the actor's footprint so that buildings stay on their own cells.
+				var cells = preview.Footprint.Keys.ToList();
+				if (cells.Count > 1)
+				{
+					var minX = cells.Min(c => c.X);
+					var maxX = cells.Max(c => c.X);
+					var minY = cells.Min(c => c.Y);
+					var maxY = cells.Max(c => c.Y);
+
+					// Work in half cells to keep the centre exact for even sizes.
+					var cx2 = minX + maxX;
+					var cy2 = minY + maxY;
+					var rel2x = cx2 - 2 * end.X;
+					var rel2y = cy2 - 2 * end.Y;
+					for (var i = 0; i < rotation; i++)
+					{
+						var t = rel2x;
+						rel2x = -rel2y;
+						rel2y = t;
+					}
+
+					var newCx2 = 2 * anchor.X + rel2x;
+					var newCy2 = 2 * anchor.Y + rel2y;
+					var w = maxX - minX;
+					var h = maxY - minY;
+
+					// Keep the offset between the actor's origin and its footprint.
+					var originDx = location.X - minX;
+					var originDy = location.Y - minY;
+					var newMinX = (newCx2 - w) / 2;
+					var newMinY = (newCy2 - h) / 2;
+					newLocation = new CPos(newMinX + originDx, newMinY + originDy);
+				}
+
+				var facing = copy.GetOrDefault<FacingInit>();
+				if (facing != null)
+				{
+					copy.RemoveAll<FacingInit>();
+					copy.Add(new FacingInit(facing.Value + new WAngle(256 * rotation)));
+				}
+			}
+
+			copy.RemoveAll<LocationInit>();
+			copy.Add(new LocationInit(newLocation));
+			return copy;
 		}
 
 		public void Tick()
@@ -156,7 +235,9 @@ namespace OpenRA.Mods.Common.Widgets
 			var cell = worldRenderer.Viewport.ViewToWorld(Viewport.LastMousePos);
 			if (state == State.Paste)
 			{
-				selectionLayer.SetPasteRegion(cell + (start - end), cell);
+				var gridType = worldRenderer.World.Map.Grid.Type;
+				var source = CellRegion.BoundingRegion(gridType, new[] { start, end });
+				selectionLayer.SetPasteCells(source.Select(c => MapCell(c, cell)).ToList());
 				return;
 			}
 

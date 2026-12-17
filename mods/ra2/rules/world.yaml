@@ -433,6 +433,7 @@ World:
 EditorWorld:
 	Inherits: ^BaseWorld
 	EditorActorLayer:
+	GlobalLightingPaletteEffect:
 	EditorAutoTileRule@GRASSDIRT:
 		Tileset: PLACEHOLDER
 		Base: 0

@@ -34,6 +34,17 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				copypasteButton.IsHighlighted = () => editorViewport.CurrentBrush is EditorCopyPasteBrush;
 			}
 
+			var rotateButton = widget.GetOrNull<ButtonWidget>("ROTATE_BUTTON");
+			if (rotateButton != null)
+			{
+				rotateButton.IsDisabled = () => !(editorViewport.CurrentBrush is EditorCopyPasteBrush);
+				rotateButton.OnClick = () =>
+				{
+					if (editorViewport.CurrentBrush is EditorCopyPasteBrush brush)
+						brush.Rotate();
+				};
+			}
+
 			var copyFilterDropdown = widget.Get<DropDownButtonWidget>("COPYFILTER_BUTTON");
 			copyFilterDropdown.OnMouseDown = _ =>
 			{

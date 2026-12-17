@@ -1,0 +1,104 @@
+MapFormat: 12
+
+RequiresMod: ra2
+
+Title: Ash Tray
+
+Author: A-143
+
+Tileset: ASHEN
+
+MapSize: 130,146
+
+Bounds: 1,17,128,128
+
+Visibility: Lobby
+
+Categories: Conquest
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: Random
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: Random
+		Enemies: Multi0, Multi1
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Owner: Neutral
+		Location: 72,45
+	Actor1: mpspawn
+		Owner: Neutral
+		Location: 138,-98
+	Actor2: mobspawn
+		Owner: Neutral
+		Location: 12,7
+	Actor3: mobspawn
+		Owner: Neutral
+		Location: 12,8
+	Actor4: mobspawn
+		Owner: Neutral
+		Location: 11,8
+	Actor5: mobspawn
+		Owner: Neutral
+		Location: 12,9
+	Actor6: mobspawn
+		Owner: Neutral
+		Location: 13,10
+	Actor7: mobspawn
+		Owner: Neutral
+		Location: 14,11
+	Actor8: mobspawn
+		Owner: Neutral
+		Location: 15,12
+	Actor9: mobspawn
+		Owner: Neutral
+		Location: 16,13
+	Actor10: mobspawn
+		Owner: Neutral
+		Location: 13,7
+	Actor11: mobspawn
+		Owner: Neutral
+		Location: 199,-57
+	Actor12: mobspawn
+		Owner: Neutral
+		Location: 198,-58
+	Actor13: mobspawn
+		Owner: Neutral
+		Location: 198,-56
+	Actor14: mobspawn
+		Owner: Neutral
+		Location: 197,-57
+	Actor15: mobspawn
+		Owner: Neutral
+		Location: 197,-55
+	Actor17: mobspawn
+		Owner: Neutral
+		Location: 197,-58
+	Actor18: mobspawn
+		Owner: Neutral
+		Location: 197,-59
+
+Rules:
+	^BaseWorld:
+		TerrainLighting:
+			BlueTint: 0.5
+			RedTint: 1
+			GreenTint: 0.5
+			Intensity: 0.7
+			HeightStep: 0.008

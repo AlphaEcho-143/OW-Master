@@ -204,7 +204,7 @@ Container@EDITOR_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 
 Container@EDITOR_WORLD_ROOT:
-	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic, MapOverlaysLogic
+	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic, MapOverlaysLogic, MapLightingLogic
 		ToggleGridOverlayKey: EditorToggleGridOverlay
 		ToggleBuildableOverlayKey: EditorToggleBuildableOverlay
 	Children:
@@ -697,6 +697,112 @@ Container@EDITOR_WORLD_ROOT:
 											Width: PARENT_RIGHT
 											Height: 25
 											Align: Left
+		Background@LIGHTING_PANEL:
+			X: 10
+			Y: 40
+			Width: 300
+			Height: 192
+			Visible: false
+			Background: dialog
+			Children:
+				Label@LIGHTING_TITLE:
+					X: 15
+					Y: 10
+					Width: 270
+					Height: 20
+					Text: Map Lighting
+					Align: Center
+					Font: Bold
+				Label@AMBIENT_LABEL:
+					X: 15
+					Y: 40
+					Width: 60
+					Height: 20
+					Text: Ambient
+					Align: Right
+				Slider@AMBIENT_SLIDER:
+					X: 80
+					Y: 40
+					Width: 150
+					Height: 20
+					MinimumValue: 0
+					MaximumValue: 2
+				Label@AMBIENT_VALUE:
+					X: 235
+					Y: 40
+					Width: 50
+					Height: 20
+				Label@RED_LABEL:
+					X: 15
+					Y: 70
+					Width: 60
+					Height: 20
+					Text: Red
+					Align: Right
+				Slider@RED_SLIDER:
+					X: 80
+					Y: 70
+					Width: 150
+					Height: 20
+					MinimumValue: 0
+					MaximumValue: 2
+				Label@RED_VALUE:
+					X: 235
+					Y: 70
+					Width: 50
+					Height: 20
+				Label@GREEN_LABEL:
+					X: 15
+					Y: 100
+					Width: 60
+					Height: 20
+					Text: Green
+					Align: Right
+				Slider@GREEN_SLIDER:
+					X: 80
+					Y: 100
+					Width: 150
+					Height: 20
+					MinimumValue: 0
+					MaximumValue: 2
+				Label@GREEN_VALUE:
+					X: 235
+					Y: 100
+					Width: 50
+					Height: 20
+				Label@BLUE_LABEL:
+					X: 15
+					Y: 130
+					Width: 60
+					Height: 20
+					Text: Blue
+					Align: Right
+				Slider@BLUE_SLIDER:
+					X: 80
+					Y: 130
+					Width: 150
+					Height: 20
+					MinimumValue: 0
+					MaximumValue: 2
+				Label@BLUE_VALUE:
+					X: 235
+					Y: 130
+					Width: 50
+					Height: 20
+				Button@LIGHTING_RESET:
+					X: 15
+					Y: 158
+					Width: 120
+					Height: 25
+					Text: Reset
+					Font: Bold
+				Button@LIGHTING_CLOSE:
+					X: 165
+					Y: 158
+					Width: 120
+					Height: 25
+					Text: Close
+					Font: Bold
 		Container@MAP_EDITOR_TAB_CONTAINER:
 			Logic: MapEditorTabsLogic
 			X: WINDOW_RIGHT - 315
@@ -798,15 +904,34 @@ Container@EDITOR_WORLD_ROOT:
 			Height: 25
 			Text: Overlays
 			Font: Bold
-		Label@COORDINATE_LABEL:
+		Button@ROTATE_BUTTON:
 			X: 630
+			Width: 70
+			Height: 25
+			Text: Rotate
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Rotate the pending paste 90 degrees
+			TooltipContainer: TOOLTIP_CONTAINER
+			Font: Bold
+			Key: EditorRotatePaste
+		Button@LIGHTING_BUTTON:
+			X: 710
+			Width: 80
+			Height: 25
+			Text: Lighting
+			TooltipTemplate: BUTTON_TOOLTIP
+			TooltipText: Map lighting
+			TooltipContainer: TOOLTIP_CONTAINER
+			Font: Bold
+		Label@COORDINATE_LABEL:
+			X: 800
 			Width: 50
 			Height: 25
 			Align: Left
 			Font: Bold
 			Contrast: true
 		Label@CASH_LABEL:
-			X: 745
+			X: 915
 			Width: 50
 			Height: 25
 			Align: Left
