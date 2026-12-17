@@ -27,6 +27,7 @@ namespace OpenRA.Graphics
 		readonly IVertexBuffer<Vertex> vertexBuffer;
 		readonly Vertex[] vertices;
 		readonly bool[] ignoreTint;
+		readonly bool[] directColor;
 		readonly HashSet<int> dirtyRows = new();
 		readonly int rowStride;
 		readonly bool restrictToBounds;
@@ -56,6 +57,7 @@ namespace OpenRA.Graphics
 			if (wr.TerrainLighting != null)
 			{
 				ignoreTint = new bool[rowStride * map.MapSize.Y];
+				directColor = new bool[rowStride * map.MapSize.Y];
 				wr.TerrainLighting.CellChanged += UpdateTint;
 			}
 		}
@@ -115,12 +117,16 @@ namespace OpenRA.Graphics
 			var tl = worldRenderer.TerrainLighting;
 			var pos = map.CenterOfCell(uv.ToCPos(map));
 			var step = map.Grid.TileScale / 2;
+
+			// Sprites that carry their own colour are not affected by palette based lighting,
+			// so the global lighting has to be applied to them through the tint instead.
+			var direct = directColor[offset];
 			var weights = new[]
 			{
-				tl.TintAt(pos + new WVec(-step, -step, 0)),
-				tl.TintAt(pos + new WVec(step, -step, 0)),
-				tl.TintAt(pos + new WVec(step, step, 0)),
-				tl.TintAt(pos + new WVec(-step, step, 0))
+				direct ? tl.TileTintAt(pos + new WVec(-step, -step, 0)) : tl.TintAt(pos + new WVec(-step, -step, 0)),
+				direct ? tl.TileTintAt(pos + new WVec(step, -step, 0)) : tl.TintAt(pos + new WVec(step, -step, 0)),
+				direct ? tl.TileTintAt(pos + new WVec(step, step, 0)) : tl.TintAt(pos + new WVec(step, step, 0)),
+				direct ? tl.TileTintAt(pos + new WVec(-step, step, 0)) : tl.TintAt(pos + new WVec(-step, step, 0))
 			};
 
 			// Apply tint directly to the underlying vertices
@@ -187,6 +193,7 @@ namespace OpenRA.Graphics
 			if (worldRenderer.TerrainLighting != null)
 			{
 				this.ignoreTint[offset] = ignoreTint;
+				directColor[offset] = sprite.Channel == TextureChannel.RGBA;
 				UpdateTint(uv);
 			}
 

@@ -409,6 +409,9 @@ namespace OpenRA.Traits
 	{
 		event Action<MPos> CellChanged;
 		float3 TintAt(WPos pos);
+
+		/// <summary>Tint for sprites that bypass the palette (and so ignore palette based global lighting).</summary>
+		float3 TileTintAt(WPos pos);
 	}
 
 	public interface IRenderAboveShroud

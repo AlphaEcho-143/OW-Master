@@ -58,6 +58,9 @@ namespace OpenRA.Mods.Common.Traits
 		readonly Dictionary<int, LightSource> lightSources = new();
 		readonly SpatiallyPartitioned<LightSource> partitionedLightSources;
 		readonly float3 globalTint;
+		readonly World world;
+		GlobalLightingPaletteEffect globalLighting;
+		float3? appliedLighting;
 		int nextLightSourceToken = 1;
 
 		public event Action<MPos> CellChanged = null;
@@ -65,6 +68,7 @@ namespace OpenRA.Mods.Common.Traits
 		public TerrainLighting(World world, TerrainLightingInfo info)
 		{
 			this.info = info;
+			this.world = world;
 			map = world.Map;
 			globalTint = new float3(info.RedTint, info.GreenTint, info.BlueTint);
 
@@ -121,6 +125,36 @@ namespace OpenRA.Mods.Common.Traits
 			if (CellChanged != null)
 				foreach (var c in map.FindTilesInCircle(source.Cell, (source.Range.Length + 1023) / 1024))
 					CellChanged(c.ToMPos(map));
+		}
+
+		float3 GlobalLightingFactor()
+		{
+			globalLighting ??= world.WorldActor.TraitOrDefault<GlobalLightingPaletteEffect>();
+			if (globalLighting == null)
+				return float3.Ones;
+
+			var a = globalLighting.Ambient;
+			return new float3(a * globalLighting.Red, a * globalLighting.Green, a * globalLighting.Blue);
+		}
+
+		float3 ITerrainLighting.TileTintAt(WPos pos)
+		{
+			return ((ITerrainLighting)this).TintAt(pos) * GlobalLightingFactor();
+		}
+
+		/// <summary>Re-tints the terrain if the global lighting has changed since the last refresh.</summary>
+		public void RefreshGlobalLighting()
+		{
+			var factor = GlobalLightingFactor();
+			if (appliedLighting.HasValue && factor == appliedLighting.Value)
+				return;
+
+			appliedLighting = factor;
+			if (CellChanged == null)
+				return;
+
+			foreach (var uv in map.AllCells.MapCoords)
+				CellChanged(uv);
 		}
 
 		float3 ITerrainLighting.TintAt(WPos pos)
