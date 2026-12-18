@@ -24,6 +24,7 @@ namespace OpenRA.Mods.Common.Widgets
 	public sealed class EditorRoadBrush : IEditorBrush
 	{
 		public readonly bool Erase;
+		public readonly RoadKind Kind;
 
 		readonly EditorViewportControllerWidget editorWidget;
 		readonly WorldRenderer worldRenderer;
@@ -45,6 +46,8 @@ namespace OpenRA.Mods.Common.Widgets
 			roads = world.WorldActor.TraitOrDefault<RoadLayer>();
 			editorActionManager = world.WorldActor.Trait<EditorActionManager>();
 			selectionLayer = world.WorldActor.TraitOrDefault<EditorSelectionLayer>();
+
+			Kind = EditorBrushOptions.WideRoads ? RoadKind.Wide : RoadKind.Narrow;
 
 			if (roads == null || !roads.Enabled)
 				editorWidget.SetTooltip("This tileset has no road tiles, so there is nothing to paint.");
@@ -117,7 +120,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if (stroke == null)
 			{
-				stroke = new RoadStrokeEditorAction(roads, !Erase);
+				stroke = new RoadStrokeEditorAction(roads, Erase ? RoadKind.None : Kind);
 				editorActionManager.Add(stroke);
 			}
 
@@ -143,15 +146,15 @@ namespace OpenRA.Mods.Common.Widgets
 	sealed class RoadStrokeEditorAction : IEditorAction
 	{
 		readonly RoadLayer roads;
-		readonly bool paint;
-		readonly Dictionary<CPos, bool> before = new();
+		readonly RoadKind kind;
+		readonly Dictionary<CPos, RoadKind> before = new();
 
-		public string Text => paint ? $"Painted road on {before.Count} cells" : $"Erased road from {before.Count} cells";
+		public string Text => kind == RoadKind.None ? $"Erased road from {before.Count} cells" : $"Painted {(kind == RoadKind.Wide ? "wide " : "")}road on {before.Count} cells";
 
-		public RoadStrokeEditorAction(RoadLayer roads, bool paint)
+		public RoadStrokeEditorAction(RoadLayer roads, RoadKind kind)
 		{
 			this.roads = roads;
-			this.paint = paint;
+			this.kind = kind;
 		}
 
 		public void Execute()
@@ -168,24 +171,24 @@ namespace OpenRA.Mods.Common.Widgets
 				if (before.ContainsKey(c))
 					continue;
 
-				var had = roads.Contains(c);
+				var had = roads.KindAt(c);
 				before[c] = had;
-				if (had != paint)
+				if (had != kind)
 					fresh.Add(c);
 			}
 
-			roads.Set(fresh, paint);
+			roads.Set(fresh, kind);
 		}
 
 		public void Do()
 		{
-			roads.Set(before.Keys.ToList(), paint);
+			roads.Set(before.Keys.ToList(), kind);
 		}
 
 		public void Undo()
 		{
-			roads.Set(before.Where(kv => kv.Value).Select(kv => kv.Key).ToList(), true);
-			roads.Set(before.Where(kv => !kv.Value).Select(kv => kv.Key).ToList(), false);
+			foreach (var group in before.GroupBy(kv => kv.Value))
+				roads.Set(group.Select(kv => kv.Key).ToList(), group.Key);
 		}
 	}
 }

@@ -36,6 +36,9 @@ namespace OpenRA.Mods.Common.Widgets
 		/// <summary>When on, the cliff rims the elevation tools place are the alternate rim, so their cliffs use the alternate cliff textures.</summary>
 		public static bool AltCliffs;
 
+		/// <summary>When on, the road brush paints the middle of a wide (three tile) road instead of the narrow road.</summary>
+		public static bool WideRoads;
+
 		/// <summary>The height, in steps, that the Plateau brush sets cells to.</summary>
 		public static int Level { get; private set; } = 1;
 

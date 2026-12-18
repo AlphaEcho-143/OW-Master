@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 666
+					Height: WINDOW_BOTTOM - 638
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -400,9 +400,9 @@ Container@EDITOR_WORLD_ROOT:
 				Background@BRUSH_BG:
 					Logic: BrushOptionsLogic
 					X: WINDOW_RIGHT - 320
-					Y: WINDOW_BOTTOM - 300
+					Y: WINDOW_BOTTOM - 272
 					Width: 310
-					Height: 208
+					Height: 180
 					Children:
 						Label@SIZE_LABEL:
 							X: 10
@@ -570,35 +570,6 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 22
 							Text: Cliffs
 							Font: TinyBold
-						Label@EXTRA_LABEL:
-							X: 10
-							Y: 176
-							Width: 52
-							Height: 22
-							Text: Road:
-							Align: Right
-							Font: TinyBold
-						Button@MODE_ROAD:
-							X: 66
-							Y: 176
-							Width: 54
-							Height: 22
-							Text: Paint
-							Font: TinyBold
-						Button@MODE_ROAD_ERASE:
-							X: 124
-							Y: 176
-							Width: 54
-							Height: 22
-							Text: Erase
-							Font: TinyBold
-						Button@ALT_CLIFFS:
-							X: 190
-							Y: 176
-							Width: 80
-							Height: 22
-							Text: Alt Cliffs
-							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false
 			Logic: LayerSelectorLogic
@@ -609,11 +580,99 @@ Container@EDITOR_WORLD_ROOT:
 					Width: 310
 					Height: WINDOW_BOTTOM - 452
 					Children:
-						ScrollPanel@LAYERTEMPLATE_LIST:
+						Label@ROAD_LABEL:
 							X: 10
 							Y: 10
+							Width: 52
+							Height: 22
+							Text: Road:
+							Align: Right
+							Font: TinyBold
+						Button@MODE_ROAD:
+							X: 66
+							Y: 10
+							Width: 54
+							Height: 22
+							Text: Paint
+							Font: TinyBold
+						Button@MODE_ROAD_ERASE:
+							X: 124
+							Y: 10
+							Width: 54
+							Height: 22
+							Text: Erase
+							Font: TinyBold
+						Label@ROAD_WIDTH_LABEL:
+							X: 10
+							Y: 38
+							Width: 52
+							Height: 22
+							Text: Width:
+							Align: Right
+							Font: TinyBold
+						Button@ROAD_NARROW:
+							X: 66
+							Y: 38
+							Width: 54
+							Height: 22
+							Text: Narrow
+							Font: TinyBold
+						Button@ROAD_WIDE:
+							X: 124
+							Y: 38
+							Width: 54
+							Height: 22
+							Text: Wide
+							Font: TinyBold
+						Label@ROAD_SIZE_LABEL:
+							X: 10
+							Y: 66
+							Width: 52
+							Height: 22
+							Text: Size:
+							Align: Right
+							Font: TinyBold
+						Button@ROAD_SIZE_DOWN:
+							X: 66
+							Y: 66
+							Width: 26
+							Height: 22
+							Text: -
+							Font: TinyBold
+						Label@ROAD_SIZE_VALUE:
+							X: 96
+							Y: 66
+							Width: 40
+							Height: 22
+							Align: Center
+							Font: Bold
+						Button@ROAD_SIZE_UP:
+							X: 140
+							Y: 66
+							Width: 26
+							Height: 22
+							Text: +
+							Font: TinyBold
+						Label@CLIFF_LABEL:
+							X: 10
+							Y: 94
+							Width: 52
+							Height: 22
+							Text: Cliffs:
+							Align: Right
+							Font: TinyBold
+						Button@ALT_CLIFFS:
+							X: 66
+							Y: 94
+							Width: 112
+							Height: 22
+							Text: Alt Cliffs
+							Font: TinyBold
+						ScrollPanel@LAYERTEMPLATE_LIST:
+							X: 10
+							Y: 126
 							Width: PARENT_RIGHT - 20
-							Height: PARENT_BOTTOM - 20
+							Height: PARENT_BOTTOM - 136
 							TopBottomSpacing: 4
 							ItemSpacing: 4
 							Children:

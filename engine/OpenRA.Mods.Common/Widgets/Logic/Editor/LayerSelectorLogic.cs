@@ -36,6 +36,45 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			layerPreviewTemplate = layerTemplateList.Get<ScrollItemWidget>("LAYERPREVIEW_TEMPLATE");
 
 			IntializeLayerPreview();
+			InitializeRoadControls(widget);
+		}
+
+		void InitializeRoadControls(Widget widget)
+		{
+			var roadPaint = widget.GetOrNull<ButtonWidget>("MODE_ROAD");
+			if (roadPaint == null)
+				return;
+
+			roadPaint.IsHighlighted = () => editor.CurrentBrush is EditorRoadBrush road && !road.Erase;
+			roadPaint.OnClick = () => editor.SetBrush(new EditorRoadBrush(editor, false, worldRenderer));
+
+			var roadErase = widget.Get<ButtonWidget>("MODE_ROAD_ERASE");
+			roadErase.IsHighlighted = () => editor.CurrentBrush is EditorRoadBrush road && road.Erase;
+			roadErase.OnClick = () => editor.SetBrush(new EditorRoadBrush(editor, true, worldRenderer));
+
+			// A different width applies to the brush in hand straight away
+			void SetWide(bool wide)
+			{
+				EditorBrushOptions.WideRoads = wide;
+				if (editor.CurrentBrush is EditorRoadBrush road)
+					editor.SetBrush(new EditorRoadBrush(editor, road.Erase, worldRenderer));
+			}
+
+			var narrow = widget.Get<ButtonWidget>("ROAD_NARROW");
+			narrow.IsHighlighted = () => !EditorBrushOptions.WideRoads;
+			narrow.OnClick = () => SetWide(false);
+
+			var wide = widget.Get<ButtonWidget>("ROAD_WIDE");
+			wide.IsHighlighted = () => EditorBrushOptions.WideRoads;
+			wide.OnClick = () => SetWide(true);
+
+			widget.Get<LabelWidget>("ROAD_SIZE_VALUE").GetText = () => EditorBrushOptions.Size.ToString();
+			widget.Get<ButtonWidget>("ROAD_SIZE_DOWN").OnClick = () => EditorBrushOptions.ChangeSize(-1);
+			widget.Get<ButtonWidget>("ROAD_SIZE_UP").OnClick = () => EditorBrushOptions.ChangeSize(1);
+
+			var altCliffs = widget.Get<ButtonWidget>("ALT_CLIFFS");
+			altCliffs.IsHighlighted = () => EditorBrushOptions.AltCliffs;
+			altCliffs.OnClick = () => EditorBrushOptions.AltCliffs ^= true;
 		}
 
 		void IntializeLayerPreview()

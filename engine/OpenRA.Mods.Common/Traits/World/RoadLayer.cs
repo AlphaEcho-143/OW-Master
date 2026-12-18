@@ -34,14 +34,26 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Template id of the road tile on ramp type 1 with no neighbours. Each following ramp type is 16 higher, then the mask is added.")]
 		public readonly ushort RampTemplate = 616;
 
+		[Desc("Template id of the wide road's side tile on flat ground. The ramp type (0 for flat, 1 to 20) times 256, the sides (1 = y-1, 2 = x+1, 4 = y+1, 8 = x-1 " +
+			"that are not wide road) times 16 and the notched inner corners (1 = x-1,y-1, 2 = x+1,y-1, 4 = x+1,y+1, 8 = x-1,y+1) are added to it.")]
+		public readonly ushort WideSideTemplate = 1000;
+
+		[Desc("Template id of the wide road's middle tile. The ramp type (0 for flat, 1 to 20) times 16 and the connection mask are added to it.")]
+		public readonly ushort WideCenterTemplate = 6400;
+
 		[Desc("Terrain types that never show a road.")]
 		public readonly string[] BlockedTerrain = { "Cliff" };
 
 		[Desc("The road cells, as x:y pairs separated by spaces. Written by the map editor.")]
 		public readonly string Cells = "";
 
+		[Desc("The middle cells of wide roads, as x:y pairs separated by spaces. A wide road is these cells and the cells around them, three tiles across. Written by the map editor.")]
+		public readonly string WideCells = "";
+
 		public override object Create(ActorInitializer init) { return new RoadLayer(init.Self, this); }
 	}
+
+	public enum RoadKind : byte { None, Narrow, Wide }
 
 	public class RoadLayer : IWorldLoaded, IRenderOverlay, INotifyActorDisposing
 	{
@@ -52,12 +64,14 @@ namespace OpenRA.Mods.Common.Traits
 		readonly World world;
 		readonly Map map;
 		readonly HashSet<CPos> roads = new();
+		readonly HashSet<CPos> wideRoads = new();
 
 		WorldRenderer worldRenderer;
 		ITiledTerrainRenderer terrainRenderer;
 		TerrainSpriteLayer spriteLayer;
 		PaletteReference palette;
 		bool enabled;
+		bool wideEnabled;
 		bool disposed;
 
 		public RoadLayer(Actor self, RoadLayerInfo info)
@@ -69,7 +83,13 @@ namespace OpenRA.Mods.Common.Traits
 
 		public bool Enabled => enabled;
 
-		public bool Contains(CPos cell) { return roads.Contains(cell); }
+		public bool WideEnabled => wideEnabled;
+
+		/// <summary>What the editor has painted on this cell: the narrow road, the middle of a wide road, or nothing.</summary>
+		public RoadKind KindAt(CPos cell)
+		{
+			return wideRoads.Contains(cell) ? RoadKind.Wide : roads.Contains(cell) ? RoadKind.Narrow : RoadKind.None;
+		}
 
 		void IWorldLoaded.WorldLoaded(World w, WorldRenderer wr)
 		{
@@ -82,6 +102,8 @@ namespace OpenRA.Mods.Common.Traits
 			if (!enabled)
 				return;
 
+			wideEnabled = terrainInfo.Templates.ContainsKey(info.WideSideTemplate) && terrainInfo.Templates.ContainsKey(info.WideCenterTemplate);
+
 			var paletteName = (terrainInfo as DefaultTerrain)?.Palette ?? TileSet.TerrainPaletteInternalName;
 			palette = wr.Palette(paletteName);
 
@@ -90,17 +112,19 @@ namespace OpenRA.Mods.Common.Traits
 			spriteLayer = new TerrainSpriteLayer(w, wr, empty, first.BlendMode, w.Type != WorldType.Editor);
 
 			// The editor world has no rules of its own for the map's roads, so it reads them from the map
-			Parse(w.Type == WorldType.Editor ? ReadFromMap() : info.Cells);
+			var editing = w.Type == WorldType.Editor;
+			Parse(roads, editing ? ReadFromMap("Cells") : info.Cells);
+			Parse(wideRoads, editing ? ReadFromMap("WideCells") : info.WideCells);
 
-			foreach (var cell in roads)
-				Refresh(cell);
+			foreach (var cell in roads.Concat(wideRoads).ToList())
+				RefreshAround(cell);
 
 			map.Tiles.CellEntryChanged += Refresh;
 		}
 
-		void Parse(string text)
+		void Parse(HashSet<CPos> set, string text)
 		{
-			roads.Clear();
+			set.Clear();
 			if (string.IsNullOrWhiteSpace(text))
 				return;
 
@@ -111,7 +135,7 @@ namespace OpenRA.Mods.Common.Traits
 					&& int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var x)
 					&& int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var y)
 					&& map.Tiles.Contains(new CPos(x, y)))
-					roads.Add(new CPos(x, y));
+					set.Add(new CPos(x, y));
 			}
 		}
 
@@ -138,17 +162,31 @@ namespace OpenRA.Mods.Common.Traits
 			return traitNode;
 		}
 
-		string ReadFromMap()
+		string ReadFromMap(string key)
 		{
 			var node = FindNode(false);
-			var cells = node?.Value.Nodes.FirstOrDefault(n => n.Key == "Cells");
+			var cells = node?.Value.Nodes.FirstOrDefault(n => n.Key == key);
 			return cells?.Value.Value ?? "";
+		}
+
+		static string Join(HashSet<CPos> set)
+		{
+			var sb = new StringBuilder();
+			foreach (var c in set.OrderBy(c => c.Y).ThenBy(c => c.X))
+			{
+				if (sb.Length > 0)
+					sb.Append(' ');
+
+				sb.Append(c.X.ToString(CultureInfo.InvariantCulture)).Append(':').Append(c.Y.ToString(CultureInfo.InvariantCulture));
+			}
+
+			return sb.ToString();
 		}
 
 		// Writes the road cells into the map's rules so they are saved with it
 		void Save()
 		{
-			if (roads.Count == 0)
+			if (roads.Count == 0 && wideRoads.Count == 0)
 			{
 				var existing = FindNode(false);
 				if (existing != null)
@@ -162,31 +200,35 @@ namespace OpenRA.Mods.Common.Traits
 				return;
 			}
 
-			var sb = new StringBuilder();
-			foreach (var c in roads.OrderBy(c => c.Y).ThenBy(c => c.X))
-			{
-				if (sb.Length > 0)
-					sb.Append(' ');
-
-				sb.Append(c.X.ToString(CultureInfo.InvariantCulture)).Append(':').Append(c.Y.ToString(CultureInfo.InvariantCulture));
-			}
-
 			var node = FindNode(true);
 			node.Value.Nodes.Clear();
-			node.Value.Nodes.Add(new MiniYamlNode("Cells", sb.ToString()));
+			if (roads.Count > 0)
+				node.Value.Nodes.Add(new MiniYamlNode("Cells", Join(roads)));
+
+			if (wideRoads.Count > 0)
+				node.Value.Nodes.Add(new MiniYamlNode("WideCells", Join(wideRoads)));
 		}
 
-		/// <summary>Adds or removes road cells, redraws them and their neighbours, and stores the result in the map.</summary>
-		public void Set(IEnumerable<CPos> cells, bool present)
+		/// <summary>Sets the road kind of the cells (None removes the road), redraws them and the cells around them, and stores the result in the map.</summary>
+		public void Set(IEnumerable<CPos> cells, RoadKind kind)
 		{
+			if (kind == RoadKind.Wide && !wideEnabled)
+				kind = RoadKind.Narrow;
+
 			var changed = new List<CPos>();
 			foreach (var c in cells)
 			{
-				if (!map.Tiles.Contains(c))
+				if (!map.Tiles.Contains(c) || KindAt(c) == kind)
 					continue;
 
-				if (present ? roads.Add(c) : roads.Remove(c))
-					changed.Add(c);
+				roads.Remove(c);
+				wideRoads.Remove(c);
+				if (kind == RoadKind.Narrow)
+					roads.Add(c);
+				else if (kind == RoadKind.Wide)
+					wideRoads.Add(c);
+
+				changed.Add(c);
 			}
 
 			if (changed.Count == 0)
@@ -194,13 +236,9 @@ namespace OpenRA.Mods.Common.Traits
 
 			var redraw = new HashSet<CPos>();
 			foreach (var c in changed)
-			{
-				redraw.Add(c);
-				redraw.Add(c + new CVec(0, -1));
-				redraw.Add(c + new CVec(1, 0));
-				redraw.Add(c + new CVec(0, 1));
-				redraw.Add(c + new CVec(-1, 0));
-			}
+				for (var dy = -2; dy <= 2; dy++)
+					for (var dx = -2; dx <= 2; dx++)
+						redraw.Add(c + new CVec(dx, dy));
 
 			foreach (var c in redraw)
 				Refresh(c);
@@ -214,33 +252,85 @@ namespace OpenRA.Mods.Common.Traits
 			return info.BlockedTerrain.Contains(terrain);
 		}
 
+		void RefreshAround(CPos cell)
+		{
+			for (var dy = -2; dy <= 2; dy++)
+				for (var dx = -2; dx <= 2; dx++)
+					Refresh(cell + new CVec(dx, dy));
+		}
+
+		// A cell is part of a wide road when a wide road's middle cell is on or beside it
+		bool Covered(CPos cell)
+		{
+			if (wideRoads.Count == 0 || !map.Tiles.Contains(cell) || Blocked(cell))
+				return false;
+
+			for (var dy = -1; dy <= 1; dy++)
+				for (var dx = -1; dx <= 1; dx++)
+					if (wideRoads.Contains(cell + new CVec(dx, dy)))
+						return true;
+
+			return false;
+		}
+
+		static readonly CVec[] Sides = { new(0, -1), new(1, 0), new(0, 1), new(-1, 0) };
+
+		int Mask(HashSet<CPos> set, CPos cell)
+		{
+			var mask = 0;
+			for (var i = 0; i < 4; i++)
+				if (set.Contains(cell + Sides[i]))
+					mask |= 1 << i;
+
+			return mask;
+		}
+
 		void Refresh(CPos cell)
 		{
 			if (!enabled || spriteLayer == null || !map.Tiles.Contains(cell))
 				return;
 
-			if (!roads.Contains(cell) || Blocked(cell))
+			if (Blocked(cell))
 			{
 				spriteLayer.Clear(cell);
 				return;
 			}
 
-			var mask = 0;
-			if (roads.Contains(cell + new CVec(0, -1)))
-				mask |= 1;
+			// Ramp types 1 to 20 have road tiles of their own; the type of a cell is set from its ground tile
+			int ramp = map.Ramp[cell];
+			int id;
 
-			if (roads.Contains(cell + new CVec(1, 0)))
-				mask |= 2;
+			if (wideEnabled && wideRoads.Contains(cell))
+			{
+				id = info.WideCenterTemplate + ramp * 16 + Mask(wideRoads, cell);
+			}
+			else if (wideEnabled && Covered(cell))
+			{
+				// Which sides border the wide road, and which inner corners need a notch in the kerb
+				int sides = 0;
+				for (var i = 0; i < 4; i++)
+					if (!Covered(cell + Sides[i]))
+						sides |= 1 << i;
 
-			if (roads.Contains(cell + new CVec(0, 1)))
-				mask |= 4;
+				int notches = 0;
+				var corners = new[] { new CVec(-1, -1), new CVec(1, -1), new CVec(1, 1), new CVec(-1, 1) };
+				var cornerSides = new[] { 1 | 8, 1 | 2, 2 | 4, 4 | 8 };
+				for (var i = 0; i < 4; i++)
+					if ((sides & cornerSides[i]) == 0 && !Covered(cell + corners[i]))
+						notches |= 1 << i;
 
-			if (roads.Contains(cell + new CVec(-1, 0)))
-				mask |= 8;
+				id = info.WideSideTemplate + ramp * 256 + sides * 16 + notches;
+			}
+			else if (roads.Contains(cell))
+			{
+				id = ramp == 0 ? info.FlatTemplate + Mask(roads, cell) : info.RampTemplate + (ramp - 1) * 16 + Mask(roads, cell);
+			}
+			else
+			{
+				spriteLayer.Clear(cell);
+				return;
+			}
 
-			// Ramp types 1 to 20 have a road tile of their own; the type of a cell is set from its ground tile
-			var ramp = map.Ramp[cell];
-			var id = ramp == 0 ? info.FlatTemplate + mask : info.RampTemplate + (ramp - 1) * 16 + mask;
 			var sprite = terrainRenderer.TileSprite(new TerrainTile((ushort)id, 0));
 			spriteLayer.Update(cell, sprite, palette);
 		}
