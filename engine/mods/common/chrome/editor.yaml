@@ -204,7 +204,7 @@ Container@EDITOR_ROOT:
 		TooltipContainer@TOOLTIP_CONTAINER:
 
 Container@EDITOR_WORLD_ROOT:
-	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic, MapOverlaysLogic, MapLightingLogic
+	Logic: LoadIngamePerfLogic, MapEditorLogic, ActorEditLogic, MapOverlaysLogic, MapLightingLogic, CliffStyleLogic
 		ToggleGridOverlayKey: EditorToggleGridOverlay
 		ToggleBuildableOverlayKey: EditorToggleBuildableOverlay
 	Children:
@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 638
+					Height: WINDOW_BOTTOM - 666
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -400,9 +400,9 @@ Container@EDITOR_WORLD_ROOT:
 				Background@BRUSH_BG:
 					Logic: BrushOptionsLogic
 					X: WINDOW_RIGHT - 320
-					Y: WINDOW_BOTTOM - 272
+					Y: WINDOW_BOTTOM - 300
 					Width: 310
-					Height: 180
+					Height: 208
 					Children:
 						Label@SIZE_LABEL:
 							X: 10
@@ -570,6 +570,28 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 22
 							Text: Cliffs
 							Font: TinyBold
+						Label@CLIFF_LABEL:
+							X: 10
+							Y: 176
+							Width: 52
+							Height: 22
+							Text: Cliffs:
+							Align: Right
+							Font: TinyBold
+						Button@CLIFF_STYLE_BUTTON:
+							X: 66
+							Y: 176
+							Width: 100
+							Height: 22
+							Text: Cliff Style
+							Font: TinyBold
+						Button@MODE_CLIFF_REPLACE:
+							X: 170
+							Y: 176
+							Width: 100
+							Height: 22
+							Text: Cliff Replace
+							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false
 			Logic: LayerSelectorLogic
@@ -653,26 +675,11 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 22
 							Text: +
 							Font: TinyBold
-						Label@CLIFF_LABEL:
-							X: 10
-							Y: 94
-							Width: 52
-							Height: 22
-							Text: Cliffs:
-							Align: Right
-							Font: TinyBold
-						Button@ALT_CLIFFS:
-							X: 66
-							Y: 94
-							Width: 112
-							Height: 22
-							Text: Alt Cliffs
-							Font: TinyBold
 						ScrollPanel@LAYERTEMPLATE_LIST:
 							X: 10
-							Y: 126
+							Y: 98
 							Width: PARENT_RIGHT - 20
-							Height: PARENT_BOTTOM - 136
+							Height: PARENT_BOTTOM - 108
 							TopBottomSpacing: 4
 							ItemSpacing: 4
 							Children:
@@ -785,6 +792,69 @@ Container@EDITOR_WORLD_ROOT:
 											Width: PARENT_RIGHT
 											Height: 25
 											Align: Left
+		Background@CLIFF_STYLE_PANEL:
+			X: WINDOW_RIGHT - 640
+			Y: WINDOW_BOTTOM - 372
+			Width: 310
+			Height: 280
+			Visible: false
+			Background: dialog
+			Children:
+				Label@CLIFF_STYLE_TITLE:
+					X: 15
+					Y: 10
+					Width: 280
+					Height: 20
+					Text: Cliff Style
+					Align: Center
+					Font: Bold
+				Label@STYLE_STANDARD_LABEL:
+					X: 15
+					Y: 36
+					Width: 280
+					Height: 16
+					Text: Standard
+					Font: TinyBold
+				Button@STYLE_STANDARD:
+					X: 15
+					Y: 54
+					Width: 280
+					Height: 90
+					IgnoreChildMouseOver: true
+					Children:
+						CliffStylePreview@STYLE_STANDARD_PREVIEW:
+							X: 8
+							Y: 6
+							Width: 264
+							Height: 78
+							Style: 0
+				Label@STYLE_ALTERNATE_LABEL:
+					X: 15
+					Y: 148
+					Width: 280
+					Height: 16
+					Text: Alternate
+					Font: TinyBold
+				Button@STYLE_ALTERNATE:
+					X: 15
+					Y: 166
+					Width: 280
+					Height: 90
+					IgnoreChildMouseOver: true
+					Children:
+						CliffStylePreview@STYLE_ALTERNATE_PREVIEW:
+							X: 8
+							Y: 6
+							Width: 264
+							Height: 78
+							Style: 1
+				Button@CLIFF_STYLE_CLOSE:
+					X: 15
+					Y: 256
+					Width: 280
+					Height: 20
+					Text: Close
+					Font: TinyBold
 		Background@LIGHTING_PANEL:
 			X: 10
 			Y: 40

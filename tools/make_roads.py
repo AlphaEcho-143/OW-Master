@@ -249,8 +249,6 @@ def yaml_block(sheets, style):
             out.append("\t\tSize: 1, 1")
             out.append("\t\tTiles:")
             out.append("\t\t\t0: Clear")
-            out.append("\t\t\t\tZOffset: -15")
-            out.append("\t\t\t\tZRamp: 0")
             out.append("\t\t\t\tMinColor: %s" % mt.hexcol(mt.shade_color(color, 0.95)))
             out.append("\t\t\t\tMaxColor: %s" % mt.hexcol(mt.shade_color(color, 1.05)))
     out.append(END)

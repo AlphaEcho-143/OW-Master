@@ -14,8 +14,9 @@ Needs Pillow and numpy:             python -m pip install pillow numpy
 
 The yaml goes in mods/ra2/tilesets and the sheets in mods/ra2/bits. Each sheet has a matching depth sheet. The engine draws terrain
 with a depth buffer, and a tile that is more than a flat diamond (a ramp) only sorts correctly against its neighbours and against
-units if every pixel says how far away it is. Every tile is declared with ZRamp 0 and ZOffset -15 (the way the stock RA2 tilesets do
-it), and each depth byte is (15 - z) * 255 / 256, where z is the pixel's world-Y distance from the cell centre in pixels: the ground
+units if every pixel says how far away it is. The tiles do not declare ZOffset or ZRamp: the tile cache looks a frame's settings up by its
+frame number, so declaring them would give them to the frames numbered like a tile (frame 0, and the picture variants) and to no other
+frame, and the ground would sort differently from the roads and edges laid over it. Each depth byte is (15 - z) * 255 / 256, where z is the pixel's world-Y distance from the cell centre in pixels: the ground
 plane is z = screen y, and a ramp surface is z = the y of the flat cell point it lifts.
 
 Template ids
@@ -422,8 +423,6 @@ def build(theme_key):
                 out.append("\t\t\t\tRampType: %d" % t["ramp"])
             # Every pixel carries its own depth, so the quad itself is flat and sits at the front edge of the cell, as in the
             # stock RA2 tilesets
-            out.append("\t\t\t\tZOffset: -15")
-            out.append("\t\t\t\tZRamp: 0")
             out.append("\t\t\t\tMinColor: %s" % hexcol(shade_color(color, 0.95)))
             out.append("\t\t\t\tMaxColor: %s" % hexcol(shade_color(color, 1.05)))
     path = os.path.join(TILESETS, fname + ".yaml")

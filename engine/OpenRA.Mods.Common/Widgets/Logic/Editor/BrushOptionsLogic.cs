@@ -55,6 +55,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var autoCliffs = widget.Get<ButtonWidget>("AUTO_CLIFFS");
 			autoCliffs.IsHighlighted = () => EditorBrushOptions.AutoCliffs;
 			autoCliffs.OnClick = () => EditorBrushOptions.AutoCliffs ^= true;
+
+			var cliffReplace = widget.Get<ButtonWidget>("MODE_CLIFF_REPLACE");
+			cliffReplace.IsHighlighted = () => editor.CurrentBrush is EditorCliffReplaceBrush;
+			cliffReplace.OnClick = () => editor.SetBrush(new EditorCliffReplaceBrush(editor, worldRenderer));
 		}
 
 		static void SetupShape(Widget widget, string id, BrushShape shape)
@@ -68,7 +72,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		{
 			var button = widget.Get<ButtonWidget>(id);
 			button.IsHighlighted = () => mode == BrushMode.Terrain
-				? editor.CurrentBrush is not EditorHeightBrush && editor.CurrentBrush is not EditorRoadBrush
+				? editor.CurrentBrush is not EditorHeightBrush && editor.CurrentBrush is not EditorRoadBrush && editor.CurrentBrush is not EditorCliffReplaceBrush
 				: editor.CurrentBrush is EditorHeightBrush height && height.Mode == mode;
 
 			button.OnClick = () =>

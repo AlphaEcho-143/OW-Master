@@ -71,10 +71,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			widget.Get<LabelWidget>("ROAD_SIZE_VALUE").GetText = () => EditorBrushOptions.Size.ToString();
 			widget.Get<ButtonWidget>("ROAD_SIZE_DOWN").OnClick = () => EditorBrushOptions.ChangeSize(-1);
 			widget.Get<ButtonWidget>("ROAD_SIZE_UP").OnClick = () => EditorBrushOptions.ChangeSize(1);
-
-			var altCliffs = widget.Get<ButtonWidget>("ALT_CLIFFS");
-			altCliffs.IsHighlighted = () => EditorBrushOptions.AltCliffs;
-			altCliffs.OnClick = () => EditorBrushOptions.AltCliffs ^= true;
 		}
 
 		void IntializeLayerPreview()

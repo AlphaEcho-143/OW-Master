@@ -107,6 +107,17 @@ namespace OpenRA.Mods.RA2.Traits
 		bool dirty = true;
 		bool disposed;
 
+		/// <summary>Whether this renderer draws on the current map's tileset.</summary>
+		public bool Enabled => enabled;
+
+		/// <summary>The textures of a cliff style for previews: the faces below the down-right and down-left edges. Null if the style has none.</summary>
+		public (Sprite East, Sprite South)? PreviewTextures(bool alt)
+		{
+			var east = alt ? altEastTexture : eastTexture;
+			var south = alt ? altSouthTexture : southTexture;
+			return east != null && south != null ? (east, south) : null;
+		}
+
 		public CliffFaceRenderer(World world, CliffFaceRendererInfo info)
 		{
 			this.info = info;

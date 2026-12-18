@@ -33,8 +33,10 @@ namespace OpenRA.Mods.Common.Widgets
 		/// <summary>When on, height changes get cliff wall tiles placed around them (needs an EditorElevationRule).</summary>
 		public static bool AutoCliffs = true;
 
-		/// <summary>When on, the cliff rims the elevation tools place are the alternate rim, so their cliffs use the alternate cliff textures.</summary>
-		public static bool AltCliffs;
+		/// <summary>The cliff style the elevation tools place and the cliff replace brush paints: 0 is the standard rim, 1 the alternate rim.</summary>
+		public static int CliffStyle;
+
+		public static bool AltCliffs => CliffStyle == 1;
 
 		/// <summary>When on, the road brush paints the middle of a wide (three tile) road instead of the narrow road.</summary>
 		public static bool WideRoads;
