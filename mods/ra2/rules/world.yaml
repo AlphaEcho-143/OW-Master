@@ -50,6 +50,7 @@
 				Palette: player
 				Name: Cyborg Corpses
 	TerrainLighting:
+	RoadLayer:
 	TemporaryLights:
 		MaxLights: 40
 	DebugVisualizations:

@@ -33,6 +33,9 @@ namespace OpenRA.Mods.Common.Widgets
 		/// <summary>When on, height changes get cliff wall tiles placed around them (needs an EditorElevationRule).</summary>
 		public static bool AutoCliffs = true;
 
+		/// <summary>When on, the cliff rims the elevation tools place are the alternate rim, so their cliffs use the alternate cliff textures.</summary>
+		public static bool AltCliffs;
+
 		/// <summary>The height, in steps, that the Plateau brush sets cells to.</summary>
 		public static int Level { get; private set; } = 1;
 

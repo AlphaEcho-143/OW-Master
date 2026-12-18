@@ -354,7 +354,7 @@ Container@EDITOR_WORLD_ROOT:
 					X: WINDOW_RIGHT - 320
 					Y: 360
 					Width: 310
-					Height: WINDOW_BOTTOM - 638
+					Height: WINDOW_BOTTOM - 666
 					Children:
 						Label@SEARCH_LABEL:
 							Y: 12
@@ -400,9 +400,9 @@ Container@EDITOR_WORLD_ROOT:
 				Background@BRUSH_BG:
 					Logic: BrushOptionsLogic
 					X: WINDOW_RIGHT - 320
-					Y: WINDOW_BOTTOM - 272
+					Y: WINDOW_BOTTOM - 300
 					Width: 310
-					Height: 180
+					Height: 208
 					Children:
 						Label@SIZE_LABEL:
 							X: 10
@@ -569,6 +569,35 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 100
 							Height: 22
 							Text: Cliffs
+							Font: TinyBold
+						Label@EXTRA_LABEL:
+							X: 10
+							Y: 176
+							Width: 52
+							Height: 22
+							Text: Road:
+							Align: Right
+							Font: TinyBold
+						Button@MODE_ROAD:
+							X: 66
+							Y: 176
+							Width: 54
+							Height: 22
+							Text: Paint
+							Font: TinyBold
+						Button@MODE_ROAD_ERASE:
+							X: 124
+							Y: 176
+							Width: 54
+							Height: 22
+							Text: Erase
+							Font: TinyBold
+						Button@ALT_CLIFFS:
+							X: 190
+							Y: 176
+							Width: 80
+							Height: 22
+							Text: Alt Cliffs
 							Font: TinyBold
 		Container@LAYER_WIDGETS:
 			Visible: false

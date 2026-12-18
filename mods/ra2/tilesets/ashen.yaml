@@ -6859,3 +6859,4373 @@ Templates:
 				ZRamp: 0
 				MinColor: 4D4B4C
 				MaxColor: 565254
+	# ROADS-BEGIN (written by tools/make_roads.py)
+	Template@600:
+		Categories:
+		Id: 600
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 0
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@601:
+		Categories:
+		Id: 601
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 1
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@602:
+		Categories:
+		Id: 602
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 2
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@603:
+		Categories:
+		Id: 603
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 3
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@604:
+		Categories:
+		Id: 604
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 4
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@605:
+		Categories:
+		Id: 605
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 5
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@606:
+		Categories:
+		Id: 606
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 6
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@607:
+		Categories:
+		Id: 607
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 7
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@608:
+		Categories:
+		Id: 608
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@609:
+		Categories:
+		Id: 609
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 9
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@610:
+		Categories:
+		Id: 610
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 10
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@611:
+		Categories:
+		Id: 611
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 11
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@612:
+		Categories:
+		Id: 612
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 12
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@613:
+		Categories:
+		Id: 613
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 13
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@614:
+		Categories:
+		Id: 614
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 14
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@615:
+		Categories:
+		Id: 615
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 15
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@616:
+		Categories:
+		Id: 616
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 16
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@617:
+		Categories:
+		Id: 617
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 17
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@618:
+		Categories:
+		Id: 618
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 18
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@619:
+		Categories:
+		Id: 619
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 19
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@620:
+		Categories:
+		Id: 620
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 20
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@621:
+		Categories:
+		Id: 621
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 21
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@622:
+		Categories:
+		Id: 622
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 22
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@623:
+		Categories:
+		Id: 623
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 23
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@624:
+		Categories:
+		Id: 624
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 24
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@625:
+		Categories:
+		Id: 625
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 25
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@626:
+		Categories:
+		Id: 626
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 26
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@627:
+		Categories:
+		Id: 627
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 27
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@628:
+		Categories:
+		Id: 628
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 28
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@629:
+		Categories:
+		Id: 629
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 29
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@630:
+		Categories:
+		Id: 630
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 30
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@631:
+		Categories:
+		Id: 631
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 31
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@632:
+		Categories:
+		Id: 632
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 32
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@633:
+		Categories:
+		Id: 633
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 33
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@634:
+		Categories:
+		Id: 634
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 34
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@635:
+		Categories:
+		Id: 635
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 35
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@636:
+		Categories:
+		Id: 636
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 36
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@637:
+		Categories:
+		Id: 637
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 37
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@638:
+		Categories:
+		Id: 638
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 38
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@639:
+		Categories:
+		Id: 639
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 39
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@640:
+		Categories:
+		Id: 640
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 40
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@641:
+		Categories:
+		Id: 641
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 41
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@642:
+		Categories:
+		Id: 642
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 42
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@643:
+		Categories:
+		Id: 643
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 43
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@644:
+		Categories:
+		Id: 644
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 44
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@645:
+		Categories:
+		Id: 645
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 45
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@646:
+		Categories:
+		Id: 646
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 46
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@647:
+		Categories:
+		Id: 647
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 47
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@648:
+		Categories:
+		Id: 648
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 48
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@649:
+		Categories:
+		Id: 649
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 49
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@650:
+		Categories:
+		Id: 650
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 50
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@651:
+		Categories:
+		Id: 651
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 51
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@652:
+		Categories:
+		Id: 652
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 52
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@653:
+		Categories:
+		Id: 653
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 53
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@654:
+		Categories:
+		Id: 654
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 54
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@655:
+		Categories:
+		Id: 655
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 55
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@656:
+		Categories:
+		Id: 656
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 56
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@657:
+		Categories:
+		Id: 657
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 57
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@658:
+		Categories:
+		Id: 658
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 58
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@659:
+		Categories:
+		Id: 659
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 59
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@660:
+		Categories:
+		Id: 660
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 60
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@661:
+		Categories:
+		Id: 661
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 61
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@662:
+		Categories:
+		Id: 662
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 62
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@663:
+		Categories:
+		Id: 663
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 63
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@664:
+		Categories:
+		Id: 664
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 64
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@665:
+		Categories:
+		Id: 665
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 65
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@666:
+		Categories:
+		Id: 666
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 66
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@667:
+		Categories:
+		Id: 667
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 67
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@668:
+		Categories:
+		Id: 668
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 68
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@669:
+		Categories:
+		Id: 669
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 69
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@670:
+		Categories:
+		Id: 670
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 70
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@671:
+		Categories:
+		Id: 671
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 71
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@672:
+		Categories:
+		Id: 672
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 72
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@673:
+		Categories:
+		Id: 673
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 73
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@674:
+		Categories:
+		Id: 674
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 74
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@675:
+		Categories:
+		Id: 675
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 75
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@676:
+		Categories:
+		Id: 676
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 76
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@677:
+		Categories:
+		Id: 677
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 77
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@678:
+		Categories:
+		Id: 678
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 78
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@679:
+		Categories:
+		Id: 679
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 79
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@680:
+		Categories:
+		Id: 680
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 80
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@681:
+		Categories:
+		Id: 681
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 81
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@682:
+		Categories:
+		Id: 682
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 82
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@683:
+		Categories:
+		Id: 683
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 83
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@684:
+		Categories:
+		Id: 684
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 84
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@685:
+		Categories:
+		Id: 685
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 85
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@686:
+		Categories:
+		Id: 686
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 86
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@687:
+		Categories:
+		Id: 687
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 87
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@688:
+		Categories:
+		Id: 688
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 88
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@689:
+		Categories:
+		Id: 689
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 89
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@690:
+		Categories:
+		Id: 690
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 90
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@691:
+		Categories:
+		Id: 691
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 91
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@692:
+		Categories:
+		Id: 692
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 92
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@693:
+		Categories:
+		Id: 693
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 93
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@694:
+		Categories:
+		Id: 694
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 94
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@695:
+		Categories:
+		Id: 695
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 95
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@696:
+		Categories:
+		Id: 696
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 96
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@697:
+		Categories:
+		Id: 697
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 97
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@698:
+		Categories:
+		Id: 698
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 98
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@699:
+		Categories:
+		Id: 699
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 99
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@700:
+		Categories:
+		Id: 700
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 100
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@701:
+		Categories:
+		Id: 701
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 101
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@702:
+		Categories:
+		Id: 702
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 102
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@703:
+		Categories:
+		Id: 703
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 103
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@704:
+		Categories:
+		Id: 704
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 104
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@705:
+		Categories:
+		Id: 705
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 105
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@706:
+		Categories:
+		Id: 706
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 106
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@707:
+		Categories:
+		Id: 707
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 107
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@708:
+		Categories:
+		Id: 708
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 108
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@709:
+		Categories:
+		Id: 709
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 109
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@710:
+		Categories:
+		Id: 710
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 110
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@711:
+		Categories:
+		Id: 711
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 111
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@712:
+		Categories:
+		Id: 712
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 112
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@713:
+		Categories:
+		Id: 713
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 113
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@714:
+		Categories:
+		Id: 714
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 114
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@715:
+		Categories:
+		Id: 715
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 115
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@716:
+		Categories:
+		Id: 716
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 116
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@717:
+		Categories:
+		Id: 717
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 117
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@718:
+		Categories:
+		Id: 718
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 118
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@719:
+		Categories:
+		Id: 719
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 119
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@720:
+		Categories:
+		Id: 720
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 120
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@721:
+		Categories:
+		Id: 721
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 121
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@722:
+		Categories:
+		Id: 722
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 122
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@723:
+		Categories:
+		Id: 723
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 123
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@724:
+		Categories:
+		Id: 724
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 124
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@725:
+		Categories:
+		Id: 725
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 125
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@726:
+		Categories:
+		Id: 726
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 126
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@727:
+		Categories:
+		Id: 727
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 127
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@728:
+		Categories:
+		Id: 728
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 128
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@729:
+		Categories:
+		Id: 729
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 129
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@730:
+		Categories:
+		Id: 730
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 130
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@731:
+		Categories:
+		Id: 731
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 131
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@732:
+		Categories:
+		Id: 732
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 132
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@733:
+		Categories:
+		Id: 733
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 133
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@734:
+		Categories:
+		Id: 734
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 134
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@735:
+		Categories:
+		Id: 735
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 135
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@736:
+		Categories:
+		Id: 736
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 136
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@737:
+		Categories:
+		Id: 737
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 137
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@738:
+		Categories:
+		Id: 738
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 138
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@739:
+		Categories:
+		Id: 739
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 139
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@740:
+		Categories:
+		Id: 740
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 140
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@741:
+		Categories:
+		Id: 741
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 141
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@742:
+		Categories:
+		Id: 742
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 142
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@743:
+		Categories:
+		Id: 743
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 143
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@744:
+		Categories:
+		Id: 744
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 144
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@745:
+		Categories:
+		Id: 745
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 145
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@746:
+		Categories:
+		Id: 746
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 146
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@747:
+		Categories:
+		Id: 747
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 147
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@748:
+		Categories:
+		Id: 748
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 148
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@749:
+		Categories:
+		Id: 749
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 149
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@750:
+		Categories:
+		Id: 750
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 150
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@751:
+		Categories:
+		Id: 751
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 151
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@752:
+		Categories:
+		Id: 752
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 152
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@753:
+		Categories:
+		Id: 753
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 153
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@754:
+		Categories:
+		Id: 754
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 154
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@755:
+		Categories:
+		Id: 755
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 155
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@756:
+		Categories:
+		Id: 756
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 156
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@757:
+		Categories:
+		Id: 757
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 157
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@758:
+		Categories:
+		Id: 758
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 158
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@759:
+		Categories:
+		Id: 759
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 159
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@760:
+		Categories:
+		Id: 760
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 160
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@761:
+		Categories:
+		Id: 761
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 161
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@762:
+		Categories:
+		Id: 762
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 162
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@763:
+		Categories:
+		Id: 763
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 163
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@764:
+		Categories:
+		Id: 764
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 164
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@765:
+		Categories:
+		Id: 765
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 165
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@766:
+		Categories:
+		Id: 766
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 166
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@767:
+		Categories:
+		Id: 767
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 167
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@768:
+		Categories:
+		Id: 768
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 168
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@769:
+		Categories:
+		Id: 769
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 169
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@770:
+		Categories:
+		Id: 770
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 170
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@771:
+		Categories:
+		Id: 771
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 171
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@772:
+		Categories:
+		Id: 772
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 172
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@773:
+		Categories:
+		Id: 773
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 173
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@774:
+		Categories:
+		Id: 774
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 174
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@775:
+		Categories:
+		Id: 775
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 175
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@776:
+		Categories:
+		Id: 776
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 176
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@777:
+		Categories:
+		Id: 777
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 177
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@778:
+		Categories:
+		Id: 778
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 178
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@779:
+		Categories:
+		Id: 779
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 179
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@780:
+		Categories:
+		Id: 780
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 180
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@781:
+		Categories:
+		Id: 781
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 181
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@782:
+		Categories:
+		Id: 782
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 182
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@783:
+		Categories:
+		Id: 783
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 183
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@784:
+		Categories:
+		Id: 784
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 184
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@785:
+		Categories:
+		Id: 785
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 185
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@786:
+		Categories:
+		Id: 786
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 186
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@787:
+		Categories:
+		Id: 787
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 187
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@788:
+		Categories:
+		Id: 788
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 188
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@789:
+		Categories:
+		Id: 789
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 189
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@790:
+		Categories:
+		Id: 790
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 190
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@791:
+		Categories:
+		Id: 791
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 191
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@792:
+		Categories:
+		Id: 792
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 192
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@793:
+		Categories:
+		Id: 793
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 193
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@794:
+		Categories:
+		Id: 794
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 194
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@795:
+		Categories:
+		Id: 795
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 195
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@796:
+		Categories:
+		Id: 796
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 196
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@797:
+		Categories:
+		Id: 797
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 197
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@798:
+		Categories:
+		Id: 798
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 198
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@799:
+		Categories:
+		Id: 799
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 199
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@800:
+		Categories:
+		Id: 800
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 200
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@801:
+		Categories:
+		Id: 801
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 201
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@802:
+		Categories:
+		Id: 802
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 202
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@803:
+		Categories:
+		Id: 803
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 203
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@804:
+		Categories:
+		Id: 804
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 204
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@805:
+		Categories:
+		Id: 805
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 205
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@806:
+		Categories:
+		Id: 806
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 206
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@807:
+		Categories:
+		Id: 807
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 207
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@808:
+		Categories:
+		Id: 808
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 208
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@809:
+		Categories:
+		Id: 809
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 209
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@810:
+		Categories:
+		Id: 810
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 210
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@811:
+		Categories:
+		Id: 811
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 211
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@812:
+		Categories:
+		Id: 812
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 212
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@813:
+		Categories:
+		Id: 813
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 213
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@814:
+		Categories:
+		Id: 814
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 214
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@815:
+		Categories:
+		Id: 815
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 215
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@816:
+		Categories:
+		Id: 816
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 216
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@817:
+		Categories:
+		Id: 817
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 217
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@818:
+		Categories:
+		Id: 818
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 218
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@819:
+		Categories:
+		Id: 819
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 219
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@820:
+		Categories:
+		Id: 820
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 220
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@821:
+		Categories:
+		Id: 821
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 221
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@822:
+		Categories:
+		Id: 822
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 222
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@823:
+		Categories:
+		Id: 823
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 223
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@824:
+		Categories:
+		Id: 824
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 224
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@825:
+		Categories:
+		Id: 825
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 225
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@826:
+		Categories:
+		Id: 826
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 226
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@827:
+		Categories:
+		Id: 827
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 227
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@828:
+		Categories:
+		Id: 828
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 228
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@829:
+		Categories:
+		Id: 829
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 229
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@830:
+		Categories:
+		Id: 830
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 230
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@831:
+		Categories:
+		Id: 831
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 231
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@832:
+		Categories:
+		Id: 832
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 232
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@833:
+		Categories:
+		Id: 833
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 233
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@834:
+		Categories:
+		Id: 834
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 234
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@835:
+		Categories:
+		Id: 835
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 235
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@836:
+		Categories:
+		Id: 836
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 236
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@837:
+		Categories:
+		Id: 837
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 237
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@838:
+		Categories:
+		Id: 838
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 238
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@839:
+		Categories:
+		Id: 839
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 239
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@840:
+		Categories:
+		Id: 840
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 240
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@841:
+		Categories:
+		Id: 841
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 241
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@842:
+		Categories:
+		Id: 842
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 242
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@843:
+		Categories:
+		Id: 843
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 243
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@844:
+		Categories:
+		Id: 844
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 244
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@845:
+		Categories:
+		Id: 845
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 245
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@846:
+		Categories:
+		Id: 846
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 246
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@847:
+		Categories:
+		Id: 847
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 247
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@848:
+		Categories:
+		Id: 848
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 248
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@849:
+		Categories:
+		Id: 849
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 249
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@850:
+		Categories:
+		Id: 850
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 250
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@851:
+		Categories:
+		Id: 851
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 251
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@852:
+		Categories:
+		Id: 852
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 252
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@853:
+		Categories:
+		Id: 853
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 253
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@854:
+		Categories:
+		Id: 854
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 254
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@855:
+		Categories:
+		Id: 855
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 255
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@856:
+		Categories:
+		Id: 856
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 256
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@857:
+		Categories:
+		Id: 857
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 257
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@858:
+		Categories:
+		Id: 858
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 258
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@859:
+		Categories:
+		Id: 859
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 259
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@860:
+		Categories:
+		Id: 860
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 260
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@861:
+		Categories:
+		Id: 861
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 261
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@862:
+		Categories:
+		Id: 862
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 262
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@863:
+		Categories:
+		Id: 863
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 263
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@864:
+		Categories:
+		Id: 864
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 264
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@865:
+		Categories:
+		Id: 865
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 265
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@866:
+		Categories:
+		Id: 866
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 266
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@867:
+		Categories:
+		Id: 867
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 267
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@868:
+		Categories:
+		Id: 868
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 268
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@869:
+		Categories:
+		Id: 869
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 269
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@870:
+		Categories:
+		Id: 870
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 270
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@871:
+		Categories:
+		Id: 871
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 271
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@872:
+		Categories:
+		Id: 872
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 272
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@873:
+		Categories:
+		Id: 873
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 273
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@874:
+		Categories:
+		Id: 874
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 274
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@875:
+		Categories:
+		Id: 875
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 275
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@876:
+		Categories:
+		Id: 876
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 276
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@877:
+		Categories:
+		Id: 877
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 277
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@878:
+		Categories:
+		Id: 878
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 278
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@879:
+		Categories:
+		Id: 879
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 279
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@880:
+		Categories:
+		Id: 880
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 280
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@881:
+		Categories:
+		Id: 881
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 281
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@882:
+		Categories:
+		Id: 882
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 282
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@883:
+		Categories:
+		Id: 883
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 283
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@884:
+		Categories:
+		Id: 884
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 284
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@885:
+		Categories:
+		Id: 885
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 285
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@886:
+		Categories:
+		Id: 886
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 286
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@887:
+		Categories:
+		Id: 887
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 287
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@888:
+		Categories:
+		Id: 888
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 288
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@889:
+		Categories:
+		Id: 889
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 289
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@890:
+		Categories:
+		Id: 890
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 290
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@891:
+		Categories:
+		Id: 891
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 291
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@892:
+		Categories:
+		Id: 892
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 292
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@893:
+		Categories:
+		Id: 893
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 293
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@894:
+		Categories:
+		Id: 894
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 294
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@895:
+		Categories:
+		Id: 895
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 295
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@896:
+		Categories:
+		Id: 896
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 296
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@897:
+		Categories:
+		Id: 897
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 297
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@898:
+		Categories:
+		Id: 898
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 298
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@899:
+		Categories:
+		Id: 899
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 299
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@900:
+		Categories:
+		Id: 900
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 300
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@901:
+		Categories:
+		Id: 901
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 301
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@902:
+		Categories:
+		Id: 902
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 302
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@903:
+		Categories:
+		Id: 903
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 303
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@904:
+		Categories:
+		Id: 904
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 304
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@905:
+		Categories:
+		Id: 905
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 305
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@906:
+		Categories:
+		Id: 906
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 306
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@907:
+		Categories:
+		Id: 907
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 307
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@908:
+		Categories:
+		Id: 908
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 308
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@909:
+		Categories:
+		Id: 909
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 309
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@910:
+		Categories:
+		Id: 910
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 310
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@911:
+		Categories:
+		Id: 911
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 311
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@912:
+		Categories:
+		Id: 912
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 312
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@913:
+		Categories:
+		Id: 913
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 313
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@914:
+		Categories:
+		Id: 914
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 314
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@915:
+		Categories:
+		Id: 915
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 315
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@916:
+		Categories:
+		Id: 916
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 316
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@917:
+		Categories:
+		Id: 917
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 317
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@918:
+		Categories:
+		Id: 918
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 318
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@919:
+		Categories:
+		Id: 919
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 319
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@920:
+		Categories:
+		Id: 920
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 320
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@921:
+		Categories:
+		Id: 921
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 321
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@922:
+		Categories:
+		Id: 922
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 322
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@923:
+		Categories:
+		Id: 923
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 323
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@924:
+		Categories:
+		Id: 924
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 324
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@925:
+		Categories:
+		Id: 925
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 325
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@926:
+		Categories:
+		Id: 926
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 326
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@927:
+		Categories:
+		Id: 927
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 327
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@928:
+		Categories:
+		Id: 928
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 328
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@929:
+		Categories:
+		Id: 929
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 329
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@930:
+		Categories:
+		Id: 930
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 330
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@931:
+		Categories:
+		Id: 931
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 331
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@932:
+		Categories:
+		Id: 932
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 332
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@933:
+		Categories:
+		Id: 933
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 333
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@934:
+		Categories:
+		Id: 934
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 334
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	Template@935:
+		Categories:
+		Id: 935
+		Images: ashen-road-tiles.png
+		DepthImages: ashen-road-depth.png
+		Frames: 335
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				ZOffset: -15
+				ZRamp: 0
+				MinColor: 2D292B
+				MaxColor: 322E30
+	# ROADS-END

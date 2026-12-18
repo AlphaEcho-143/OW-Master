@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Mods.Common.Terrain;
+using OpenRA.Mods.Common.Widgets;
 using OpenRA.Traits;
 
 namespace OpenRA.Mods.Common.Traits
@@ -319,7 +320,7 @@ namespace OpenRA.Mods.Common.Traits
 
 				ushort target;
 				if (dE >= 2 || dS >= 2 || dW >= 2 || dN >= 2)
-					target = current == rule.AltRim ? current : rule.Rim;
+					target = current == rule.AltRim ? current : EditorBrushOptions.AltCliffs && rule.AltRim != ushort.MaxValue ? rule.AltRim : rule.Rim;
 				else if (IsCliffTile(rule, current))
 					target = rule.Base;
 				else

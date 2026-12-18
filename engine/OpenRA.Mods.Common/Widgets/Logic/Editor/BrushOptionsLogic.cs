@@ -55,6 +55,18 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var autoCliffs = widget.Get<ButtonWidget>("AUTO_CLIFFS");
 			autoCliffs.IsHighlighted = () => EditorBrushOptions.AutoCliffs;
 			autoCliffs.OnClick = () => EditorBrushOptions.AutoCliffs ^= true;
+
+			var altCliffs = widget.Get<ButtonWidget>("ALT_CLIFFS");
+			altCliffs.IsHighlighted = () => EditorBrushOptions.AltCliffs;
+			altCliffs.OnClick = () => EditorBrushOptions.AltCliffs ^= true;
+
+			var roadPaint = widget.Get<ButtonWidget>("MODE_ROAD");
+			roadPaint.IsHighlighted = () => editor.CurrentBrush is EditorRoadBrush road && !road.Erase;
+			roadPaint.OnClick = () => editor.SetBrush(new EditorRoadBrush(editor, false, worldRenderer));
+
+			var roadErase = widget.Get<ButtonWidget>("MODE_ROAD_ERASE");
+			roadErase.IsHighlighted = () => editor.CurrentBrush is EditorRoadBrush road && road.Erase;
+			roadErase.OnClick = () => editor.SetBrush(new EditorRoadBrush(editor, true, worldRenderer));
 		}
 
 		static void SetupShape(Widget widget, string id, BrushShape shape)
@@ -68,7 +80,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		{
 			var button = widget.Get<ButtonWidget>(id);
 			button.IsHighlighted = () => mode == BrushMode.Terrain
-				? editor.CurrentBrush is not EditorHeightBrush
+				? editor.CurrentBrush is not EditorHeightBrush && editor.CurrentBrush is not EditorRoadBrush
 				: editor.CurrentBrush is EditorHeightBrush height && height.Mode == mode;
 
 			button.OnClick = () =>
