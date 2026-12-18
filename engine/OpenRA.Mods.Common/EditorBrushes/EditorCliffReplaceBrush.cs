@@ -56,6 +56,7 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			var cell = worldRenderer.Viewport.ViewToWorld(mi.Location);
+			var cursorPx = worldRenderer.Viewport.ViewToWorldPx(mi.Location);
 			if (mi.Event == MouseInputEvent.Move || mi.Event == MouseInputEvent.Down)
 				SetFootprint(cell);
 
@@ -88,12 +89,12 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			if (painting && (mi.Event == MouseInputEvent.Down || mi.Event == MouseInputEvent.Move))
-				Apply(cell);
+				Apply(cell, cursorPx);
 
 			return true;
 		}
 
-		void Apply(CPos cell)
+		void Apply(CPos cell, int2 cursorWorldPx)
 		{
 			if (rule == null)
 				return;
@@ -112,6 +113,11 @@ namespace OpenRA.Mods.Common.Widgets
 				foreach (var p in EditorBrushOptions.CellsAround(c))
 					if (map.Tiles.Contains(p) && seen.Add(p))
 						cells.Add(p);
+
+			// A tall cliff face hangs far below its rim tile, so a click on the face has to reach the rim above it
+			foreach (var r in RimsUnderCursor(cursorWorldPx))
+				if (seen.Add(r))
+					cells.Add(r);
 
 			cells = EditorSymmetry.WithMirrors(map, cells);
 
@@ -133,6 +139,85 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 
 			stroke.Extend(changes);
+		}
+
+		// Rim cells whose cliff face is drawn under the cursor. The face is a quad hanging from the rim cell's lower edges down to the
+		// lower neighbour, so the test is made on the screen, the way the face is drawn.
+		IEnumerable<CPos> RimsUnderCursor(int2 px)
+		{
+			if (rule == null)
+				yield break;
+
+			var map = world.Map;
+			var centre = worldRenderer.Viewport.ViewToWorld(worldRenderer.Viewport.WorldToViewPx(px));
+			var reach = 40;
+			var p = new float2(px.X, px.Y);
+
+			for (var dy = -reach; dy <= 4; dy++)
+			{
+				for (var dx = -reach; dx <= 4; dx++)
+				{
+					var r = new CPos(centre.X + dx, centre.Y + dy);
+					if (!map.Tiles.Contains(r) || !map.Height.Contains(r) || !EditorElevation.IsCliffTile(rule, map.Tiles[r].Type))
+						continue;
+
+					if (FaceCovers(r, new CVec(1, 0), 1, 2, p) || FaceCovers(r, new CVec(0, 1), 3, 2, p))
+						yield return r;
+				}
+			}
+		}
+
+		bool FaceCovers(CPos cell, CVec dir, int cornerA, int cornerB, float2 p)
+		{
+			var map = world.Map;
+			var n = cell + dir;
+			if (!map.Height.Contains(n))
+				return false;
+
+			var ramp = map.Grid.Ramps[map.Ramp[cell]];
+			var nRamp = map.Grid.Ramps[map.Ramp[n]];
+
+			// The neighbour's corners that meet this cell's edge: east meets its top and left, south its top and right
+			const int nA = 0;
+			var nB = dir.X == 1 ? 3 : 1;
+			var dropA = System.Math.Max(0, StepZ * map.Height[cell] + ramp.Corners[cornerA].Z - (StepZ * map.Height[n] + nRamp.Corners[nA].Z));
+			var dropB = System.Math.Max(0, StepZ * map.Height[cell] + ramp.Corners[cornerB].Z - (StepZ * map.Height[n] + nRamp.Corners[nB].Z));
+
+			// Only drops of a whole cliff or more have a face
+			if (dropA == 0 && dropB == 0)
+				return false;
+
+			var centre = map.CenterOfCell(cell);
+			var baseZ = centre.Z - ramp.CenterHeightOffset;
+			var a = ramp.Corners[cornerA];
+			var b = ramp.Corners[cornerB];
+			var topA = new WPos(centre.X + a.X, centre.Y + a.Y, baseZ + a.Z);
+			var topB = new WPos(centre.X + b.X, centre.Y + b.Y, baseZ + b.Z);
+
+			var q0 = worldRenderer.ScreenPosition(topA);
+			var q1 = worldRenderer.ScreenPosition(topB);
+			var q2 = worldRenderer.ScreenPosition(topB - new WVec(0, 0, dropB));
+			var q3 = worldRenderer.ScreenPosition(topA - new WVec(0, 0, dropA));
+
+			return Inside(p, q0, q1, q2, q3);
+		}
+
+		const int StepZ = 724;
+
+		static bool Inside(float2 p, float2 a, float2 b, float2 c, float2 d)
+		{
+			var s1 = Cross(a, b, p);
+			var s2 = Cross(b, c, p);
+			var s3 = Cross(c, d, p);
+			var s4 = Cross(d, a, p);
+			var neg = s1 < 0 || s2 < 0 || s3 < 0 || s4 < 0;
+			var pos = s1 > 0 || s2 > 0 || s3 > 0 || s4 > 0;
+			return !(neg && pos);
+		}
+
+		static float Cross(float2 a, float2 b, float2 p)
+		{
+			return (b.X - a.X) * (p.Y - a.Y) - (b.Y - a.Y) * (p.X - a.X);
 		}
 
 		void SetFootprint(CPos cell)

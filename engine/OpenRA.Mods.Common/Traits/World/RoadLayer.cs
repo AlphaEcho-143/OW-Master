@@ -42,7 +42,7 @@ namespace OpenRA.Mods.Common.Traits
 		public readonly ushort WideCenterTemplate = 6400;
 
 		[Desc("Terrain types that never show a road.")]
-		public readonly string[] BlockedTerrain = { "Cliff" };
+		public readonly string[] BlockedTerrain = { "Cliff", "Water" };
 
 		[Desc("The road cells, as x:y pairs separated by spaces. Written by the map editor.")]
 		public readonly string Cells = "";
@@ -219,6 +219,10 @@ namespace OpenRA.Mods.Common.Traits
 			foreach (var c in cells)
 			{
 				if (!map.Tiles.Contains(c) || KindAt(c) == kind)
+					continue;
+
+				// Roads are never laid on blocked ground (water, cliffs); erasing is always allowed
+				if (kind != RoadKind.None && Blocked(c))
 					continue;
 
 				roads.Remove(c);
