@@ -66,6 +66,10 @@ namespace OpenRA.Mods.RA2.Traits
 			"low cells, so the ground meets it diagonally. If false the foot keeps the zigzag of the old faces.")]
 		public readonly bool DiagonalFoot = true;
 
+		[Desc("How far below the corners of the old faces a straight DiagonalFoot reaches, from 0 (the line through the bottom of the old " +
+			"faces' corners) to 1 (the line through the middle of the first row of low cells, which covers every gap but sticks out below the corners).")]
+		public readonly float DiagonalFootDepth = 0.5f;
+
 		[Desc("Whether the cells under a smoothed diagonal wall are impassable to ground units in a game, so nothing walks onto the part of the " +
 			"cliff that is drawn as wall.")]
 		public readonly bool BlockSmoothedCells = true;
@@ -73,12 +77,14 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("The terrain type given to those cells.")]
 		public readonly string BlockedTerrainType = "Impassable";
 
-		[Desc("In a game, ground units can't path within this many cells of a cell next to the foot of a cliff (a cell that has a cliff-high " +
-			"neighbour), so nothing walks along the base of a wall. 0 turns it off. Cells near ramps are left open so ramps stay usable.")]
-		public readonly int FootBlockRadius = 2;
+		[Desc("Whether the diagonals on the right of a plateau (the ones with a down-right face) get a full straight wall like the others. Seen from " +
+			"the camera they are edge-on, so by default only their top is drawn: a strip of cliff face along the rim that fills the notches between the " +
+			"faces, and the faces below it are left as they are.")]
+		public readonly bool SmoothRightDiagonals = false;
 
-		[Desc("How much higher a neighbour has to be, in height steps, for a cell to count as next to the foot of a cliff.")]
-		public readonly int FootBlockMinDrop = 2;
+		[Desc("In a game, ground units can't path within this many cells of the foot of a smoothed wall that faces the camera (the diagonal along " +
+			"the screen's horizontal), so nothing walks along its base and shows over the wall. 0 turns it off. Cells near ramps are left open.")]
+		public readonly int FootBlockRadius = 4;
 
 		[Desc("Cells this close to a ramp are never closed by FootBlockRadius.")]
 		public readonly int FootBlockRampClearance = 2;
@@ -251,52 +257,32 @@ namespace OpenRA.Mods.RA2.Traits
 					foreach (var cell in blocked.Blocked)
 						if (map.Contains(cell))
 							map.CustomTerrain[cell] = terrain;
+
+					if (info.FootBlockRadius > 0)
+						BlockFeet(blocked.Feet);
 				}
 			}
-
-			if (w.Type == WorldType.Regular && info.FootBlockRadius > 0)
-				BlockCliffFeet();
 		}
 
-		// Closes the cells within FootBlockRadius of any cell that stands next to the foot of a cliff, except near ramps and on water
-		void BlockCliffFeet()
+		// Closes the cells within FootBlockRadius of the cells in front of a camera-facing wall, except near ramps and on water
+		void BlockFeet(HashSet<CPos> feet)
 		{
-			var radius = info.FootBlockRadius;
-			var clearance = info.FootBlockRampClearance;
-			var directions = new[] { new CVec(1, 0), new CVec(0, 1), new CVec(-1, 0), new CVec(0, -1) };
-
-			var feet = new List<CPos>();
-			var ramps = new List<CPos>();
-			foreach (var cell in map.AllCells)
-			{
-				if (!map.Height.Contains(cell))
-					continue;
-
-				if (map.Ramp[cell] != 0)
-				{
-					ramps.Add(cell);
-					continue;
-				}
-
-				foreach (var dir in directions)
-				{
-					var n = cell + dir;
-					if (map.Height.Contains(n) && map.Ramp[n] == 0 && map.Height[n] - map.Height[cell] >= info.FootBlockMinDrop)
-					{
-						feet.Add(cell);
-						break;
-					}
-				}
-			}
-
 			if (feet.Count == 0)
 				return;
 
+			var radius = info.FootBlockRadius;
+			var clearance = info.FootBlockRampClearance;
+
 			var protectedCells = new HashSet<CPos>();
-			foreach (var ramp in ramps)
+			foreach (var cell in map.AllCells)
+			{
+				if (!map.Height.Contains(cell) || map.Ramp[cell] == 0)
+					continue;
+
 				for (var dy = -clearance; dy <= clearance; dy++)
 					for (var dx = -clearance; dx <= clearance; dx++)
-						protectedCells.Add(ramp + new CVec(dx, dy));
+						protectedCells.Add(cell + new CVec(dx, dy));
+			}
 
 			var closed = new HashSet<CPos>();
 			foreach (var foot in feet)
@@ -395,6 +381,9 @@ namespace OpenRA.Mods.RA2.Traits
 
 			// Cells under the walls and along their top edge, closed to ground units
 			public readonly HashSet<CPos> Blocked = new();
+
+			// The cells in front of a wall that faces the camera, where its foot is
+			public readonly HashSet<CPos> Feet = new();
 		}
 
 		// Finds the diagonal cliffs and, when addFaces is set, adds a straight wall for each. Three kinds are smoothed, all of them flat
@@ -450,16 +439,19 @@ namespace OpenRA.Mods.RA2.Traits
 				result.Blocked.Add(cell + new CVec(-1, 0));
 				result.Blocked.Add(cell + new CVec(0, -1));
 				result.Blocked.Add(cell + new CVec(-1, -1));
+				result.Feet.Add(cell + new CVec(1, 0));
+				result.Feet.Add(cell + new CVec(0, 1));
 
 				if (addFaces)
 					AddTipWall(cell, tips[cell], flat);
 			}
 
 			// Runs along the screen's vertical: cells one below the other
-			AddVerticalWalls(eastOnly, true, result, flat, addFaces);
+			AddVerticalWalls(eastOnly, true, result, flat, addFaces, !info.SmoothRightDiagonals);
+
 			AddVerticalWalls(southOnly, false, result, flat, addFaces);
 
-			return result.Blocked.Count > 0 ? result : null;
+			return result.Blocked.Count > 0 || result.SkipEast.Count > 0 ? result : null;
 		}
 
 		void AddTipWall(CPos cell, int dropSteps, CellRamp flat)
@@ -474,9 +466,11 @@ namespace OpenRA.Mods.RA2.Traits
 			// The top edge is straight, through the middle of the cell. The foot is the straight line through the middle of the first row
 			// of low cells (the corner of the cell lowered by the cliff, half a cell further down), or the zigzag the old faces had
 			var drop = dropSteps * Step;
-			var deep = drop + bottom.Y;
-			var footLeft = info.DiagonalFoot ? deep : drop;
-			var footRight = footLeft;
+			var valley = drop + bottom.Y;
+			var foot = info.DiagonalFoot ? drop + (int)(bottom.Y * Math.Max(0f, Math.Min(1f, info.DiagonalFootDepth))) : drop;
+			var deep = info.DiagonalFoot ? foot : valley;
+			var footLeft = foot;
+			var footRight = foot;
 			var depth = centre.Y + bottom.Y - 64;
 			var d = cell.X - cell.Y;
 
@@ -508,7 +502,7 @@ namespace OpenRA.Mods.RA2.Traits
 			});
 		}
 
-		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces)
+		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces, bool headOnly = false)
 		{
 			var step = new CVec(1, 1);
 
@@ -530,6 +524,14 @@ namespace OpenRA.Mods.RA2.Traits
 				if (chain.Count < 2)
 					continue;
 
+				if (headOnly)
+				{
+					if (addFaces)
+						AddVerticalWall(chain, only[start], east, flat, true);
+
+					continue;
+				}
+
 				foreach (var cell in chain)
 				{
 					(east ? result.SkipEast : result.SkipSouth).Add(cell);
@@ -547,7 +549,7 @@ namespace OpenRA.Mods.RA2.Traits
 		// One wall for a run of cells under each other. Seen from the camera such a cliff is edge-on, so it is drawn as a band a cell
 		// wide that covers the half of each rim cell on its side and the notches between them. It is two faces: the top part, drawn at
 		// the depth of the plateau surface so it covers the rim tiles, and the part below, drawn upright like any other face.
-		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat)
+		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat, bool headOnly = false)
 		{
 			var first = chain[0];
 			var last = chain[chain.Count - 1];
@@ -582,6 +584,10 @@ namespace OpenRA.Mods.RA2.Traits
 				Alt = alt,
 				PlaneDepth = true,
 			});
+
+			// Only the top: the faces below it are the ordinary ones
+			if (headOnly)
+				return;
 
 			faces.Add(new Face
 			{
