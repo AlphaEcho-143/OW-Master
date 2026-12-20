@@ -335,7 +335,12 @@ namespace OpenRA.Mods.RA2.Traits
 
 				var centre = map.CenterOfCell(cell);
 				var alt = altEastTexture != null && altTemplates.Contains(map.Tiles[cell].Type);
-				var drop = (drops[cell] + 1) * Step;
+
+				// The top edge is straight, but the bottom edge is the one the old faces had: the full drop at the cell's left and right
+				// corners and one step more below the middle, where the cell at x+1 and the cell at y+1 meet, so the wall ends exactly
+				// where the ground starts
+				var drop = drops[cell] * Step;
+				var deep = drop + Step;
 				var depth = centre.Y + bottom.Y - 64;
 				var d = cell.X - cell.Y;
 
@@ -345,7 +350,7 @@ namespace OpenRA.Mods.RA2.Traits
 					A = new WPos(centre.X + left.X, centre.Y + left.Y, centre.Z),
 					B = centre,
 					DropA = drop,
-					DropB = drop,
+					DropB = deep,
 					East = false,
 					Slice = Mod(2 * d - 1, textureCells),
 					Alt = alt,
@@ -357,7 +362,7 @@ namespace OpenRA.Mods.RA2.Traits
 				{
 					A = centre,
 					B = new WPos(centre.X + right.X, centre.Y + right.Y, centre.Z),
-					DropA = drop,
+					DropA = deep,
 					DropB = drop,
 					East = false,
 					Slice = Mod(2 * d, textureCells),
