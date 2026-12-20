@@ -163,7 +163,8 @@ namespace OpenRA.Mods.RA2.Traits
 			public WPos Origin;
 			public Sprite Sprite;
 			public string Palette;
-			public bool LeftHalf;
+			// 0 the whole sprite, -1 only its left half, 1 only its right half
+			public int Half;
 
 			// Added to the depth, in world units
 			public int DepthBias;
@@ -174,7 +175,7 @@ namespace OpenRA.Mods.RA2.Traits
 		readonly bool enabled;
 		readonly List<Face> faces = new();
 		readonly List<Fill> fills = new();
-		readonly Dictionary<Sprite, Sprite> halfSprites = new();
+		readonly Dictionary<(Sprite, int), Sprite> halfSprites = new();
 		readonly Dictionary<CPos, (int Half, ushort Type)> headCells = new();
 		OpenRA.Mods.Common.Traits.ITiledTerrainRenderer terrainRenderer;
 		OpenRA.Mods.Common.Terrain.DefaultTerrain terrainInfo;
@@ -374,6 +375,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 			var diagonals = info.SmoothDiagonals ? FindDiagonals(true) : null;
 			AddFeet(diagonals);
+			AddHeadBackdrops(diagonals);
 			ApplyHeads(diagonals);
 
 			foreach (var cell in map.AllCells)
@@ -580,7 +582,7 @@ namespace OpenRA.Mods.RA2.Traits
 						continue;
 
 					var centre = map.CenterOfCell(c);
-					AddFill(new WPos(centre.X, centre.Y, top.Z - drop * Step), low, pair.Value.Low, false, -32);
+					AddFill(new WPos(centre.X, centre.Y, top.Z - drop * Step), low, pair.Value.Low, 0, -32);
 				}
 			}
 		}
@@ -643,12 +645,46 @@ namespace OpenRA.Mods.RA2.Traits
 			return map.Tiles[cell];
 		}
 
-		void AddFill(WPos origin, CPos tileCell, CVec back, bool leftHalf, int depthBias)
+		// The half of a head cell's tile that is not drawn leaves a hole, and where nothing is behind it (a corner where the diagonal meets
+		// a straight wall) the hole is black. So that half is drawn as low ground, deep behind everything: wherever real terrain is
+		// behind the hole that shows instead, and the backdrop only shows where there is none.
+		void AddHeadBackdrops(DiagonalSet set)
+		{
+			if (set == null || !info.HalfHeads || !info.GroundFill)
+				return;
+
+			foreach (var pair in set.Heads)
+			{
+				if (!set.Foot.TryGetValue(pair.Key, out var foot))
+					continue;
+
+				var centre = map.CenterOfCell(pair.Key);
+
+				// The ground behind the hole is one drop lower, and the screen position of a drop of d steps is 724 * d world units of depth
+				AddFill(centre, pair.Key + foot.Low, foot.Low, -pair.Value, -(724 * foot.Drop + 724));
+			}
+		}
+
+		void AddFill(WPos origin, CPos tileCell, CVec back, int half, int depthBias)
 		{
 			if (!info.GroundFill || terrainRenderer == null || terrainInfo == null || !map.Tiles.Contains(tileCell))
 				return;
 
 			var tile = GroundTile(tileCell, back);
+
+			// A half is the tile set's own half tile where it has one, else the ground tile cut in half
+			var cut = half;
+			if (half != 0)
+			{
+				var index = Array.IndexOf(info.HeadTemplates, tile.Type);
+				var pairs = half < 0 ? info.HeadEastTemplates : info.HeadWestTemplates;
+				if (index >= 0 && index < pairs.Length && terrainInfo.Templates.ContainsKey(pairs[index]))
+				{
+					tile = new TerrainTile(pairs[index], 0);
+					cut = 0;
+				}
+			}
+
 			var sprite = terrainRenderer.TileSprite(tile, 0);
 			if (sprite == null || sprite == terrainRenderer.MissingTile)
 				return;
@@ -658,7 +694,7 @@ namespace OpenRA.Mods.RA2.Traits
 				template is OpenRA.Mods.Common.Terrain.DefaultTerrainTemplateInfo defaultTemplate && defaultTemplate.Palette != null)
 				palette = defaultTemplate.Palette;
 
-			fills.Add(new Fill { Origin = origin, Sprite = sprite, Palette = palette, LeftHalf = leftHalf, DepthBias = depthBias });
+			fills.Add(new Fill { Origin = origin, Sprite = sprite, Palette = palette, Half = cut, DepthBias = depthBias });
 		}
 
 		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces)
@@ -850,12 +886,17 @@ namespace OpenRA.Mods.RA2.Traits
 			{
 				var full = fill.Sprite;
 				var p = wr.Screen3DPosition(fill.Origin) + (full.Offset - 0.5f * full.Size);
-				var width = fill.LeftHalf ? full.Size.X / 2 : full.Size.X;
+				var width = fill.Half != 0 ? full.Size.X / 2 : full.Size.X;
 				var height = full.Size.Y;
+
+				// The right half starts half way across the tile
+				if (fill.Half > 0)
+					p = new float3(p.X + width, p.Y, p.Z);
+
 				if (p.X + width < tl.X || p.X > br.X || p.Y + height < tl.Y || p.Y > br.Y)
 					continue;
 
-				var sprite = fill.LeftHalf ? HalfSprite(full) : full;
+				var sprite = fill.Half != 0 ? HalfSprite(full, fill.Half) : full;
 				var z = p.Z + fill.DepthBias * k;
 
 				// The same palette and lighting the terrain layer gives the tile
@@ -875,14 +916,15 @@ namespace OpenRA.Mods.RA2.Traits
 		}
 
 		// The left half of a tile's sprite, which on an isometric tile is the triangle from its top and bottom corners to its left corner
-		Sprite HalfSprite(Sprite full)
+		Sprite HalfSprite(Sprite full, int side)
 		{
-			if (halfSprites.TryGetValue(full, out var half))
+			if (halfSprites.TryGetValue((full, side), out var half))
 				return half;
 
 			var b = full.Bounds;
-			half = new Sprite(full.Sheet, new Rectangle(b.X, b.Y, Math.Max(1, b.Width / 2), b.Height), full.Channel);
-			halfSprites[full] = half;
+			var width = Math.Max(1, b.Width / 2);
+			half = new Sprite(full.Sheet, new Rectangle(side < 0 ? b.X : b.X + b.Width - width, b.Y, width, b.Height), full.Channel);
+			halfSprites[(full, side)] = half;
 			return half;
 		}
 
