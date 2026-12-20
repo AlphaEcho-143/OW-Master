@@ -73,6 +73,19 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("The terrain type given to those cells.")]
 		public readonly string BlockedTerrainType = "Impassable";
 
+		[Desc("In a game, ground units can't path within this many cells of a cell next to the foot of a cliff (a cell that has a cliff-high " +
+			"neighbour), so nothing walks along the base of a wall. 0 turns it off. Cells near ramps are left open so ramps stay usable.")]
+		public readonly int FootBlockRadius = 2;
+
+		[Desc("How much higher a neighbour has to be, in height steps, for a cell to count as next to the foot of a cliff.")]
+		public readonly int FootBlockMinDrop = 2;
+
+		[Desc("Cells this close to a ramp are never closed by FootBlockRadius.")]
+		public readonly int FootBlockRampClearance = 2;
+
+		[Desc("Terrain types that FootBlockRadius leaves alone, so water stays open to ships.")]
+		public readonly string[] FootBlockSkipTerrain = { "Water" };
+
 		[Desc("Colour of the face below the down-right edge of a cell, at the top of each height step. Used if the texture can't be loaded.")]
 		public readonly Color EastColor = Color.FromArgb(124, 94, 66);
 
@@ -240,6 +253,66 @@ namespace OpenRA.Mods.RA2.Traits
 							map.CustomTerrain[cell] = terrain;
 				}
 			}
+
+			if (w.Type == WorldType.Regular && info.FootBlockRadius > 0)
+				BlockCliffFeet();
+		}
+
+		// Closes the cells within FootBlockRadius of any cell that stands next to the foot of a cliff, except near ramps and on water
+		void BlockCliffFeet()
+		{
+			var radius = info.FootBlockRadius;
+			var clearance = info.FootBlockRampClearance;
+			var directions = new[] { new CVec(1, 0), new CVec(0, 1), new CVec(-1, 0), new CVec(0, -1) };
+
+			var feet = new List<CPos>();
+			var ramps = new List<CPos>();
+			foreach (var cell in map.AllCells)
+			{
+				if (!map.Height.Contains(cell))
+					continue;
+
+				if (map.Ramp[cell] != 0)
+				{
+					ramps.Add(cell);
+					continue;
+				}
+
+				foreach (var dir in directions)
+				{
+					var n = cell + dir;
+					if (map.Height.Contains(n) && map.Ramp[n] == 0 && map.Height[n] - map.Height[cell] >= info.FootBlockMinDrop)
+					{
+						feet.Add(cell);
+						break;
+					}
+				}
+			}
+
+			if (feet.Count == 0)
+				return;
+
+			var protectedCells = new HashSet<CPos>();
+			foreach (var ramp in ramps)
+				for (var dy = -clearance; dy <= clearance; dy++)
+					for (var dx = -clearance; dx <= clearance; dx++)
+						protectedCells.Add(ramp + new CVec(dx, dy));
+
+			var closed = new HashSet<CPos>();
+			foreach (var foot in feet)
+				for (var dy = -radius; dy <= radius; dy++)
+					for (var dx = -radius; dx <= radius; dx++)
+					{
+						var c = foot + new CVec(dx, dy);
+						if (!map.Contains(c) || protectedCells.Contains(c) || info.FootBlockSkipTerrain.Contains(map.GetTerrainInfo(c).Type))
+							continue;
+
+						closed.Add(c);
+					}
+
+			var terrain = map.Rules.TerrainInfo.GetTerrainIndex(info.BlockedTerrainType);
+			foreach (var c in closed)
+				map.CustomTerrain[c] = terrain;
 		}
 
 		void OnCellChanged(CPos cell)
