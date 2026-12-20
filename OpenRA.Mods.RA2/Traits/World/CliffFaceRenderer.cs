@@ -62,6 +62,17 @@ namespace OpenRA.Mods.RA2.Traits
 			"cells and the upper half of the low cells, like a pair of diagonal cliff tiles.")]
 		public readonly bool SmoothDiagonals = true;
 
+		[Desc("Whether a smoothed diagonal wall also ends in a straight line at its foot. The wall then reaches down to the middle of the first row of " +
+			"low cells, so the ground meets it diagonally. If false the foot keeps the zigzag of the old faces.")]
+		public readonly bool DiagonalFoot = true;
+
+		[Desc("Whether the cells under a smoothed diagonal wall are impassable to ground units in a game, so nothing walks onto the part of the " +
+			"cliff that is drawn as wall.")]
+		public readonly bool BlockSmoothedCells = true;
+
+		[Desc("The terrain type given to those cells.")]
+		public readonly string BlockedTerrainType = "Impassable";
+
 		[Desc("Colour of the face below the down-right edge of a cell, at the top of each height step. Used if the texture can't be loaded.")]
 		public readonly Color EastColor = Color.FromArgb(124, 94, 66);
 
@@ -208,6 +219,19 @@ namespace OpenRA.Mods.RA2.Traits
 			// The alternate rim tile changes how the faces under it are drawn
 			if (altTemplates.Count > 0)
 				map.Tiles.CellEntryChanged += OnCellChanged;
+
+			// In a game the cells under a diagonal wall are closed to ground units, the same way CliffBackImpassabilityLayer closes
+			// the cells behind a cliff
+			if (w.Type == WorldType.Regular && info.SmoothDiagonals && info.BlockSmoothedCells)
+			{
+				var blocked = AddDiagonalWalls(false);
+				if (blocked != null)
+				{
+					var terrain = map.Rules.TerrainInfo.GetTerrainIndex(info.BlockedTerrainType);
+					foreach (var cell in blocked)
+						map.CustomTerrain[cell] = terrain;
+				}
+			}
 		}
 
 		void OnCellChanged(CPos cell)
@@ -301,7 +325,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 		// Finds runs of two or more corner cells side by side on one screen row (neighbours along (-1, +1)) with the same height and
 		// drop, adds one straight wall for each, and returns the cells whose own faces it replaces.
-		HashSet<CPos> AddDiagonalWalls()
+		HashSet<CPos> AddDiagonalWalls(bool addFaces = true)
 		{
 			var drops = new Dictionary<CPos, int>();
 			foreach (var cell in map.AllCells)
@@ -332,6 +356,8 @@ namespace OpenRA.Mods.RA2.Traits
 					continue;
 
 				smoothed.Add(cell);
+				if (!addFaces)
+					continue;
 
 				var centre = map.CenterOfCell(cell);
 				var alt = altEastTexture != null && altTemplates.Contains(map.Tiles[cell].Type);
@@ -341,6 +367,8 @@ namespace OpenRA.Mods.RA2.Traits
 				// where the ground starts
 				var drop = drops[cell] * Step;
 				var deep = drop + Step;
+				var footLeft = info.DiagonalFoot ? deep : drop;
+				var footRight = footLeft;
 				var depth = centre.Y + bottom.Y - 64;
 				var d = cell.X - cell.Y;
 
@@ -349,7 +377,7 @@ namespace OpenRA.Mods.RA2.Traits
 				{
 					A = new WPos(centre.X + left.X, centre.Y + left.Y, centre.Z),
 					B = centre,
-					DropA = drop,
+					DropA = footLeft,
 					DropB = deep,
 					East = false,
 					Slice = Mod(2 * d - 1, textureCells),
@@ -363,7 +391,7 @@ namespace OpenRA.Mods.RA2.Traits
 					A = centre,
 					B = new WPos(centre.X + right.X, centre.Y + right.Y, centre.Z),
 					DropA = deep,
-					DropB = drop,
+					DropB = footRight,
 					East = false,
 					Slice = Mod(2 * d, textureCells),
 					Alt = alt,
