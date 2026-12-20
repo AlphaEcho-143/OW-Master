@@ -87,6 +87,11 @@ namespace OpenRA.Mods.RA2.Traits
 			"ends in a straight edge down the screen.")]
 		public readonly bool HalfHeads = true;
 
+		[Desc("With HalfHeads, replaces the separate south east or south west faces of a diagonal that runs down the screen, which hang from the edges " +
+			"of the full tiles and so step out beside the half tile rim, with one continuous wall that starts at the straight edge of the half " +
+			"tiles. Ignored if DrawSideWalls is on.")]
+		public readonly bool AlignSideWalls = true;
+
 		[Desc("The tile templates that have a pair of half tiles. HeadEastTemplates and HeadWestTemplates give, in the same order, the east facing " +
 			"and west facing half of each. A tile with no pair is cut in half instead.")]
 		public readonly ushort[] HeadTemplates = Array.Empty<ushort>();
@@ -719,14 +724,18 @@ namespace OpenRA.Mods.RA2.Traits
 				if (chain.Count < 2)
 					continue;
 
+				var aligned = !info.DrawSideWalls && info.AlignSideWalls && info.HalfHeads;
 				foreach (var cell in chain)
 				{
 					result.Foot[cell] = (only[start], east ? new CVec(1, 0) : new CVec(0, 1));
 
-					// Without the band wall the cells keep their own south east or south west faces
+					// Without the band wall the cells keep their own south east or south west faces, unless the wall is aligned to the half tiles
 					if (!info.DrawSideWalls)
 					{
 						result.Heads[cell] = east ? -1 : 1;
+						if (aligned)
+							(east ? result.SkipEast : result.SkipSouth).Add(cell);
+
 						continue;
 					}
 
@@ -737,15 +746,15 @@ namespace OpenRA.Mods.RA2.Traits
 					result.Blocked.Add(cell + new CVec(east ? -1 : 1, 0));
 				}
 
-				if (addFaces && info.DrawSideWalls)
-					AddVerticalWall(chain, only[start], east, flat);
+				if (addFaces && (info.DrawSideWalls || aligned))
+					AddVerticalWall(chain, only[start], east, flat, aligned);
 			}
 		}
 
 		// One wall for a run of cells under each other. Seen from the camera such a cliff is edge-on, so it is drawn as a band a cell
 		// wide that covers the half of each rim cell on its side and the notches between them. It is two faces: the top part, drawn at
 		// the depth of the plateau surface so it covers the rim tiles, and the part below, drawn upright like any other face.
-		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat)
+		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat, bool aligned = false)
 		{
 			var first = chain[0];
 			var last = chain[chain.Count - 1];
@@ -768,6 +777,25 @@ namespace OpenRA.Mods.RA2.Traits
 			var capB = end - topB.Y;
 			var totalA = lastCentre.Y + outer.Y - topA.Y + drop;
 			var totalB = end - topB.Y + drop;
+
+			// Aligned to half tile rims: one face from the straight edge of the half tiles, with no cap over the rim cells
+			if (aligned)
+			{
+				faces.Add(new Face
+				{
+					A = topA,
+					B = topB,
+					DropA = totalA,
+					DropB = totalB,
+					East = east,
+					Slice = slice,
+					Alt = alt,
+					HasDepth = true,
+					DepthY = end - 64,
+				});
+
+				return;
+			}
 
 			faces.Add(new Face
 			{
