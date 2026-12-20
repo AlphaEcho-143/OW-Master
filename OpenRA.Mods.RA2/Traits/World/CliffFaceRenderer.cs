@@ -77,6 +77,11 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("The terrain type given to those cells.")]
 		public readonly string BlockedTerrainType = "Impassable";
 
+		[Desc("Whether the sides of a plateau that run straight down the screen (a diagonal cliff seen edge-on, with a face to the east or the west) " +
+			"are drawn. Red Alert 2 only draws the walls that face the camera, so by default these cells get no wall and no faces at all and the " +
+			"plateau just ends. If true they get a straight wall each.")]
+		public readonly bool DrawSideWalls = false;
+
 		[Desc("Draws a ground tile under the foot of a smoothed wall that faces the camera, where the straight foot leaves a gap.")]
 		public readonly bool GroundFill = true;
 
@@ -471,7 +476,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 			AddVerticalWalls(southOnly, false, result, flat, addFaces);
 
-			return result.Blocked.Count > 0 || result.SkipEast.Count > 0 ? result : null;
+			return result.Blocked.Count > 0 || result.SkipEast.Count > 0 || result.SkipSouth.Count > 0 ? result : null;
 		}
 
 		void AddTipWall(CPos cell, int dropSteps, CellRamp flat)
@@ -585,14 +590,18 @@ namespace OpenRA.Mods.RA2.Traits
 
 				foreach (var cell in chain)
 				{
+					// The ordinary faces of these cells are never drawn: they would be the walls that face east or west
 					(east ? result.SkipEast : result.SkipSouth).Add(cell);
+
+					if (!info.DrawSideWalls)
+						continue;
 
 					// The wall covers the half of the cell beside it, so the cell and the plateau cell behind it are closed to ground units
 					result.Blocked.Add(cell);
 					result.Blocked.Add(cell + new CVec(east ? -1 : 1, 0));
 				}
 
-				if (addFaces)
+				if (addFaces && info.DrawSideWalls)
 					AddVerticalWall(chain, only[start], east, flat);
 			}
 		}
