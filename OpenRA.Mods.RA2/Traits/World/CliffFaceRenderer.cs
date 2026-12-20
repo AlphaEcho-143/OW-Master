@@ -77,14 +77,23 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("The terrain type given to those cells.")]
 		public readonly string BlockedTerrainType = "Impassable";
 
-		[Desc("Whether the sides of a plateau that run straight down the screen (a diagonal cliff seen edge-on, with a face to the east or the west) " +
-			"are drawn. Red Alert 2 only draws the walls that face the camera, so by default these cells get no wall and no faces at all and the " +
-			"plateau just ends. If true they get a straight wall each.")]
+		[Desc("Whether a diagonal cliff that runs straight down the screen gets a flat wall of its own, which faces east or west and is edge-on to the " +
+			"camera. Red Alert 2 does not draw those: it only draws the walls that face south, south east and south west. So by default these cliffs " +
+			"keep their ordinary south east and south west faces and get no extra wall.")]
 		public readonly bool DrawSideWalls = false;
 
-		[Desc("Whether the top tile of a plateau at a diagonal that is not drawn as a wall (see DrawSideWalls) is cut to a half tile: the left half " +
-			"where the plateau ends to the east, the right half where it ends to the west, so the top ends in a straight edge down the screen.")]
+		[Desc("Whether the rim tile of a plateau at a diagonal that runs straight down the screen (see DrawSideWalls) is drawn as a half tile: an east " +
+			"facing half (the left half of the diamond) where the plateau ends to the east, a west facing half where it ends to the west, so the top " +
+			"ends in a straight edge down the screen.")]
 		public readonly bool HalfHeads = true;
+
+		[Desc("The tile templates that have a pair of half tiles. HeadEastTemplates and HeadWestTemplates give, in the same order, the east facing " +
+			"and west facing half of each. A tile with no pair is cut in half instead.")]
+		public readonly ushort[] HeadTemplates = Array.Empty<ushort>();
+
+		public readonly ushort[] HeadEastTemplates = Array.Empty<ushort>();
+
+		public readonly ushort[] HeadWestTemplates = Array.Empty<ushort>();
 
 		[Desc("Draws the ground (the foot of the cliff) under every smoothed diagonal, whether or not it gets a wall, so there is no gap between " +
 			"the top of the plateau and the low ground.")]
@@ -166,7 +175,7 @@ namespace OpenRA.Mods.RA2.Traits
 		readonly List<Face> faces = new();
 		readonly List<Fill> fills = new();
 		readonly Dictionary<Sprite, Sprite> halfSprites = new();
-		readonly Dictionary<CPos, int> headCells = new();
+		readonly Dictionary<CPos, (int Half, ushort Type)> headCells = new();
 		OpenRA.Mods.Common.Traits.ITiledTerrainRenderer terrainRenderer;
 		OpenRA.Mods.Common.Terrain.DefaultTerrain terrainInfo;
 		readonly Dictionary<(bool East, bool Alt, int Slice, int RowStart, int Rows), Sprite> sliceCache = new();
@@ -576,7 +585,7 @@ namespace OpenRA.Mods.RA2.Traits
 			}
 		}
 
-		// Cuts the top tiles at the diagonals to half tiles, by telling the terrain renderer which half of each to draw
+		// Draws the rim tiles at the diagonals as half tiles: the tile set's own half tile where it has one, else the tile cut in half
 		void ApplyHeads(DiagonalSet set)
 		{
 			if (!(terrainRenderer is OpenRA.Mods.Common.Traits.TerrainRenderer renderer))
@@ -584,16 +593,38 @@ namespace OpenRA.Mods.RA2.Traits
 
 			var next = info.HalfHeads && set != null ? set.Heads : new Dictionary<CPos, int>();
 			foreach (var cell in headCells.Keys.ToList())
-				if (!next.ContainsKey(cell))
+			{
+				if (next.ContainsKey(cell))
+					continue;
+
+				renderer.SetCellTile(cell, null);
+				renderer.SetCellHalf(cell, 0);
+				headCells.Remove(cell);
+			}
+
+			foreach (var pair in next)
+			{
+				var cell = pair.Key;
+				var half = pair.Value;
+				var type = map.Tiles[cell].Type;
+				if (headCells.TryGetValue(cell, out var applied) && applied.Half == half && applied.Type == type)
+					continue;
+
+				var index = Array.IndexOf(info.HeadTemplates, type);
+				var pairs = half < 0 ? info.HeadEastTemplates : info.HeadWestTemplates;
+				if (index >= 0 && index < pairs.Length && terrainInfo != null && terrainInfo.Templates.ContainsKey(pairs[index]))
+				{
 					renderer.SetCellHalf(cell, 0);
+					renderer.SetCellTile(cell, new TerrainTile(pairs[index], 0));
+				}
+				else
+				{
+					renderer.SetCellTile(cell, null);
+					renderer.SetCellHalf(cell, half);
+				}
 
-			foreach (var pair in next)
-				if (!headCells.TryGetValue(pair.Key, out var current) || current != pair.Value)
-					renderer.SetCellHalf(pair.Key, pair.Value);
-
-			headCells.Clear();
-			foreach (var pair in next)
-				headCells[pair.Key] = pair.Value;
+				headCells[cell] = (half, type);
+			}
 		}
 
 		// The first plain ground tile at the cell or further along back: not a cliff rim tile, so the fill looks like the ground
@@ -654,15 +685,16 @@ namespace OpenRA.Mods.RA2.Traits
 
 				foreach (var cell in chain)
 				{
-					// The ordinary faces of these cells are never drawn: they would be the walls that face east or west
-					(east ? result.SkipEast : result.SkipSouth).Add(cell);
 					result.Foot[cell] = (only[start], east ? new CVec(1, 0) : new CVec(0, 1));
 
+					// Without the band wall the cells keep their own south east or south west faces
 					if (!info.DrawSideWalls)
 					{
 						result.Heads[cell] = east ? -1 : 1;
 						continue;
 					}
+
+					(east ? result.SkipEast : result.SkipSouth).Add(cell);
 
 					// The wall covers the half of the cell beside it, so the cell and the plateau cell behind it are closed to ground units
 					result.Blocked.Add(cell);

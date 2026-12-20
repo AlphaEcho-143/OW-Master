@@ -17,6 +17,9 @@
 		AltTemplates: 9
 		TextureCells: 4
 		TextureSteps: 5
+		HeadTemplates: 0, 1, 2, 3, 5, 8, 9
+		HeadEastTemplates: 540, 542, 544, 546, 548, 550, 552
+		HeadWestTemplates: 541, 543, 545, 547, 549, 551, 553
 	CliffFaceRenderer@SCORCHED:
 		Tilesets: SCORCHED
 		EastTexture: scorched-cliff-east.png
@@ -26,6 +29,9 @@
 		AltTemplates: 9
 		TextureCells: 4
 		TextureSteps: 5
+		HeadTemplates: 0, 1, 2, 3, 5, 8, 9
+		HeadEastTemplates: 540, 542, 544, 546, 548, 550, 552
+		HeadWestTemplates: 541, 543, 545, 547, 549, 551, 553
 	CliffFaceRenderer@ASHEN:
 		Tilesets: ASHEN
 		EastTexture: ashen-cliff-east.png
@@ -35,6 +41,9 @@
 		AltTemplates: 9
 		TextureCells: 4
 		TextureSteps: 5
+		HeadTemplates: 0, 1, 2, 3, 5, 8, 9
+		HeadEastTemplates: 540, 542, 544, 546, 548, 550, 552
+		HeadWestTemplates: 541, 543, 545, 547, 549, 551, 553
 	ResourceRenderer:
 		ResourceTypes:
 			Ore:

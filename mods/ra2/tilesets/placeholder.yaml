@@ -3,7 +3,7 @@ General:
 	Id: PLACEHOLDER
 	Extensions: .png
 	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
-	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Dirt-Water, Placeholder Sand-Water, Placeholder Concrete-Grass, Placeholder Concrete-Dirt, Placeholder Concrete-Sand, Placeholder Ramps
+	EditorTemplateOrder: Placeholder Base, Placeholder Grass-Dirt, Placeholder Grass-Sand, Placeholder Grass-Water, Placeholder Dirt-Sand, Placeholder Dirt-Water, Placeholder Sand-Water, Placeholder Concrete-Grass, Placeholder Concrete-Dirt, Placeholder Concrete-Sand, Placeholder Ramps, Placeholder Half tiles
 	SheetSize: 2048
 	EnableDepth: true
 
@@ -24023,3 +24023,159 @@ Templates:
 				MinColor: 46464A
 				MaxColor: 4D4D51
 	# ROADS-END
+	# HALVES-BEGIN (written by tools/make_half_tiles.py)
+	Template@540:
+		Categories: Placeholder Half tiles
+		Id: 540
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 0
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@541:
+		Categories: Placeholder Half tiles
+		Id: 541
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 1
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 569136
+				MaxColor: 5FA03B
+	Template@542:
+		Categories: Placeholder Half tiles
+		Id: 542
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 2
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 836439
+				MaxColor: 906F40
+	Template@543:
+		Categories: Placeholder Half tiles
+		Id: 543
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 3
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 836439
+				MaxColor: 906F40
+	Template@544:
+		Categories: Placeholder Half tiles
+		Id: 544
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 4
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: CCB772
+				MaxColor: E1CA7F
+	Template@545:
+		Categories: Placeholder Half tiles
+		Id: 545
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 5
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: CCB772
+				MaxColor: E1CA7F
+	Template@546:
+		Categories: Placeholder Half tiles
+		Id: 546
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 6
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				MinColor: 45672C
+				MaxColor: 4C7231
+	Template@547:
+		Categories: Placeholder Half tiles
+		Id: 547
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 7
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				MinColor: 45672C
+				MaxColor: 4C7231
+	Template@548:
+		Categories: Placeholder Half tiles
+		Id: 548
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Road
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@549:
+		Categories: Placeholder Half tiles
+		Id: 549
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 9
+		Size: 1, 1
+		Tiles:
+			0: Road
+				MinColor: 828282
+				MaxColor: 8F8F8F
+	Template@550:
+		Categories: Placeholder Half tiles
+		Id: 550
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 10
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@551:
+		Categories: Placeholder Half tiles
+		Id: 551
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 11
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 518933
+				MaxColor: 5A9838
+	Template@552:
+		Categories: Placeholder Half tiles
+		Id: 552
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 12
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 8E7138
+				MaxColor: 9D7C3D
+	Template@553:
+		Categories: Placeholder Half tiles
+		Id: 553
+		Images: placeholder-half-tiles.png
+		DepthImages: placeholder-half-depth.png
+		Frames: 13
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 8D7138
+				MaxColor: 9C7C3D
+	# HALVES-END

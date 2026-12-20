@@ -3,7 +3,7 @@ General:
 	Id: ASHEN
 	Extensions: .png
 	HeightDebugColors: 00000080, 00004480, 00008880, 0000CC80, 0000FF80, 4400CC80, 88008880, CC004480, FF110080, FF550080, FF990080, FFDD0080, DDFF0080, 99FF0080, 55FF0080, 11FF0080
-	EditorTemplateOrder: Ashen Base, Ashen Ash-Gravel, Ashen Ash-Volcanic, Ashen Ash-Water, Ashen Gravel-Volcanic, Ashen Gravel-Water, Ashen Volcanic-Water, Ashen Concrete-Ash, Ashen Concrete-Gravel, Ashen Concrete-Volcanic, Ashen Ramps
+	EditorTemplateOrder: Ashen Base, Ashen Ash-Gravel, Ashen Ash-Volcanic, Ashen Ash-Water, Ashen Gravel-Volcanic, Ashen Gravel-Water, Ashen Volcanic-Water, Ashen Concrete-Ash, Ashen Concrete-Gravel, Ashen Concrete-Volcanic, Ashen Ramps, Ashen Half tiles
 	SheetSize: 2048
 	EnableDepth: true
 
@@ -24084,3 +24084,159 @@ Templates:
 				MinColor: 2D292B
 				MaxColor: 322E30
 	# ROADS-END
+	# HALVES-BEGIN (written by tools/make_half_tiles.py)
+	Template@540:
+		Categories: Ashen Half tiles
+		Id: 540
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 0
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 585456
+				MaxColor: 615D5F
+	Template@541:
+		Categories: Ashen Half tiles
+		Id: 541
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 1
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 585455
+				MaxColor: 615D5E
+	Template@542:
+		Categories: Ashen Half tiles
+		Id: 542
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 2
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 4E4846
+				MaxColor: 574F4D
+	Template@543:
+		Categories: Ashen Half tiles
+		Id: 543
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 3
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 4F4845
+				MaxColor: 584F4C
+	Template@544:
+		Categories: Ashen Half tiles
+		Id: 544
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 4
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 423431
+				MaxColor: 493936
+	Template@545:
+		Categories: Ashen Half tiles
+		Id: 545
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 5
+		Size: 1, 1
+		Tiles:
+			0: Clear
+				MinColor: 433430
+				MaxColor: 4A3935
+	Template@546:
+		Categories: Ashen Half tiles
+		Id: 546
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 6
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				MinColor: 4C494B
+				MaxColor: 545052
+	Template@547:
+		Categories: Ashen Half tiles
+		Id: 547
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 7
+		Size: 1, 1
+		Tiles:
+			0: Rough
+				MinColor: 4D4A4B
+				MaxColor: 565152
+	Template@548:
+		Categories: Ashen Half tiles
+		Id: 548
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 8
+		Size: 1, 1
+		Tiles:
+			0: Road
+				MinColor: 5F5E5F
+				MaxColor: 6A676A
+	Template@549:
+		Categories: Ashen Half tiles
+		Id: 549
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 9
+		Size: 1, 1
+		Tiles:
+			0: Road
+				MinColor: 605E5F
+				MaxColor: 6B676A
+	Template@550:
+		Categories: Ashen Half tiles
+		Id: 550
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 10
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 423F42
+				MaxColor: 494649
+	Template@551:
+		Categories: Ashen Half tiles
+		Id: 551
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 11
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 424042
+				MaxColor: 494749
+	Template@552:
+		Categories: Ashen Half tiles
+		Id: 552
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 12
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 54433E
+				MaxColor: 5D4A45
+	Template@553:
+		Categories: Ashen Half tiles
+		Id: 553
+		Images: ashen-half-tiles.png
+		DepthImages: ashen-half-depth.png
+		Frames: 13
+		Size: 1, 1
+		Tiles:
+			0: Cliff
+				MinColor: 55443F
+				MaxColor: 5E4B46
+	# HALVES-END

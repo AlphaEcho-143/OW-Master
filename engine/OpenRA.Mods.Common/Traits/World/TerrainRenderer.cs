@@ -72,6 +72,9 @@ namespace OpenRA.Mods.Common.Traits
 		readonly Dictionary<CPos, int> halves = new();
 		readonly Dictionary<(Sprite, int), Sprite> halfSprites = new();
 
+		// Cells that show another tile than the map's, such as the half tiles of the cliff rims at diagonals
+		readonly Dictionary<CPos, TerrainTile> tileOverrides = new();
+
 		public TerrainRenderer(World world)
 		{
 			map = world.Map;
@@ -91,6 +94,20 @@ namespace OpenRA.Mods.Common.Traits
 
 			map.Tiles.CellEntryChanged += UpdateCell;
 			map.Height.CellEntryChanged += UpdateCell;
+		}
+
+		public void SetCellTile(CPos cell, TerrainTile? tile)
+		{
+			if (tile == null)
+			{
+				if (!tileOverrides.Remove(cell))
+					return;
+			}
+			else
+				tileOverrides[cell] = tile.Value;
+
+			if (spriteLayer != null)
+				UpdateCell(cell);
 		}
 
 		public void SetCellHalf(CPos cell, int half)
@@ -130,6 +147,9 @@ namespace OpenRA.Mods.Common.Traits
 		public void UpdateCell(CPos cell)
 		{
 			var tile = map.Tiles[cell];
+			if (tileOverrides.Count > 0 && tileOverrides.TryGetValue(cell, out var overridden))
+				tile = overridden;
+
 			var palette = terrainInfo.Palette;
 			if (terrainInfo.Templates.TryGetValue(tile.Type, out var template))
 				palette = ((DefaultTerrainTemplateInfo)template).Palette ?? palette;
