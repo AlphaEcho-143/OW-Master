@@ -56,6 +56,12 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("Template ids of the tiles that make the faces below their cell use the alternate textures (the editor's alternate rim tile).")]
 		public readonly ushort[] AltTemplates = Array.Empty<ushort>();
 
+		[Desc("Smooths diagonal cliffs. Where two or more cells in a row along the screen's horizontal (a cliff that runs diagonally across the map " +
+			"and faces the camera) are each a corner of their plateau, the zigzag of down-left and down-right faces is replaced by one straight wall. " +
+			"The wall starts at the middle of those cells and ends at the middle of the first row of low cells, so it takes the lower half of the rim " +
+			"cells and the upper half of the low cells, like a pair of diagonal cliff tiles.")]
+		public readonly bool SmoothDiagonals = true;
+
 		[Desc("Colour of the face below the down-right edge of a cell, at the top of each height step. Used if the texture can't be loaded.")]
 		public readonly Color EastColor = Color.FromArgb(124, 94, 66);
 
@@ -90,6 +96,11 @@ namespace OpenRA.Mods.RA2.Traits
 
 			// Whether the cell above the face asks for the alternate textures
 			public bool Alt;
+
+			// A smoothed diagonal wall covers the lower half of its rim cells, so it is drawn at one depth (the world y of the
+			// rim row's bottom corners, a little in front of the rim tiles and a little behind anything standing on the low row)
+			public bool HasDepth;
+			public int DepthY;
 		}
 
 		readonly CliffFaceRendererInfo info;
@@ -230,6 +241,8 @@ namespace OpenRA.Mods.RA2.Traits
 			dirty = false;
 			faces.Clear();
 
+			var smoothed = info.SmoothDiagonals ? AddDiagonalWalls() : null;
+
 			foreach (var cell in map.AllCells)
 			{
 				if (!map.Height.Contains(cell))
@@ -241,7 +254,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 				// East: the cell's right and bottom corners against the top and left corners of the cell at x+1
 				var east = cell + new CVec(1, 0);
-				if (map.Height.Contains(east))
+				if (map.Height.Contains(east) && (smoothed == null || !smoothed.Contains(cell)))
 				{
 					var dropA = Math.Max(0, CornerZ(cell, 1) - CornerZ(east, 0));
 					var dropB = Math.Max(0, CornerZ(cell, 2) - CornerZ(east, 3));
@@ -255,7 +268,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 				// South: the cell's left and bottom corners against the top and right corners of the cell at y+1
 				var south = cell + new CVec(0, 1);
-				if (map.Height.Contains(south))
+				if (map.Height.Contains(south) && (smoothed == null || !smoothed.Contains(cell)))
 				{
 					var dropA = Math.Max(0, CornerZ(cell, 3) - CornerZ(south, 0));
 					var dropB = Math.Max(0, CornerZ(cell, 2) - CornerZ(south, 1));
@@ -267,6 +280,100 @@ namespace OpenRA.Mods.RA2.Traits
 					}
 				}
 			}
+		}
+
+		// How far a flat cell that is the corner of its plateau stands above both the cell at x+1 and the cell at y+1, in height
+		// steps: 0 unless the two drops are the same and the four cells are flat.
+		int TipDrop(CPos cell)
+		{
+			var east = cell + new CVec(1, 0);
+			var south = cell + new CVec(0, 1);
+			if (!map.Height.Contains(cell) || !map.Height.Contains(east) || !map.Height.Contains(south))
+				return 0;
+
+			if (map.Ramp[cell] != 0 || map.Ramp[east] != 0 || map.Ramp[south] != 0)
+				return 0;
+
+			var dE = map.Height[cell] - map.Height[east];
+			var dS = map.Height[cell] - map.Height[south];
+			return dE > 0 && dE == dS ? dE : 0;
+		}
+
+		// Finds runs of two or more corner cells side by side on one screen row (neighbours along (-1, +1)) with the same height and
+		// drop, adds one straight wall for each, and returns the cells whose own faces it replaces.
+		HashSet<CPos> AddDiagonalWalls()
+		{
+			var drops = new Dictionary<CPos, int>();
+			foreach (var cell in map.AllCells)
+			{
+				var drop = TipDrop(cell);
+				if (drop > 0)
+					drops[cell] = drop;
+			}
+
+			if (drops.Count < 2)
+				return null;
+
+			bool Same(CPos a, CPos b)
+			{
+				return drops.TryGetValue(b, out var other) && other == drops[a] && map.Height[a] == map.Height[b];
+			}
+
+			var smoothed = new HashSet<CPos>();
+			var flat = map.Grid.Ramps[0];
+			var left = flat.Corners[3];
+			var right = flat.Corners[1];
+			var bottom = flat.Corners[2];
+
+			foreach (var cell in drops.Keys)
+			{
+				// Only a run's cells next to a cell of the same kind count
+				if (!Same(cell, cell + new CVec(-1, 1)) && !Same(cell, cell + new CVec(1, -1)))
+					continue;
+
+				smoothed.Add(cell);
+
+				var centre = map.CenterOfCell(cell);
+				var alt = altEastTexture != null && altTemplates.Contains(map.Tiles[cell].Type);
+				var drop = (drops[cell] + 1) * Step;
+				var depth = centre.Y + bottom.Y - 64;
+				var d = cell.X - cell.Y;
+
+				// Two halves, left corner to middle and middle to right corner, so each takes a slice of the texture like the old faces
+				faces.Add(new Face
+				{
+					A = new WPos(centre.X + left.X, centre.Y + left.Y, centre.Z),
+					B = centre,
+					DropA = drop,
+					DropB = drop,
+					East = false,
+					Slice = Mod(2 * d - 1, textureCells),
+					Alt = alt,
+					HasDepth = true,
+					DepthY = depth,
+				});
+
+				faces.Add(new Face
+				{
+					A = centre,
+					B = new WPos(centre.X + right.X, centre.Y + right.Y, centre.Z),
+					DropA = drop,
+					DropB = drop,
+					East = false,
+					Slice = Mod(2 * d, textureCells),
+					Alt = alt,
+					HasDepth = true,
+					DepthY = depth,
+				});
+			}
+
+			return smoothed.Count > 0 ? smoothed : null;
+		}
+
+		float3 Place(WorldRenderer wr, Face face, WPos pos)
+		{
+			var p = wr.Screen3DPosition(pos);
+			return face.HasDepth ? new float3(p.X, p.Y, face.DepthY * (float)wr.TileSize.Height / wr.TileScale) : p;
 		}
 
 		Face MakeFace(WPos centre, CellRamp ramp, int cornerA, int cornerB, int dropA, int dropB, bool east, int slice)
@@ -347,10 +454,10 @@ namespace OpenRA.Mods.RA2.Traits
 				if (toA == fromA && toB == fromB)
 					continue;
 
-				var a0 = wr.Screen3DPosition(face.A - new WVec(0, 0, fromA));
-				var b0 = wr.Screen3DPosition(face.B - new WVec(0, 0, fromB));
-				var b1 = wr.Screen3DPosition(face.B - new WVec(0, 0, toB));
-				var a1 = wr.Screen3DPosition(face.A - new WVec(0, 0, toA));
+				var a0 = Place(wr, face, face.A - new WVec(0, 0, fromA));
+				var b0 = Place(wr, face, face.B - new WVec(0, 0, fromB));
+				var b1 = Place(wr, face, face.B - new WVec(0, 0, toB));
+				var a1 = Place(wr, face, face.A - new WVec(0, 0, toA));
 
 				var band = Shade(color, 1f - (k % 2) * info.BandShade);
 				var low = Shade(band, 1f - info.StepShade);
@@ -385,10 +492,10 @@ namespace OpenRA.Mods.RA2.Traits
 				var rightFrom = face.East ? fromA : fromB;
 				var rightTo = face.East ? toA : toB;
 
-				var tl = wr.Screen3DPosition(leftPos - new WVec(0, 0, leftFrom));
-				var tr = wr.Screen3DPosition(rightPos - new WVec(0, 0, rightFrom));
-				var br = wr.Screen3DPosition(rightPos - new WVec(0, 0, rightTo));
-				var bl = wr.Screen3DPosition(leftPos - new WVec(0, 0, leftTo));
+				var tl = Place(wr, face, leftPos - new WVec(0, 0, leftFrom));
+				var tr = Place(wr, face, rightPos - new WVec(0, 0, rightFrom));
+				var br = Place(wr, face, rightPos - new WVec(0, 0, rightTo));
+				var bl = Place(wr, face, leftPos - new WVec(0, 0, leftTo));
 
 				var reach = Math.Max(toA - fromA, toB - fromB);
 				var rows = reach >= section ? textureRows : Math.Max(1, (int)Math.Ceiling((double)reach / section * textureRows));
