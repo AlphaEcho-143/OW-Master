@@ -77,12 +77,7 @@ namespace OpenRA.Mods.RA2.Traits
 		[Desc("The terrain type given to those cells.")]
 		public readonly string BlockedTerrainType = "Impassable";
 
-		[Desc("Whether the diagonals on the right of a plateau (the ones with a down-right face) get a full straight wall like the others. Seen from " +
-			"the camera they are edge-on, so by default only their top is straightened (see GroundFill) and the faces below it are left as they are.")]
-		public readonly bool SmoothRightDiagonals = false;
-
-		[Desc("Draws ground tiles where a smoothed diagonal leaves a gap: under the foot of a wall that faces the camera, and in the notches along the " +
-			"rim of a plateau's right-hand diagonal, so the top of the plateau ends in a straight edge.")]
+		[Desc("Draws a ground tile under the foot of a smoothed wall that faces the camera, where the straight foot leaves a gap.")]
 		public readonly bool GroundFill = true;
 
 		[Desc("In a game, ground units can't path within this many cells of the foot of a smoothed wall that faces the camera (the diagonal along " +
@@ -472,7 +467,7 @@ namespace OpenRA.Mods.RA2.Traits
 			}
 
 			// Runs along the screen's vertical: cells one below the other
-			AddVerticalWalls(eastOnly, true, result, flat, addFaces, !info.SmoothRightDiagonals);
+			AddVerticalWalls(eastOnly, true, result, flat, addFaces);
 
 			AddVerticalWalls(southOnly, false, result, flat, addFaces);
 
@@ -566,19 +561,7 @@ namespace OpenRA.Mods.RA2.Traits
 			fills.Add(new Fill { Origin = origin, Sprite = sprite, Palette = palette, LeftHalf = leftHalf, DepthBias = depthBias });
 		}
 
-		// The notches along the right-hand rim of a plateau: the left half of the footprint of the cell beside each rim cell, at the
-		// height of the plateau, so the top ends in a straight edge through the rim cells' right corners
-		void AddEastFills(List<CPos> chain)
-		{
-			foreach (var cell in chain)
-			{
-				var here = map.CenterOfCell(cell);
-				var beside = map.CenterOfCell(cell + new CVec(1, 0));
-				AddFill(new WPos(beside.X, beside.Y, here.Z), cell, new CVec(-1, 0), true, 16);
-			}
-		}
-
-		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces, bool headOnly = false)
+		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces)
 		{
 			var step = new CVec(1, 1);
 
@@ -599,14 +582,6 @@ namespace OpenRA.Mods.RA2.Traits
 
 				if (chain.Count < 2)
 					continue;
-
-				if (headOnly)
-				{
-					if (addFaces)
-						AddEastFills(chain);
-
-					continue;
-				}
 
 				foreach (var cell in chain)
 				{
