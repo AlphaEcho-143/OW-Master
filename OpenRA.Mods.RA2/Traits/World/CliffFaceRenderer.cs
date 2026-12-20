@@ -78,9 +78,12 @@ namespace OpenRA.Mods.RA2.Traits
 		public readonly string BlockedTerrainType = "Impassable";
 
 		[Desc("Whether the diagonals on the right of a plateau (the ones with a down-right face) get a full straight wall like the others. Seen from " +
-			"the camera they are edge-on, so by default only their top is drawn: a strip of cliff face along the rim that fills the notches between the " +
-			"faces, and the faces below it are left as they are.")]
+			"the camera they are edge-on, so by default only their top is straightened (see GroundFill) and the faces below it are left as they are.")]
 		public readonly bool SmoothRightDiagonals = false;
+
+		[Desc("Draws ground tiles where a smoothed diagonal leaves a gap: under the foot of a wall that faces the camera, and in the notches along the " +
+			"rim of a plateau's right-hand diagonal, so the top of the plateau ends in a straight edge.")]
+		public readonly bool GroundFill = true;
 
 		[Desc("In a game, ground units can't path within this many cells of the foot of a smoothed wall that faces the camera (the diagonal along " +
 			"the screen's horizontal), so nothing walks along its base and shows over the wall. 0 turns it off. Cells near ramps are left open.")]
@@ -140,10 +143,26 @@ namespace OpenRA.Mods.RA2.Traits
 			public int TextureStart;
 		}
 
+		// A ground tile drawn on its own, to fill a gap that a smoothed wall leaves. It is the tile's whole sprite, or only its left half
+		struct Fill
+		{
+			public WPos Origin;
+			public Sprite Sprite;
+			public string Palette;
+			public bool LeftHalf;
+
+			// Added to the depth, in world units
+			public int DepthBias;
+		}
+
 		readonly CliffFaceRendererInfo info;
 		readonly Map map;
 		readonly bool enabled;
 		readonly List<Face> faces = new();
+		readonly List<Fill> fills = new();
+		readonly Dictionary<Sprite, Sprite> halfSprites = new();
+		OpenRA.Mods.Common.Traits.ITiledTerrainRenderer terrainRenderer;
+		OpenRA.Mods.Common.Terrain.DefaultTerrain terrainInfo;
 		readonly Dictionary<(bool East, bool Alt, int Slice, int RowStart, int Rows), Sprite> sliceCache = new();
 		readonly HashSet<ushort> altTemplates;
 		readonly SheetBuilder sheetBuilder;
@@ -242,9 +261,12 @@ namespace OpenRA.Mods.RA2.Traits
 			map.Height.CellEntryChanged += OnCellChanged;
 			map.Ramp.CellEntryChanged += OnCellChanged;
 
-			// The alternate rim tile changes how the faces under it are drawn
-			if (altTemplates.Count > 0)
+			// The alternate rim tile changes how the faces under it are drawn, and the ground fills copy the tiles beside them
+			if (WatchesTiles)
 				map.Tiles.CellEntryChanged += OnCellChanged;
+
+			terrainRenderer = w.WorldActor.TraitOrDefault<OpenRA.Mods.Common.Traits.ITiledTerrainRenderer>();
+			terrainInfo = map.Rules.TerrainInfo as OpenRA.Mods.Common.Terrain.DefaultTerrain;
 
 			// In a game the cells under a diagonal wall are closed to ground units, the same way CliffBackImpassabilityLayer closes
 			// the cells behind a cliff
@@ -301,6 +323,8 @@ namespace OpenRA.Mods.RA2.Traits
 				map.CustomTerrain[c] = terrain;
 		}
 
+		bool WatchesTiles => altTemplates.Count > 0 || (info.SmoothDiagonals && info.GroundFill);
+
 		void OnCellChanged(CPos cell)
 		{
 			dirty = true;
@@ -313,7 +337,7 @@ namespace OpenRA.Mods.RA2.Traits
 
 			map.Height.CellEntryChanged -= OnCellChanged;
 			map.Ramp.CellEntryChanged -= OnCellChanged;
-			if (altTemplates.Count > 0)
+			if (WatchesTiles)
 				map.Tiles.CellEntryChanged -= OnCellChanged;
 
 			sheetBuilder?.Dispose();
@@ -331,6 +355,7 @@ namespace OpenRA.Mods.RA2.Traits
 		{
 			dirty = false;
 			faces.Clear();
+			fills.Clear();
 
 			var diagonals = info.SmoothDiagonals ? FindDiagonals(true) : null;
 
@@ -500,6 +525,57 @@ namespace OpenRA.Mods.RA2.Traits
 				HasDepth = true,
 				DepthY = depth,
 			});
+
+			// Below a straight foot that stops short of the low row's corners, the lower tip of the cell's own footprint is left open. It is the
+			// ground tile of the cell, lowered to the height of the cells in front of the wall. The rest of it is behind the wall.
+			if (info.DiagonalFoot && info.DiagonalFootDepth < 1f)
+				AddFill(new WPos(centre.X, centre.Y, centre.Z - drop), cell + new CVec(1, 0), new CVec(1, 0), false, 0);
+		}
+
+		// The first plain ground tile at the cell or further along back: not a cliff rim tile, so the fill looks like the ground
+		TerrainTile GroundTile(CPos cell, CVec back)
+		{
+			for (var i = 0; i < 4; i++)
+			{
+				var c = cell + new CVec(back.X * i, back.Y * i);
+				if (!map.Tiles.Contains(c))
+					break;
+
+				if (!altTemplates.Contains(map.Tiles[c].Type) && map.GetTerrainInfo(c).Type != "Cliff")
+					return map.Tiles[c];
+			}
+
+			return map.Tiles[cell];
+		}
+
+		void AddFill(WPos origin, CPos tileCell, CVec back, bool leftHalf, int depthBias)
+		{
+			if (!info.GroundFill || terrainRenderer == null || terrainInfo == null || !map.Tiles.Contains(tileCell))
+				return;
+
+			var tile = GroundTile(tileCell, back);
+			var sprite = terrainRenderer.TileSprite(tile, 0);
+			if (sprite == null || sprite == terrainRenderer.MissingTile)
+				return;
+
+			var palette = terrainInfo.Palette;
+			if (terrainInfo.Templates.TryGetValue(tile.Type, out var template) &&
+				template is OpenRA.Mods.Common.Terrain.DefaultTerrainTemplateInfo defaultTemplate && defaultTemplate.Palette != null)
+				palette = defaultTemplate.Palette;
+
+			fills.Add(new Fill { Origin = origin, Sprite = sprite, Palette = palette, LeftHalf = leftHalf, DepthBias = depthBias });
+		}
+
+		// The notches along the right-hand rim of a plateau: the left half of the footprint of the cell beside each rim cell, at the
+		// height of the plateau, so the top ends in a straight edge through the rim cells' right corners
+		void AddEastFills(List<CPos> chain)
+		{
+			foreach (var cell in chain)
+			{
+				var here = map.CenterOfCell(cell);
+				var beside = map.CenterOfCell(cell + new CVec(1, 0));
+				AddFill(new WPos(beside.X, beside.Y, here.Z), cell, new CVec(-1, 0), true, 16);
+			}
 		}
 
 		void AddVerticalWalls(Dictionary<CPos, int> only, bool east, DiagonalSet result, CellRamp flat, bool addFaces, bool headOnly = false)
@@ -527,7 +603,7 @@ namespace OpenRA.Mods.RA2.Traits
 				if (headOnly)
 				{
 					if (addFaces)
-						AddVerticalWall(chain, only[start], east, flat, true);
+						AddEastFills(chain);
 
 					continue;
 				}
@@ -549,7 +625,7 @@ namespace OpenRA.Mods.RA2.Traits
 		// One wall for a run of cells under each other. Seen from the camera such a cliff is edge-on, so it is drawn as a band a cell
 		// wide that covers the half of each rim cell on its side and the notches between them. It is two faces: the top part, drawn at
 		// the depth of the plateau surface so it covers the rim tiles, and the part below, drawn upright like any other face.
-		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat, bool headOnly = false)
+		void AddVerticalWall(List<CPos> chain, int dropSteps, bool east, CellRamp flat)
 		{
 			var first = chain[0];
 			var last = chain[chain.Count - 1];
@@ -584,10 +660,6 @@ namespace OpenRA.Mods.RA2.Traits
 				Alt = alt,
 				PlaneDepth = true,
 			});
-
-			// Only the top: the faces below it are the ordinary ones
-			if (headOnly)
-				return;
 
 			faces.Add(new Face
 			{
@@ -650,12 +722,14 @@ namespace OpenRA.Mods.RA2.Traits
 			if (dirty)
 				Rebuild();
 
-			if (faces.Count == 0)
+			if (faces.Count == 0 && fills.Count == 0)
 				return;
 
 			var tl = wr.Viewport.TopLeft;
 			var br = wr.Viewport.BottomRight;
 			var colorRenderer = Game.Renderer.WorldRgbaColorRenderer;
+
+			DrawFills(wr);
 
 			foreach (var face in faces)
 			{
@@ -676,6 +750,56 @@ namespace OpenRA.Mods.RA2.Traits
 				else
 					DrawColoured(wr, colorRenderer, face);
 			}
+		}
+
+		void DrawFills(WorldRenderer wr)
+		{
+			if (fills.Count == 0)
+				return;
+
+			var spriteRenderer = Game.Renderer.WorldSpriteRenderer;
+			var tl = wr.Viewport.TopLeft;
+			var br = wr.Viewport.BottomRight;
+			var k = (float)wr.TileSize.Height / wr.TileScale;
+
+			foreach (var fill in fills)
+			{
+				var full = fill.Sprite;
+				var p = wr.Screen3DPosition(fill.Origin) + (full.Offset - 0.5f * full.Size);
+				var width = fill.LeftHalf ? full.Size.X / 2 : full.Size.X;
+				var height = full.Size.Y;
+				if (p.X + width < tl.X || p.X > br.X || p.Y + height < tl.Y || p.Y > br.Y)
+					continue;
+
+				var sprite = fill.LeftHalf ? HalfSprite(full) : full;
+				var z = p.Z + fill.DepthBias * k;
+
+				// The same palette and lighting the terrain layer gives the tile
+				var palette = wr.Palette(fill.Palette);
+				var direct = full.Channel == TextureChannel.RGBA;
+				if (direct && !(palette?.HasColorShift ?? false))
+					palette = null;
+
+				var tint = float3.Ones;
+				if (wr.TerrainLighting != null)
+					tint = direct ? wr.TerrainLighting.TileTintAt(fill.Origin) : wr.TerrainLighting.TintAt(fill.Origin);
+
+				spriteRenderer.DrawSprite(sprite, palette,
+					new float3(p.X, p.Y, z), new float3(p.X + width, p.Y, z),
+					new float3(p.X + width, p.Y + height, z), new float3(p.X, p.Y + height, z), tint, 1f);
+			}
+		}
+
+		// The left half of a tile's sprite, which on an isometric tile is the triangle from its top and bottom corners to its left corner
+		Sprite HalfSprite(Sprite full)
+		{
+			if (halfSprites.TryGetValue(full, out var half))
+				return half;
+
+			var b = full.Bounds;
+			half = new Sprite(full.Sheet, new Rectangle(b.X, b.Y, Math.Max(1, b.Width / 2), b.Height), full.Channel);
+			halfSprites[full] = half;
+			return half;
 		}
 
 		void DrawColoured(WorldRenderer wr, RgbaColorRenderer colorRenderer, Face face)
