@@ -82,7 +82,12 @@ namespace OpenRA.Mods.RA2.Traits
 			"plateau just ends. If true they get a straight wall each.")]
 		public readonly bool DrawSideWalls = false;
 
-		[Desc("Draws a ground tile under the foot of a smoothed wall that faces the camera, where the straight foot leaves a gap.")]
+		[Desc("Whether the top tile of a plateau at a diagonal that is not drawn as a wall (see DrawSideWalls) is cut to a half tile: the left half " +
+			"where the plateau ends to the east, the right half where it ends to the west, so the top ends in a straight edge down the screen.")]
+		public readonly bool HalfHeads = true;
+
+		[Desc("Draws the ground (the foot of the cliff) under every smoothed diagonal, whether or not it gets a wall, so there is no gap between " +
+			"the top of the plateau and the low ground.")]
 		public readonly bool GroundFill = true;
 
 		[Desc("In a game, ground units can't path within this many cells of the foot of a smoothed wall that faces the camera (the diagonal along " +
@@ -161,6 +166,7 @@ namespace OpenRA.Mods.RA2.Traits
 		readonly List<Face> faces = new();
 		readonly List<Fill> fills = new();
 		readonly Dictionary<Sprite, Sprite> halfSprites = new();
+		readonly Dictionary<CPos, int> headCells = new();
 		OpenRA.Mods.Common.Traits.ITiledTerrainRenderer terrainRenderer;
 		OpenRA.Mods.Common.Terrain.DefaultTerrain terrainInfo;
 		readonly Dictionary<(bool East, bool Alt, int Slice, int RowStart, int Rows), Sprite> sliceCache = new();
@@ -358,6 +364,8 @@ namespace OpenRA.Mods.RA2.Traits
 			fills.Clear();
 
 			var diagonals = info.SmoothDiagonals ? FindDiagonals(true) : null;
+			AddFeet(diagonals);
+			ApplyHeads(diagonals);
 
 			foreach (var cell in map.AllCells)
 			{
@@ -409,6 +417,12 @@ namespace OpenRA.Mods.RA2.Traits
 
 			// The cells in front of a wall that faces the camera, where its foot is
 			public readonly HashSet<CPos> Feet = new();
+
+			// Cells that need the low ground drawn under them: how far down it is in height steps, and which neighbour is the low ground
+			public readonly Dictionary<CPos, (int Drop, CVec Low)> Foot = new();
+
+			// Cells whose top tile is cut to a half: -1 keeps the left half, 1 keeps the right half
+			public readonly Dictionary<CPos, int> Heads = new();
 		}
 
 		// Finds the diagonal cliffs and, when addFaces is set, adds a straight wall for each. Three kinds are smoothed, all of them flat
@@ -466,6 +480,7 @@ namespace OpenRA.Mods.RA2.Traits
 				result.Blocked.Add(cell + new CVec(-1, -1));
 				result.Feet.Add(cell + new CVec(1, 0));
 				result.Feet.Add(cell + new CVec(0, 1));
+				result.Foot[cell] = (tips[cell], new CVec(1, 0));
 
 				if (addFaces)
 					AddTipWall(cell, tips[cell], flat);
@@ -526,10 +541,59 @@ namespace OpenRA.Mods.RA2.Traits
 				DepthY = depth,
 			});
 
-			// Below a straight foot that stops short of the low row's corners, the lower tip of the cell's own footprint is left open. It is the
-			// ground tile of the cell, lowered to the height of the cells in front of the wall. The rest of it is behind the wall.
-			if (info.DiagonalFoot && info.DiagonalFootDepth < 1f)
-				AddFill(new WPos(centre.X, centre.Y, centre.Z - drop), cell + new CVec(1, 0), new CVec(1, 0), false, 0);
+		}
+
+		// The foot of every smoothed diagonal: the low ground drawn where it would be if the plateau were not there. Copies of the plateau
+		// cells at the edge, and of the cells behind them, are drawn at the height of the low ground with the low ground's tile. Each is
+		// behind everything at its own depth, so only the part that nothing on the plateau covers shows.
+		void AddFeet(DiagonalSet set)
+		{
+			if (set == null || !info.GroundFill)
+				return;
+
+			var done = new HashSet<(CPos, int)>();
+			foreach (var pair in set.Foot)
+			{
+				var cell = pair.Key;
+				var drop = pair.Value.Drop;
+				var low = cell + pair.Value.Low;
+				var top = map.CenterOfCell(cell);
+
+				// One row of cells behind the edge is 30 pixels of screen, a height step is 15
+				var rows = drop / 2 + 1;
+				for (var i = 0; i <= rows; i++)
+				{
+					var c = cell - new CVec(i, i);
+					if (!map.Height.Contains(c) || map.Ramp[c] != 0 || map.Height[c] < map.Height[cell])
+						break;
+
+					if (!done.Add((c, drop)))
+						continue;
+
+					var centre = map.CenterOfCell(c);
+					AddFill(new WPos(centre.X, centre.Y, top.Z - drop * Step), low, pair.Value.Low, false, -32);
+				}
+			}
+		}
+
+		// Cuts the top tiles at the diagonals to half tiles, by telling the terrain renderer which half of each to draw
+		void ApplyHeads(DiagonalSet set)
+		{
+			if (!(terrainRenderer is OpenRA.Mods.Common.Traits.TerrainRenderer renderer))
+				return;
+
+			var next = info.HalfHeads && set != null ? set.Heads : new Dictionary<CPos, int>();
+			foreach (var cell in headCells.Keys.ToList())
+				if (!next.ContainsKey(cell))
+					renderer.SetCellHalf(cell, 0);
+
+			foreach (var pair in next)
+				if (!headCells.TryGetValue(pair.Key, out var current) || current != pair.Value)
+					renderer.SetCellHalf(pair.Key, pair.Value);
+
+			headCells.Clear();
+			foreach (var pair in next)
+				headCells[pair.Key] = pair.Value;
 		}
 
 		// The first plain ground tile at the cell or further along back: not a cliff rim tile, so the fill looks like the ground
@@ -592,9 +656,13 @@ namespace OpenRA.Mods.RA2.Traits
 				{
 					// The ordinary faces of these cells are never drawn: they would be the walls that face east or west
 					(east ? result.SkipEast : result.SkipSouth).Add(cell);
+					result.Foot[cell] = (only[start], east ? new CVec(1, 0) : new CVec(0, 1));
 
 					if (!info.DrawSideWalls)
+					{
+						result.Heads[cell] = east ? -1 : 1;
 						continue;
+					}
 
 					// The wall covers the half of the cell beside it, so the cell and the plateau cell behind it are closed to ground units
 					result.Blocked.Add(cell);

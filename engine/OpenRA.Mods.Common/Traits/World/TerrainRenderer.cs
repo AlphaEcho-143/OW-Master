@@ -68,6 +68,10 @@ namespace OpenRA.Mods.Common.Traits
 		WorldRenderer worldRenderer;
 		bool disposed;
 
+		// Cells that show only half of their tile: -1 the left half, 1 the right half (the diagonal heads of cliffs)
+		readonly Dictionary<CPos, int> halves = new();
+		readonly Dictionary<(Sprite, int), Sprite> halfSprites = new();
+
 		public TerrainRenderer(World world)
 		{
 			map = world.Map;
@@ -89,6 +93,40 @@ namespace OpenRA.Mods.Common.Traits
 			map.Height.CellEntryChanged += UpdateCell;
 		}
 
+		public void SetCellHalf(CPos cell, int half)
+		{
+			if (half == 0)
+			{
+				if (!halves.Remove(cell))
+					return;
+			}
+			else if (halves.TryGetValue(cell, out var current) && current == half)
+				return;
+			else
+				halves[cell] = half;
+
+			if (spriteLayer != null)
+				UpdateCell(cell);
+		}
+
+		Sprite HalfOf(Sprite sprite, int half)
+		{
+			if (sprite is SpriteWithSecondaryData)
+				return sprite;
+
+			if (halfSprites.TryGetValue((sprite, half), out var result))
+				return result;
+
+			// The half keeps its place on the screen: the sprite is half as wide, so its centre moves a quarter of the width
+			var b = sprite.Bounds;
+			var width = Math.Max(1, b.Width / 2);
+			var bounds = half < 0 ? new Rectangle(b.X, b.Y, width, b.Height) : new Rectangle(b.X + b.Width - width, b.Y, width, b.Height);
+			var shift = sprite.Size.X / 4;
+			result = new Sprite(sprite.Sheet, bounds, sprite.ZRamp, sprite.Offset + new float3(half < 0 ? -shift : shift, 0, 0), sprite.Channel, sprite.BlendMode);
+			halfSprites[(sprite, half)] = result;
+			return result;
+		}
+
 		public void UpdateCell(CPos cell)
 		{
 			var tile = map.Tiles[cell];
@@ -97,6 +135,9 @@ namespace OpenRA.Mods.Common.Traits
 				palette = ((DefaultTerrainTemplateInfo)template).Palette ?? palette;
 
 			var sprite = tileCache.TileSprite(tile);
+			if (halves.Count > 0 && halves.TryGetValue(cell, out var half))
+				sprite = HalfOf(sprite, half);
+
 			var paletteReference = worldRenderer.Palette(palette);
 			spriteLayer.Update(cell, sprite, paletteReference);
 		}
